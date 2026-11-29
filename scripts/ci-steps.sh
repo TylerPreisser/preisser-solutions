@@ -27,6 +27,8 @@ ci_steps() {
     for _ in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:$PORT/privacy" && break; sleep 1; done
     # Hard assert the bind: a probe pointed at nothing must not pass as a probe that passed.
     curl -sf -o /dev/null "http://127.0.0.1:$PORT/privacy"
+    # One after another on purpose: run side by side (2026-11-26) the webkit paint-timing probes went red under load
+    # ("sampled too late", "ink share 0.01"). Make them load-tolerant before running them concurrently.
     PS_TEST_BASE_URL="http://127.0.0.1:$PORT" npm run test:e2e'
   # Proof Stage (ADR-0016). The privacy guard proves it can fail before it is trusted, then scans
   # out/. The real run reads the deny list at PS_DEMO_DENYLIST or ~/.config/preisser/demo-denylist.txt
@@ -41,6 +43,8 @@ ci_steps() {
       'src/lib/**' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
       'postcss.config.mjs' 'scripts/ci-steps.sh'; then
     run playwright-stage-browsers . npx playwright install webkit firefox
+    # Workers: idle cores, floor 4, ceiling 12; PS_E2E_WORKERS overrides (playwright.config.ts).
+    export PS_E2E_WORKERS="${PS_E2E_WORKERS:-$(node -e "const o=require('os');console.log(Math.min(12,Math.max(4,Math.floor(o.cpus().length-o.loadavg()[0]))))")}"
     run e2e-demo-stage . npx playwright test --config playwright.config.ts
   else
     ci_skip e2e-demo-stage "the change does not reach the Proof Stage"
