@@ -6684,6 +6684,11 @@ body:has(.ps-contact2-hero) .ps-header-blur {
   letter-spacing: -0.03em;
   color: var(--color-text-dark-primary);
   max-width: none;
+  /* Owner, 2026-12-04: the three lines share one left edge, like the hero
+     headline, instead of each line being centred on its own. The block itself
+     still sits on the footer's centre line under the logo. */
+  text-align: left;
+  width: fit-content;
 }
 /* The footer DOES flip with the theme (#F8FAFC on light), so the two
    non-accent lines have to flip with it. */
