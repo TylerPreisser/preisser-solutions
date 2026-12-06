@@ -82,7 +82,7 @@ export const pageData: AeoPageData = {
       bullets: [
         "Kept on the phone: a sign-in token in the iOS Keychain (this device only, behind Face ID or the passcode), the signed-in email address, the last copy of each screen so the app can open offline (protected by iOS file encryption and left out of backups), and any Command Center message not yet sent.",
         "Sent from the phone: requests to our own server at admin-api.preissersolutions.com, carrying that sign-in, and the phone's push-notification token so our server can send alerts through Apple's push service.",
-        "Camera: used only when a staff member chooses to photograph a certificate of insurance; the photo is uploaded to our own server and is not saved by the app.",
+        "Camera: used only when the owner chooses to photograph a certificate of insurance. The photo is uploaded to our own server (stored with Cloudflare) and read by Claude, Anthropic's AI, to pull out the insurance details. The app saves nothing on the phone: not to the photo library, not to app storage, not to a cache.",
         "No analytics, no advertising or tracking, and no third-party software kits. Nothing in the app is shared with or sold to anyone.",
         "Signing out deletes the sign-in token and the saved screens from the phone and ends the sign-in on our server.",
       ],
