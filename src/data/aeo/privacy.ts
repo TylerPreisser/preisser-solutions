@@ -74,6 +74,20 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      eyebrow: "PS Admin app",
+      heading: "The PS Admin iPhone app",
+      body: [
+        "PS Admin is our own back-office app for iPhone. It is used only by Preisser Solutions staff who sign in with a Preisser Solutions account; it has no public sign-up and collects nothing from visitors or the general public.",
+      ],
+      bullets: [
+        "Kept on the phone: a sign-in token in the iOS Keychain (this device only, behind Face ID or the passcode), the signed-in email address, the last copy of each screen so the app can open offline (protected by iOS file encryption and left out of backups), and any Command Center message not yet sent.",
+        "Sent from the phone: requests to our own server at admin-api.preissersolutions.com, carrying that sign-in, and the phone's push-notification token so our server can send alerts through Apple's push service.",
+        "Camera: used only when a staff member chooses to photograph a certificate of insurance; the photo is uploaded to our own server and is not saved by the app.",
+        "No analytics, no advertising or tracking, and no third-party software kits. Nothing in the app is shared with or sold to anyone.",
+        "Signing out deletes the sign-in token and the saved screens from the phone and ends the sign-in on our server.",
+      ],
+    },
+    {
       eyebrow: "Sharing and third parties",
       heading: "No sale; limited operational sharing",
       body: [
@@ -126,7 +140,7 @@ export const pageData: AeoPageData = {
       heading: "Updates to this policy",
       body: [
         "This policy may be updated periodically. The most recent revision date is shown below. Material changes will be flagged on this page; continued use of the site after an update constitutes acceptance of the revised policy.",
-        "Last updated: 2026-05-15.",
+        "Last updated: 2026-12-06.",
       ],
     },
     {
@@ -171,7 +185,7 @@ export const pageData: AeoPageData = {
   ],
   schemaType: "WebPage",
   datePublished: "2026-05-15",
-  dateModified: "2026-05-15",
+  dateModified: "2026-12-06",
   namedEntities: [
     "Preisser Solutions",
     "Tyler Preisser",
