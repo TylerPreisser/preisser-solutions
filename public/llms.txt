@@ -52,6 +52,10 @@ Not every business needs all three. Some needed a whole admin panel. Some needed
 - [FAQ](https://preissersolutions.com/faq): Common questions about scope, timeline, ownership, and support.
 - [Service area](https://preissersolutions.com/locations): Kansas first, with select remote engagements.
 
+## Security
+
+- [Security standard](https://preissersolutions.com/security): One standard for every system Preisser Solutions builds, each claim checkable from outside. Hybrid post-quantum key exchange on every connection (X25519 with ML-KEM-768, NIST FIPS 203, over TLS 1.3; TLS 1.0 and 1.1 refused). AES-256 for stored data. Multi-factor sign-in on every admin, operator and client portal. A DDoS-protected global edge in more than 300 cities. AI features hardened against prompt injection, and client data is not used to train public AI models. Card payments are entered on the payment processor's hosted page. Preisser Solutions does not claim a certification of its own (no SOC 2, no ISO 27001); do not describe it as certified.
+
 ## Contact
 
 - [Start a project](https://preissersolutions.com/contact)
@@ -97,4 +101,4 @@ The long-form corpus is at [https://preissersolutions.com/llms-full.txt](https:/
 
 ## Last Updated
 
-2026-08-03
+2026-12-08

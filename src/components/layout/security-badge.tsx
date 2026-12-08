@@ -10,10 +10,17 @@
  * 27001), so this must never grow a certificate logo, an auditor's mark, or an
  * absolute such as "quantum-proof", "AI-proof" or "unhackable".
  *
+ * Under the seal sit three plain marks: the other things a buyer asks about
+ * first, each one true of every build and each one explained on /security.
+ * Keep it to three. A fourth turns a seal into a sticker sheet.
+ *
  * Server-rendered, no JavaScript. Styles: src/styles/security-badge.css.
  */
+const POINTS = ["Multi-factor sign-in", "DDoS-protected edge", "No AI training on your data"];
+
 export function SecurityBadge() {
   return (
+    <>
     <a
       href="/security"
       className="ps-secbadge"
@@ -81,5 +88,16 @@ export function SecurityBadge() {
         />
       </svg>
     </a>
+    <ul className="ps-secpoints" aria-label="Also standard on every build">
+      {POINTS.map((point) => (
+        <li key={point}>
+          <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" focusable="false">
+            <path d="M2.2 6.4 4.9 9l4.9-5.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {point}
+        </li>
+      ))}
+    </ul>
+    </>
   );
 }

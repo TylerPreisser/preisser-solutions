@@ -37,7 +37,7 @@ export const pageData: AeoPageData = {
       body: [
         "Every website, portal and API we build negotiates a hybrid post-quantum key exchange: the long-proven X25519 combined with ML-KEM-768, the lattice-based algorithm the U.S. National Institute of Standards and Technology published as FIPS 203 in August 2024. It runs inside TLS 1.3, and both halves have to be broken to read the traffic.",
         "The reason is simple. Encrypted traffic can be recorded today and kept until a quantum computer exists that can break the older key exchange. Anything with a long shelf life, such as contracts, financial records and customer data, deserves protection against that now rather than later.",
-        "Current versions of the major browsers use it automatically. An older browser that does not offer it still connects over standard TLS, without the post-quantum layer.",
+        "Current versions of the major browsers use it automatically. An older browser that does not offer it still connects over standard TLS, without the post-quantum layer. The outdated TLS 1.0 and 1.1 are refused outright.",
       ],
       subsections: [
         {
@@ -77,6 +77,17 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      eyebrow: "Network",
+      heading: "A DDoS-protected global edge",
+      body: [
+        "Every system sits behind a global network with locations in more than 300 cities. Traffic reaches the nearest one first, so pages load fast wherever a visitor is, and a flood of junk traffic meant to knock a site offline is absorbed at the edge before it ever reaches the application.",
+      ],
+      bullets: [
+        "Denial-of-service protection is always on. It is not an add-on and there is nothing to switch on during an attack.",
+        "Plain HTTP is redirected to HTTPS, and browsers are told to stay on HTTPS.",
+      ],
+    },
+    {
       eyebrow: "AI",
       heading: "AI-hardened by design",
       body: [
@@ -87,6 +98,13 @@ export const pageData: AeoPageData = {
         "Each AI step is handed only the tools and the data that one job needs.",
         "Before an AI result can spend money, send a message or change a record, it has to pass a fixed server-side check that no prompt can talk its way around.",
         "Your business data is not used to train public AI models.",
+      ],
+    },
+    {
+      eyebrow: "Payments",
+      heading: "Card numbers never touch our servers",
+      body: [
+        "Where a system takes card payments, the card is entered on a page hosted by the payment processor, such as Stripe, which is certified to PCI DSS Level 1. The system we build receives a confirmation that the payment went through. It never sees, stores or logs a card number.",
       ],
     },
     {
@@ -134,6 +152,26 @@ export const pageData: AeoPageData = {
         "It means the AI features are built on the assumption that someone will try to trick the model. Content a model reads is treated as data and never as instructions, each AI step gets only the tools it needs, and nothing an AI produces can spend money, send mail or change records without passing a fixed server-side check.",
     },
     {
+      question: "Does Preisser Solutions use my data to train AI?",
+      answer:
+        "No. The AI features we build run on business-grade services whose terms keep your data out of model training, and your records stay in your own system. Nothing your staff or customers enter becomes training material for a public model.",
+    },
+    {
+      question: "Is multi-factor sign-in included, or is it extra?",
+      answer:
+        "Included. Every admin, operator and client portal we build requires a second factor at sign-in. It is part of the standard, not an upgrade.",
+    },
+    {
+      question: "What happens if someone tries to knock my site offline?",
+      answer:
+        "Every system we build sits behind a global edge network with always-on denial-of-service protection. Attack traffic is absorbed at the edge, in more than 300 cities, before it reaches your application.",
+    },
+    {
+      question: "Who owns the code and the data?",
+      answer:
+        "You do. The application code, the database and the content built for your business are yours, as set out in our Terms of Service. Your data is never sold.",
+    },
+    {
       question: "Do my staff or customers have to do anything to get post-quantum encryption?",
       answer:
         "No. A current browser negotiates it automatically and nobody will notice it happening. There is nothing to install and nothing to configure.",
@@ -161,10 +199,15 @@ export const pageData: AeoPageData = {
     "X25519MLKEM768",
     "TLS 1.3",
     "AES-256",
+    "Multi-factor authentication",
+    "DDoS protection",
+    "PCI DSS",
+    "Stripe",
     "Cloudflare",
   ],
   relatedLinks: [
     { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
     { label: "Web Applications", href: "/web-applications" },
     { label: "AI Agents", href: "/ai-agents" },
     { label: "Contact Preisser Solutions", href: "/contact" },

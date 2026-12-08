@@ -78,6 +78,10 @@ try {
               const r = b.getBoundingClientRect();
               return { text: b.textContent.replace(/\s+/g, " ").trim(), height: r.height, right: r.right };
             })(),
+            points: [...f.querySelectorAll(".ps-secpoints li")].map((li) => ({
+              text: li.textContent.trim(),
+              right: li.getBoundingClientRect().right,
+            })),
             viewportWidth: document.documentElement.clientWidth,
             overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           };
@@ -97,6 +101,11 @@ try {
         assert.match(facts.badge.text, /post-quantum secured/i);
         assert.ok(facts.badge.height >= 44, `security badge is ${facts.badge.height}px tall, under 44px`);
         assert.ok(facts.badge.right <= facts.viewportWidth, "security badge runs off the right edge");
+        assert.deepEqual(
+          facts.points.map((pt) => pt.text),
+          ["Multi-factor sign-in", "DDoS-protected edge", "No AI training on your data"],
+        );
+        for (const pt of facts.points) assert.ok(pt.right <= facts.viewportWidth, `"${pt.text}" runs off the right edge`);
         assert.ok(facts.overflowX <= 0, `horizontal scroll of ${facts.overflowX}px`);
         console.log(`ok    ${label}`);
       } catch (error) {

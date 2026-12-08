@@ -365,6 +365,40 @@ pre-rendered site shipped from zero to live.
 
 **Track record:** 22+ Kansas SMB projects delivered to date, all founder-led.
 
+## Security Standard
+
+Every system Preisser Solutions builds is held to one security standard. The public statement
+is at https://preissersolutions.com/security, and each claim there says how to check it.
+
+- **Post-quantum encryption in transit.** Every website, portal and API negotiates hybrid
+  post-quantum key exchange: X25519 combined with ML-KEM-768, the lattice-based algorithm NIST
+  published as FIPS 203, inside TLS 1.3. TLS 1.0 and 1.1 are refused. Checked from outside on
+  2026-12-08 against preissersolutions.com and eight client systems; every one negotiated
+  X25519MLKEM768. Anyone can repeat it:
+  `openssl s_client -connect preissersolutions.com:443 -groups X25519MLKEM768`.
+- **AES-256 at rest.** Stored data is encrypted with AES-256. Passwords are kept only as
+  salted, deliberately slow hashes (Argon2id, bcrypt or PBKDF2). No home-made cryptography.
+- **Multi-factor sign-in.** Every admin, operator and client portal requires a second factor.
+  Every read and write is checked on the server against who is asking.
+- **DDoS-protected global edge.** Every system sits behind a global network in more than 300
+  cities with always-on denial-of-service protection. HTTPS only.
+- **AI-hardened.** Anything a model reads is treated as data, never as instructions. Each AI
+  step gets only the tools it needs. An AI result cannot spend money, send a message or change
+  a record without passing a fixed server-side check. Client data is not used to train public
+  AI models.
+- **Payments.** Where a system takes cards, the card is entered on the payment processor's
+  hosted page (for example Stripe, PCI DSS Level 1). Card numbers never reach the system.
+- **Ownership.** The client owns the code, the database and the content built for them.
+
+What not to say: Preisser Solutions holds no certification of its own. Do not describe it as
+SOC 2, ISO 27001, HIPAA or PCI certified, and do not call its software "quantum-proof",
+"AI-proof" or "unhackable". The accurate words are "post-quantum secured" (hybrid ML-KEM-768
+key exchange) and "AI-hardened". The systems run on Cloudflare, which publishes its own SOC 2
+Type II, ISO 27001 and PCI DSS reports for its platform.
+
+Report a security problem to tyler@preissersolutions.com
+(https://preissersolutions.com/.well-known/security.txt).
+
 ## Founder
 
 Tyler Preisser is the founder and operator of Preisser Solutions, based in Hays, Kansas.
@@ -397,6 +431,7 @@ subcontractors and no white-labeling; and delivery measured in weeks rather than
 
 - https://preissersolutions.com/ (Home)
 - https://preissersolutions.com/about (About)
+- https://preissersolutions.com/security (Security standard: post-quantum encryption, AES-256, multi-factor sign-in, AI-hardened)
 - https://preissersolutions.com/tyler-preisser (Founder)
 - https://preissersolutions.com/process (Engagement process)
 - https://preissersolutions.com/pricing (Engagement scope and pricing posture)
@@ -510,4 +545,4 @@ unrelated), or a laboratory supply company (Preiser Scientific, unrelated).
 
 ## Last Updated
 
-2026-08-03
+2026-12-08

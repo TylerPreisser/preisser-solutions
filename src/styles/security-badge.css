@@ -83,6 +83,40 @@
   transform: translateX(2px);
 }
 
+/* The three supporting marks under the seal: plain text with a small tick,
+   on one row above the phone layout, wrapping left-aligned on a phone. */
+.ps-secpoints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  max-width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-secpoints li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--theme-text-secondary);
+}
+
+.ps-secpoints svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .ps-secpoints {
+    justify-content: flex-start;
+  }
+}
+
 /* Phones. The capsule is 358px wide at rest and a 390px phone leaves it 342,
    so the arrow goes (the whole capsule is the link) and the padding tightens;
    below 375 and 340 the type steps down so both lines still sit on one row. */
