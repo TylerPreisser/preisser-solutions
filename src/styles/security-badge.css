@@ -1,16 +1,44 @@
-/* The security badge (src/components/layout/security-badge.tsx).
-   One capsule in the footer brand column, on every page, linking to /security.
-   It takes its place from the column it sits in: centred above the phone
-   layout, left-aligned on a phone, like the logo and the tagline above it.
-   Every colour is a theme token, so it flips with the footer. */
+/* The security badges (src/components/layout/security-badge.tsx).
+   Six matching badges in the footer brand column, on every page, each linking
+   to its own section of /security. Three across above a phone, two across on
+   one. On a desktop a badge is a capsule with its mark beside the words; on a
+   tablet or phone, where a third of the row is too narrow for that, the mark
+   sits above the words. Every colour is a theme token, so the set flips with
+   the footer. */
+.ps-secbadges {
+  /* The footer's own colour: the "No AI training" mark cuts its line with it. */
+  --ps-secbadge-cut: var(--color-dark);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Every row as tall as the tallest, so a title that takes two lines on a
+     narrow phone never leaves its row taller than the others. */
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  /* The column this sits in is as wide as its content, so "100%" would not
+     hold the grid inside the page on a small tablet; the page's own gutter does. */
+  width: min(744px, calc(100vw - 2 * var(--container-padding)));
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-theme="light"] .ps-secbadges {
+  --ps-secbadge-cut: #F8FAFC;
+}
+
+.ps-secbadges > li {
+  display: flex;
+  min-width: 0;
+}
+
 .ps-secbadge {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  max-width: 100%;
-  margin-top: 16px;
-  padding: 10px 16px 10px 14px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 14px;
   border: 1px solid var(--theme-border);
   border-radius: 14px;
   background: rgba(var(--color-primary-rgb), 0.05);
@@ -31,8 +59,8 @@
 
 .ps-secbadge__mark {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: var(--color-primary);
 }
 
@@ -52,12 +80,8 @@
   color: var(--theme-text-primary);
 }
 
-/* The spec line: the eyebrow's mono face, smaller. Each term is its own span
-   so a narrow phone wraps between terms, never inside "ML-KEM-768". */
+/* The spec line: the eyebrow's mono face, smaller. */
 .ps-secbadge__spec {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 7px;
   font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
   font-size: 0.6875rem;
   font-weight: 500;
@@ -67,100 +91,37 @@
   color: var(--theme-text-muted);
 }
 
-.ps-secbadge__spec > span {
-  white-space: nowrap;
-}
-
-.ps-secbadge__go {
-  flex: none;
-  margin-left: 2px;
-  color: var(--theme-text-muted);
-  transition: transform 150ms ease, color 150ms ease;
-}
-
-.ps-secbadge:hover .ps-secbadge__go {
-  color: var(--color-primary);
-  transform: translateX(2px);
-}
-
-/* The three supporting marks under the seal: plain text with a small tick,
-   on one row above the phone layout, wrapping left-aligned on a phone. */
-.ps-secpoints {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 20px;
-  max-width: 100%;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ps-secpoints li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  white-space: nowrap;
-  color: var(--theme-text-secondary);
-}
-
-.ps-secpoints svg {
-  flex: none;
-  color: var(--color-primary);
-}
-
-@media (max-width: 640px) {
-  .ps-secpoints {
+/* Tablet and phone: the mark above the words. */
+@media (max-width: 899px) {
+  .ps-secbadge {
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
-  }
-}
-
-/* Phones. The capsule is 358px wide at rest and a 390px phone leaves it 342,
-   so the arrow goes (the whole capsule is the link) and the padding tightens;
-   below 375 and 340 the type steps down so both lines still sit on one row. */
-@media (max-width: 420px) {
-  .ps-secbadge {
     gap: 10px;
-    padding: 10px 12px;
-  }
-  .ps-secbadge__go {
-    display: none;
+    padding: 14px;
   }
 }
 
-@media (max-width: 374px) {
-  .ps-secbadge__title {
-    font-size: 0.8125rem;
+/* Phones: two across. */
+@media (max-width: 640px) {
+  .ps-secbadges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
-  .ps-secbadge__spec {
-    column-gap: 6px;
-    letter-spacing: 0.03em;
-  }
-}
-
-@media (max-width: 340px) {
   .ps-secbadge {
-    gap: 8px;
-    padding: 10px;
+    padding: 12px 10px;
   }
   .ps-secbadge__title {
-    font-size: 0.75rem;
+    font-size: 0.78125rem;
   }
   .ps-secbadge__spec {
-    column-gap: 5px;
     font-size: 0.625rem;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.05em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ps-secbadge,
-  .ps-secbadge__go {
+  .ps-secbadge {
     transition: none;
-  }
-  .ps-secbadge:hover .ps-secbadge__go {
-    transform: none;
   }
 }

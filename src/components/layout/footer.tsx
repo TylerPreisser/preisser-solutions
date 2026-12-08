@@ -53,7 +53,7 @@ export function Footer() {
                 {siteConfig.contact.email}
               </a>
             </address>
-            {/* The security seal, on every page; /security backs up each claim. */}
+            {/* The security badges, on every page; /security backs up each claim. */}
             <SecurityBadge />
           </div>
         </div>

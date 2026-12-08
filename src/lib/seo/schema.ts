@@ -149,7 +149,7 @@ export function organizationSchema() {
       "Business intelligence and reporting dashboards",
       "Application security",
       "Post-quantum cryptography (ML-KEM, NIST FIPS 203)",
-      "Secure AI integration and prompt-injection defence",
+      "Secure AI integration and prompt-injection defense",
       "Software for Kansas small and mid-sized businesses",
       "B2B technology consulting",
     ],

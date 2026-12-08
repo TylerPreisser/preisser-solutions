@@ -1,7 +1,8 @@
 import type { AeoPageData } from "./types";
 
 /**
- * /security: the page behind the footer security badge
+ * /security: the page behind the footer security badges. Each badge links to
+ * a section here by its `id`; keep the ids in step with the badges
  * (src/components/layout/security-badge.tsx).
  *
  * RULES FOR EDITING THIS PAGE.
@@ -32,6 +33,7 @@ export const pageData: AeoPageData = {
     "Preisser Solutions, the Hays, Kansas custom software company founded by Tyler Preisser, holds every system it builds to one security standard. Connections use hybrid post-quantum key exchange (X25519 with ML-KEM-768, the algorithm NIST published as FIPS 203) over TLS 1.3. Stored data is encrypted with AES-256. Admin, operator and client portals require multi-factor sign-in. AI features are built so that what a model reads can never give it orders. Each section below says how you can check the claim.",
   sections: [
     {
+      id: "post-quantum",
       eyebrow: "In transit",
       heading: "Post-quantum encryption on every connection",
       body: [
@@ -53,6 +55,7 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      id: "encryption",
       eyebrow: "At rest",
       heading: "AES-256 for stored data",
       body: [
@@ -65,6 +68,7 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      id: "sign-in",
       eyebrow: "Access",
       heading: "Multi-factor sign-in and per-record permissions",
       body: [
@@ -77,6 +81,7 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      id: "network",
       eyebrow: "Network",
       heading: "A DDoS-protected global edge",
       body: [
@@ -88,6 +93,7 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      id: "ai",
       eyebrow: "AI",
       heading: "AI-hardened by design",
       body: [
@@ -101,6 +107,7 @@ export const pageData: AeoPageData = {
       ],
     },
     {
+      id: "payments",
       eyebrow: "Payments",
       heading: "Card numbers never touch our servers",
       body: [

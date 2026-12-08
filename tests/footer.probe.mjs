@@ -3,7 +3,7 @@
  *
  * The footer has no email signup: no "Stay up to date" heading, no email field,
  * no Subscribe button, nothing classed ps-footer-signup*. What it does carry
- * (logo, three-part tagline, location, email link, security badge, copyright, five links) must
+ * (logo, three-part tagline, location, email link, six security badges, copyright, five links) must
  * still be there, and the page must not scroll sideways.
  *
  * Base URL: PS_TEST_BASE_URL (a built export), default the dev server.
@@ -72,16 +72,15 @@ try {
             mail: (f.querySelector('a[href^="mailto:"]') || {}).textContent || "",
             copy: (f.querySelector(".ps-footer-copy") || {}).textContent || "",
             links,
-            badge: (() => {
-              const b = f.querySelector('a.ps-secbadge[href="/security"]');
-              if (!b) return null;
-              const r = b.getBoundingClientRect();
-              return { text: b.textContent.replace(/\s+/g, " ").trim(), height: r.height, right: r.right };
-            })(),
-            points: [...f.querySelectorAll(".ps-secpoints li")].map((li) => ({
-              text: li.textContent.trim(),
-              right: li.getBoundingClientRect().right,
-            })),
+            badges: [...f.querySelectorAll(".ps-secbadges a.ps-secbadge")].map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                title: (el.querySelector(".ps-secbadge__title") || {}).textContent || "",
+                href: el.getAttribute("href"),
+                height: r.height,
+                right: r.right,
+              };
+            }),
             viewportWidth: document.documentElement.clientWidth,
             overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           };
@@ -96,16 +95,16 @@ try {
         assert.match(facts.mail, /@preissersolutions\.com$/);
         assert.match(facts.copy, /©\s*\d{4}.*All Rights Reserved\./);
         assert.deepEqual(facts.links, ["Products", "Locations", "Privacy", "Terms", "Site Map"]);
-        // The security badge: present on every page, links to /security, a full touch target, inside the screen.
-        assert.ok(facts.badge, "footer security badge (a.ps-secbadge to /security) missing");
-        assert.match(facts.badge.text, /post-quantum secured/i);
-        assert.ok(facts.badge.height >= 44, `security badge is ${facts.badge.height}px tall, under 44px`);
-        assert.ok(facts.badge.right <= facts.viewportWidth, "security badge runs off the right edge");
+        // The security badges: all six on every page, each linking into /security, a full touch target, inside the screen.
         assert.deepEqual(
-          facts.points.map((pt) => pt.text),
-          ["Multi-factor sign-in", "DDoS-protected edge", "No AI training on your data"],
+          facts.badges.map((bd) => bd.title),
+          ["Post-quantum secured", "AES-256 encryption", "AI-hardened", "Multi-factor sign-in", "DDoS-protected edge", "No AI training"],
         );
-        for (const pt of facts.points) assert.ok(pt.right <= facts.viewportWidth, `"${pt.text}" runs off the right edge`);
+        for (const bd of facts.badges) {
+          assert.match(bd.href, /^\/security#[a-z-]+$/, `"${bd.title}" does not link to a section of /security`);
+          assert.ok(bd.height >= 44, `"${bd.title}" is ${bd.height}px tall, under 44px`);
+          assert.ok(bd.right <= facts.viewportWidth, `"${bd.title}" runs off the right edge`);
+        }
         assert.ok(facts.overflowX <= 0, `horizontal scroll of ${facts.overflowX}px`);
         console.log(`ok    ${label}`);
       } catch (error) {

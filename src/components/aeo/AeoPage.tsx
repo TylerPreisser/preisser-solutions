@@ -449,7 +449,12 @@ export function AeoPage({ data }: { data: AeoPageData }) {
           {data.sections.map((section, i) => (
             <section
               key={i}
-              style={{ marginBottom: i < data.sections.length - 1 ? 64 : 0 }}
+              id={section.id}
+              style={{
+                marginBottom: i < data.sections.length - 1 ? 64 : 0,
+                // A linked-to section stops below the fixed header, not under it.
+                ...(section.id ? { scrollMarginTop: "calc(var(--nav-height) + 24px)" } : {}),
+              }}
             >
               {section.eyebrow && (
                 <div className="aeo-eyebrow aeo-eyebrow--light">

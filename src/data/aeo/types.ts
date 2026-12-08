@@ -14,6 +14,8 @@ export interface FAQItem {
 }
 
 export interface AeoSection {
+  /** Optional anchor id, so another page can link straight to this section (e.g. /security#network). */
+  id?: string;
   /** H2 heading */
   heading: string;
   /** Optional eyebrow tag above heading */
