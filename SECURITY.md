@@ -9,6 +9,7 @@ The same contact is published at `/.well-known/security.txt` on https://preisser
 ## Controls in place
 
 - HTTPS only, with HSTS (one year, includeSubDomains, preload).
+- Connections negotiate hybrid post-quantum key exchange (X25519MLKEM768, ML-KEM per NIST FIPS 203) over TLS 1.3. The public statement of the build standard is at https://preissersolutions.com/security.
 - Response headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a Content-Security-Policy in report-only mode.
 - Form endpoints check the request origin, cap request size, validate input on the server, and escape user text before it is placed in any message.
 - Credentials are kept in the hosting provider's secret store and CI secrets, never in this repository.

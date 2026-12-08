@@ -3,7 +3,7 @@
  *
  * The footer has no email signup: no "Stay up to date" heading, no email field,
  * no Subscribe button, nothing classed ps-footer-signup*. What it does carry
- * (logo, three-part tagline, location, email link, copyright, five links) must
+ * (logo, three-part tagline, location, email link, security badge, copyright, five links) must
  * still be there, and the page must not scroll sideways.
  *
  * Base URL: PS_TEST_BASE_URL (a built export), default the dev server.
@@ -72,6 +72,13 @@ try {
             mail: (f.querySelector('a[href^="mailto:"]') || {}).textContent || "",
             copy: (f.querySelector(".ps-footer-copy") || {}).textContent || "",
             links,
+            badge: (() => {
+              const b = f.querySelector('a.ps-secbadge[href="/security"]');
+              if (!b) return null;
+              const r = b.getBoundingClientRect();
+              return { text: b.textContent.replace(/\s+/g, " ").trim(), height: r.height, right: r.right };
+            })(),
+            viewportWidth: document.documentElement.clientWidth,
             overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           };
         });
@@ -85,6 +92,11 @@ try {
         assert.match(facts.mail, /@preissersolutions\.com$/);
         assert.match(facts.copy, /©\s*\d{4}.*All Rights Reserved\./);
         assert.deepEqual(facts.links, ["Products", "Locations", "Privacy", "Terms", "Site Map"]);
+        // The security badge: present on every page, links to /security, a full touch target, inside the screen.
+        assert.ok(facts.badge, "footer security badge (a.ps-secbadge to /security) missing");
+        assert.match(facts.badge.text, /post-quantum secured/i);
+        assert.ok(facts.badge.height >= 44, `security badge is ${facts.badge.height}px tall, under 44px`);
+        assert.ok(facts.badge.right <= facts.viewportWidth, "security badge runs off the right edge");
         assert.ok(facts.overflowX <= 0, `horizontal scroll of ${facts.overflowX}px`);
         console.log(`ok    ${label}`);
       } catch (error) {

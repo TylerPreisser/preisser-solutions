@@ -1,0 +1,132 @@
+/* The security badge (src/components/layout/security-badge.tsx).
+   One capsule in the footer brand column, on every page, linking to /security.
+   It takes its place from the column it sits in: centred above the phone
+   layout, left-aligned on a phone, like the logo and the tagline above it.
+   Every colour is a theme token, so it flips with the footer. */
+.ps-secbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 10px 16px 10px 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: 14px;
+  background: rgba(var(--color-primary-rgb), 0.05);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ps-secbadge:hover {
+  border-color: rgba(var(--color-primary-rgb), 0.5);
+  background: rgba(var(--color-primary-rgb), 0.09);
+}
+
+.ps-secbadge:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.ps-secbadge__mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
+
+.ps-secbadge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ps-secbadge__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--theme-text-primary);
+}
+
+/* The spec line: the eyebrow's mono face, smaller. Each term is its own span
+   so a narrow phone wraps between terms, never inside "ML-KEM-768". */
+.ps-secbadge__spec {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-text-muted);
+}
+
+.ps-secbadge__spec > span {
+  white-space: nowrap;
+}
+
+.ps-secbadge__go {
+  flex: none;
+  margin-left: 2px;
+  color: var(--theme-text-muted);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.ps-secbadge:hover .ps-secbadge__go {
+  color: var(--color-primary);
+  transform: translateX(2px);
+}
+
+/* Phones. The capsule is 358px wide at rest and a 390px phone leaves it 342,
+   so the arrow goes (the whole capsule is the link) and the padding tightens;
+   below 375 and 340 the type steps down so both lines still sit on one row. */
+@media (max-width: 420px) {
+  .ps-secbadge {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .ps-secbadge__go {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .ps-secbadge__title {
+    font-size: 0.8125rem;
+  }
+  .ps-secbadge__spec {
+    column-gap: 6px;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 340px) {
+  .ps-secbadge {
+    gap: 8px;
+    padding: 10px;
+  }
+  .ps-secbadge__title {
+    font-size: 0.75rem;
+  }
+  .ps-secbadge__spec {
+    column-gap: 5px;
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-secbadge,
+  .ps-secbadge__go {
+    transition: none;
+  }
+  .ps-secbadge:hover .ps-secbadge__go {
+    transform: none;
+  }
+}

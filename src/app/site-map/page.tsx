@@ -236,6 +236,7 @@ const other: SiteMapLink[] = [
     href: "/premium-web-development-kansas",
     label: "Premium Web Development Kansas",
   },
+  { href: "/security", label: "Security" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];

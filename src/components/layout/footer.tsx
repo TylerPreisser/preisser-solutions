@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/site-config";
+import { SecurityBadge } from "./security-badge";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -52,6 +53,8 @@ export function Footer() {
                 {siteConfig.contact.email}
               </a>
             </address>
+            {/* The security seal, on every page; /security backs up each claim. */}
+            <SecurityBadge />
           </div>
         </div>
 
