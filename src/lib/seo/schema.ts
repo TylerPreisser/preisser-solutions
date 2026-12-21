@@ -44,11 +44,14 @@ export const PERSON_PAGE_ID = `${URL}/about#tyler-preisser`;
 const ORG_SAME_AS = [
   seoSite.social.linkedin,
   seoSite.social.facebook,
+  seoSite.social.instagram,
   seoSite.social.twitter,
   seoSite.social.github,
   seoSite.social.crunchbase,
   seoSite.social.tylerPreisser,
-];
+  // A profile that does not exist is an empty string in site-config: it is not
+  // listed, because one address that does not answer weakens the whole array.
+].filter((url) => url.length > 0);
 
 /**
  * Compact service area for Services nested inside an Offer. The full 15-city

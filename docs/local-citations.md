@@ -20,8 +20,8 @@ Status snapshot for every directory, business listing, and citation surface targ
 | Bing Places for Business | bingplaces.com | Pending — Tyler to claim |
 | Apple Business Connect | businessconnect.apple.com | Pending — Tyler to claim |
 | Yelp for Business | biz.yelp.com | Pending — Tyler to claim |
-| Facebook Business Page | facebook.com/preissersolutions | Pending — Tyler to claim |
-| LinkedIn Company Page | linkedin.com/company/preissersolutions | Pending — Tyler to claim |
+| Facebook Business Page | facebook.com/preissertech (the page exists, named Preisser Solutions; `facebook.com/preissersolutions` is not its address) | Live. Its About text is the mission statement (2026-12-21) |
+| LinkedIn Company Page | linkedin.com/company/preisser-tech (the page exists, named Preisser Solutions; `/company/preissersolutions` answers 404) | Live. Renaming the handle is still open |
 
 ---
 

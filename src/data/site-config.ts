@@ -8,12 +8,22 @@ export const siteConfig = {
     location: "Hays, Kansas",
   },
   social: {
-    // NOTE: URLs set in advance to canonical handles — once pages are created/renamed,
-    // the JSON-LD sameAs array is immediately correct without a code deploy.
-    linkedin: "https://www.linkedin.com/company/preissersolutions",
-    facebook: "https://www.facebook.com/preissersolutions",
-    twitter: "https://x.com/preissersolutions",
-    github: "https://github.com/preissersolutions",
+    // The company's profiles as they exist today (each opened 2026-12-21). These
+    // feed the footer link and the JSON-LD sameAs array, so an address here must
+    // answer: until that day this block held the handles the pages were meant to
+    // get (/company/preissersolutions, facebook.com/preissersolutions,
+    // x.com/preissersolutions, github.com/preissersolutions), and all four were
+    // dead: the footer's LinkedIn link opened a 404 and the structured data told
+    // search engines the company's profiles were pages that do not exist.
+    // The LinkedIn and Facebook pages still carry their old handles. When a page
+    // is renamed, or an X or GitHub organisation account is created, change the
+    // one line here. An empty string means "no such profile": it is left out of
+    // sameAs (src/lib/seo/schema.ts) and the footer.
+    linkedin: "https://www.linkedin.com/company/preisser-tech",
+    facebook: "https://www.facebook.com/preissertech",
+    instagram: "https://www.instagram.com/preissersolutions/",
+    twitter: "",
+    github: "",
     crunchbase: "https://www.crunchbase.com/organization/preisser-solutions",
     linkedinPersonal: "https://www.linkedin.com/in/tyler-preisser",
     tylerPreisser: "https://tylerpreisser.com",
