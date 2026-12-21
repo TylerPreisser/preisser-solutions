@@ -755,7 +755,59 @@ const delayStage = (ms) => async (context) => {
     return route.fulfill({ response: res, body });
   });
 };
+// The cold-open check below holds the stage's code until the check itself lets it go, and waits for the
+// sheet's own entrance to finish before it samples. It used to hold the code for a fixed 2.5s and sample
+// after a fixed wait (900ms plus up to 2.2s for opacity to pass 0.95), which raced the entrance, a 600ms
+// CSS transition with a 100ms stagger (globals.css .ps-dialog-reveal, nth-child(2)), on a slow WebKit:
+//   2026-12-08 PC, bff25a2: "heading moved -1.5px", sampled with the 30px rise 95% done (0.05 x 30 = 1.5)
+//   2026-12-21 cloud n2-standard-16, 1ede2ca, twice: "heading is in the DOM but not visible while the stage
+//   code loads", the entrance not past 0.95 within the wait (no product code gates it on the chunk).
+// "At once" is now checked on the entrance's own declared timing (at most 1s), not on the machine's speed.
+const holdStage = () => {
+  let release;
+  const released = new Promise((r) => { release = r; });
+  let cap;
+  return {
+    release: () => { release(); clearTimeout(cap); },
+    before: async (context) => {
+      await context.route("**/_next/static/chunks/**/*.js", async (route) => {
+        try {
+          const res = await route.fetch();
+          const body = await res.text();
+          // Bounded, so a check that dies before releasing cannot hang the run.
+          if (body.includes("mc-elara-anchor")) await Promise.race([released, new Promise((r) => { cap = setTimeout(r, 60000); })]);
+          await route.fulfill({ response: res, body });
+        } catch {
+          await route.abort().catch(() => {}); // the context closed while the code was held (a failed check)
+        }
+      });
+    },
+  };
+};
+// Waits until the sheet's entrance (the panel's slide-up and every .ps-dialog-reveal child) has no finite
+// animation still running, and reports how long the MarCommand block's own entrance is declared to run.
+const settleEntrance = (page) => page.evaluate(async () => {
+  const panel = document.querySelector(".ps-dialog-panel");
+  const h4 = [...panel.querySelectorAll("h4")].find((h) => h.textContent === "MarCommand");
+  const section = h4 ? h4.closest("section") : null;
+  const els = [panel, ...panel.querySelectorAll(".ps-dialog-reveal")];
+  const finite = (a) => !!a.effect && a.effect.getComputedTiming().endTime !== Infinity;
+  const running = () => els.flatMap((el) => el.getAnimations()).filter((a) => finite(a) && a.playState === "running");
+  // Read before waiting: a finished transition drops out of getAnimations(). Nothing left = it already ended.
+  const blockEnd = section ? Math.max(0, ...section.getAnimations().filter(finite).map((a) => a.effect.getComputedTiming().endTime)) : 0;
+  const deadline = performance.now() + 20000;
+  let left = running();
+  while (left.length && performance.now() < deadline) {
+    await Promise.race([
+      Promise.allSettled(left.map((a) => a.finished)),
+      new Promise((r) => setTimeout(r, Math.max(0, deadline - performance.now()))),
+    ]);
+    left = running();
+  }
+  return { blockEnd, left: left.map((a) => `${a.transitionProperty || a.animationName || "animation"} on .${String(a.effect.target && a.effect.target.className).split(" ")[0]}`) };
+});
 for (const [s, engine] of [[SIZES[7], "chromium"], [SIZES[4], "chromium"], [SIZES[1], "chromium"], [SIZES[7], "webkit"]]) {
+  const held = holdStage();
   await check(`cold open ${s.name} ${engine}: heading at once, stage box held, nothing moves when the code lands`, ctxFor(s), async (page) => {
     const read = () => page.evaluate(() => {
       const panel = document.querySelector(".ps-dialog-panel");
@@ -773,16 +825,20 @@ for (const [s, engine] of [[SIZES[7], "chromium"], [SIZES[4], "chromium"], [SIZE
         stageSvg: !!panel.querySelector(".mc-sheet .mc-stage svg"),
       };
     });
-    await openSheet(page);
-    // the sheet's own fade-in (staggered, under 1s) is part of "at once"
-    await page.waitForFunction(() => {
-      const h = [...document.querySelectorAll(".ps-dialog-panel h4")].find((x) => x.textContent === "MarCommand");
-      return !!h && parseFloat(getComputedStyle(h.closest("section")).opacity) > 0.95;
-    }, null, { timeout: 2200 }).catch(() => {}); // still inside the 2.5s the stage code is held back
-    const cold = await read();
+    let cold;
+    try {
+      await openSheet(page);
+      // the sheet's own fade-in (staggered, under 1s by its declared timing) is part of "at once"
+      const entrance = await settleEntrance(page);
+      assert.deepEqual(entrance.left, [], `the sheet's entrance never finished (20s): ${entrance.left.join(", ")}`);
+      assert.ok(entrance.blockEnd <= 1000, `the MarCommand block's entrance is declared to run ${entrance.blockEnd}ms; "at once" allows 1000ms`);
+      cold = await read(); // the stage code is still held: only this check releases it, below
+    } finally {
+      held.release();
+    }
     assert.ok(cold.h4, "no MarCommand heading while the stage code is still loading");
     assert.ok(cold.h4Visible, "heading is in the DOM but not visible while the stage code loads");
-    assert.equal(cold.stageSvg, false, "sampled too late: the stage had already landed");
+    assert.equal(cold.stageSvg, false, "sampled too late: the stage had already landed (is the held chunk still found by 'mc-elara-anchor'?)");
     assert.equal(cold.busy, 1, "no loading stage box while the code loads");
     await page.waitForSelector(".ps-dialog-panel .mc-sheet .mc-stage svg", { timeout: 15000 });
     await page.waitForTimeout(500);
@@ -790,7 +846,8 @@ for (const [s, engine] of [[SIZES[7], "chromium"], [SIZES[4], "chromium"], [SIZE
     assert.ok(Math.abs(warm.ctaTop - cold.ctaTop) <= 1, `Reach out moved ${(warm.ctaTop - cold.ctaTop).toFixed(1)}px when the code landed`);
     assert.ok(Math.abs(warm.sh - cold.sh) <= 1, `sheet height changed ${warm.sh - cold.sh}px when the code landed`);
     assert.ok(Math.abs(warm.h4Top - cold.h4Top) <= 1, `heading moved ${(warm.h4Top - cold.h4Top).toFixed(1)}px`);
-  }, { noOpen: true, engine, before: delayStage(2500) });
+  }, { noOpen: true, engine, before: held.before });
+  held.release(); // a check filtered out by PS_TEST_ONLY never ran: let nothing stay held
 }
 
 // ---------------------------------------------------------------------------------------- stage flaws
