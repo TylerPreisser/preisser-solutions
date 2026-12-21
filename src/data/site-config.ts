@@ -18,6 +18,22 @@ export const siteConfig = {
     linkedinPersonal: "https://www.linkedin.com/in/tyler-preisser",
     tylerPreisser: "https://tylerpreisser.com",
   },
+  // The company mission statement, in the owner's words (2026-12-21, ADR-0035).
+  // It ships VERBATIM everywhere it appears: do not reword, tighten or reorder it.
+  // The four sentences are grouped into three paragraphs for the About page; joined
+  // with single spaces they are the statement exactly as he wrote it
+  // (`missionStatement` below). The structured data, the /preisser-solutions page
+  // and the About FAQ all read it from here. The hand-written copies in
+  // public/llms.txt, public/llms-full.txt and public/ai.txt are checked against
+  // it by scripts/validate-seo.mjs.
+  mission: {
+    heading: "Our Mission",
+    paragraphs: [
+      "Our mission is to give small and mid-sized businesses access to the same powerful technology that has historically been reserved for large corporations.",
+      "For too long, the cost and complexity of advanced technology have put independent businesses at a disadvantage. We believe the size of a business shouldn't limit its ability to compete, innovate, or grow.",
+      "By providing enterprise-grade technology, AI, and automation at a price small and mid-sized businesses can afford, we give them the tools to level the playing field and give them a real opportunity to compete with larger corporations.",
+    ],
+  },
   founder: {
     name: "Tyler Preisser",
     title: "Founder & Owner",
@@ -138,3 +154,6 @@ export const siteConfig = {
   //     removes those outcomes from the homepage and no gate would catch it.
   // Do not re-add either key without checking those homes first.
 } as const;
+
+/** The mission statement as one string, exactly as the owner wrote it (ADR-0035). */
+export const missionStatement: string = siteConfig.mission.paragraphs.join(" ");

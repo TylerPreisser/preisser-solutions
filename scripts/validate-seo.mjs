@@ -676,8 +676,13 @@ function missionMisses(paragraphs, sources) {
       continue;
     }
     if (src.kind === "html") {
-      const html = normHtml(src.text);
-      if (!paragraphs.every((para) => html.includes(para))) misses.push(src.label);
+      // The VISIBLE section, not the page: the statement is also in the page's
+      // JSON-LD and FAQ, which would let this pass with the section gone. The
+      // section sets a phrase in a <span>, so tags come out before comparing.
+      const open = src.text.indexOf('id="mission"');
+      const close = open === -1 ? -1 : src.text.indexOf("</section>", open);
+      const section = close === -1 ? "" : normHtml(src.text.slice(open, close).replace(/<[^>]*>/g, ""));
+      if (!paragraphs.every((para) => section.includes(para))) misses.push(src.label);
     } else if (src.kind === "ai") {
       const stripped = squash(src.text.replace(/^#\s?/gm, " "));
       if (!stripped.includes(statement)) misses.push(src.label);
@@ -705,7 +710,7 @@ function missionMisses(paragraphs, sources) {
       { label: "public/llms.txt", kind: "txt", text: readIf(path.join(PUBLIC_DIR, "llms.txt")) },
       { label: "public/llms-full.txt", kind: "txt", text: readIf(path.join(PUBLIC_DIR, "llms-full.txt")) },
       { label: "public/ai.txt", kind: "ai", text: readIf(path.join(PUBLIC_DIR, "ai.txt")) },
-      { label: "out/about (built About page)", kind: "html", text: aboutHtml },
+      { label: "out/about (the Our Mission section of the built About page)", kind: "html", text: aboutHtml },
     ]);
     if (misses.length === 0) {
       pass("mission statement present verbatim in llms.txt, llms-full.txt, ai.txt and the About page");

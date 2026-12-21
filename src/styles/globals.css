@@ -4207,6 +4207,70 @@ ul, ol {
   }
 }
 
+/* About: Our Mission (ADR-0035). The statement sits in the same 820px reading
+   column as the rest of the page. Its first sentence is set large, the way the
+   page sets a heading; the label above it is the section's real h2. */
+.ps-mission {
+  /* The section below brings its own top padding; two full paddings back to
+     back left a 200px hole between the statement and the page's next line. */
+  padding-bottom: 0;
+}
+
+.ps-mission__inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ps-mission__accent {
+  /* The hero's device: brand blue on the phrase the line turns on. Large bold
+     type only (24px and up), where #1590FF clears 3:1 on white. */
+  color: var(--color-primary);
+}
+
+.ps-mission__label {
+  display: block;
+  margin: 0 0 20px;
+}
+
+.ps-mission__lead {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--theme-text-primary);
+  text-wrap: balance;
+}
+
+.ps-mission__body {
+  margin-top: 28px;
+  padding-left: 24px;
+  border-left: 2px solid var(--color-primary);
+}
+
+.ps-mission__body p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--theme-text-secondary);
+  text-wrap: pretty;
+}
+
+.ps-mission__body p + p {
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .ps-mission__body {
+    margin-top: 22px;
+    padding-left: 18px;
+  }
+
+  .ps-mission__body p {
+    font-size: 1.0625rem;
+  }
+}
+
 /* Section header */
 .ps-section-header {
   text-align: center;

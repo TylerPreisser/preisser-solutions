@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { siteConfig } from "@/data/site-config";
+import { missionStatement, siteConfig } from "@/data/site-config";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -14,6 +14,12 @@ import { InternalLinkBlock } from "@/components/seo/InternalLinkBlock";
 
 // R-section-6 additions — 4 About-page FAQs, also emitted as FAQPage JSON-LD.
 const aboutFaqs = [
+  {
+    // The answer is the mission statement itself, verbatim (ADR-0035): this is
+    // the question-and-answer form search and AI engines lift a mission from.
+    question: "What is Preisser Solutions' mission?",
+    answer: missionStatement,
+  },
   {
     question: "Who owns Preisser Solutions?",
     answer:
@@ -35,6 +41,38 @@ const aboutFaqs = [
       "No. All design, code, and AI work is delivered directly by Tyler Preisser. No agency handoff, no subcontractor maze.",
   },
 ];
+
+// Presentation only; the words are siteConfig.mission's and are never edited here.
+// The phrase the statement turns on is set in the brand blue, the way the hero
+// sets its last line, and "mid-sized" is kept on one line so a wrap can never
+// leave "mid-" hanging at a line end. If the phrase is ever absent from the
+// text, the sentence renders plain.
+const MISSION_ACCENT = "the same powerful technology";
+
+function keepTogether(text: string) {
+  return text.split("mid-sized").flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <span key={i} style={{ whiteSpace: "nowrap" }}>
+            mid-sized
+          </span>,
+          part,
+        ],
+  );
+}
+
+function MissionLead({ text }: { text: string }) {
+  const at = text.indexOf(MISSION_ACCENT);
+  if (at === -1) return <>{keepTogether(text)}</>;
+  return (
+    <>
+      {keepTogether(text.slice(0, at))}
+      <span className="ps-mission__accent">{MISSION_ACCENT}</span>
+      {keepTogether(text.slice(at + MISSION_ACCENT.length))}
+    </>
+  );
+}
 
 export const metadata: Metadata = {
   title: "About Tyler Preisser",
@@ -115,6 +153,32 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        {/* Our Mission (ADR-0035). The owner's statement, verbatim, as the first
+            thing under the hero: why the company exists, before who runs it.
+            The first sentence is set as the statement; the other three follow
+            as its reasoning. The words live in src/data/site-config.ts. */}
+        <section
+          id="mission"
+          className="ps-section-white ps-mission"
+          aria-labelledby="mission-heading"
+        >
+          <div className="ps-container">
+            <div className="ps-mission__inner">
+              <h2 id="mission-heading" className="ps-eyebrow-light ps-mission__label">
+                {siteConfig.mission.heading}
+              </h2>
+              <p className="ps-mission__lead">
+                <MissionLead text={siteConfig.mission.paragraphs[0]} />
+              </p>
+              <div className="ps-mission__body">
+                {siteConfig.mission.paragraphs.slice(1).map((paragraph) => (
+                  <p key={paragraph}>{keepTogether(paragraph)}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Lead intro — engineered for AI quote extraction. Visually-hidden H2
             preserves semantic structure without competing with the main H1 above. */}
