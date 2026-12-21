@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/home/hero";
+import { MissionSection } from "@/components/mission/mission-section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/data/site-config";
 
@@ -162,6 +163,11 @@ export default function HomePage() {
           collapsed vs. visible markup. The research found no credible evidence
           in either direction. The honest falsifier is Search Console
           impressions for /locations/* over the next 4-8 weeks. */}
+      {/* Our Mission (ADR-0036). The owner's statement, verbatim, as the last
+          thing said before "Get in Touch": what we sell, how we work, the work
+          itself, then why. Same section as the About page; it stands on the
+          page's own ground so the closing block below still blends in. */}
+      <MissionSection page="home" />
       <CtaSection />
     </>
   );

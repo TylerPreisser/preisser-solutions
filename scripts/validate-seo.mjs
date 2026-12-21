@@ -711,9 +711,10 @@ function missionMisses(paragraphs, sources) {
       { label: "public/llms-full.txt", kind: "txt", text: readIf(path.join(PUBLIC_DIR, "llms-full.txt")) },
       { label: "public/ai.txt", kind: "ai", text: readIf(path.join(PUBLIC_DIR, "ai.txt")) },
       { label: "out/about (the Our Mission section of the built About page)", kind: "html", text: aboutHtml },
+      { label: "out/index.html (the Our Mission section of the built home page)", kind: "html", text: readIf(path.join(OUT_DIR, "index.html")) },
     ]);
     if (misses.length === 0) {
-      pass("mission statement present verbatim in llms.txt, llms-full.txt, ai.txt and the About page");
+      pass("mission statement present verbatim in llms.txt, llms-full.txt, ai.txt, the About page and the home page");
     } else {
       for (const m of misses) fail(`mission statement missing or altered in ${m}`);
     }

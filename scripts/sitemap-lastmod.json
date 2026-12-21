@@ -1,938 +1,938 @@
 {
   "/": {
-    "hash": "adf73a351b26ab70",
+    "hash": "fac8ef2f7ab98009",
     "lastmod": "2026-12-21"
   },
   "/about": {
-    "hash": "17d29611fbc97e59",
+    "hash": "25a2ec22eae8920d",
     "lastmod": "2026-12-21"
   },
   "/ai-agents": {
-    "hash": "e3d36b6bd4a65db6",
+    "hash": "49c424283843563c",
     "lastmod": "2026-12-21"
   },
   "/blog": {
-    "hash": "0a6a7cb3b5beb54a",
+    "hash": "2c85749f9b509d86",
     "lastmod": "2026-12-21"
   },
   "/blog/aeo-vs-geo-vs-seo": {
-    "hash": "336a89ff2b056b8a",
+    "hash": "b971405dbc2d7eb9",
     "lastmod": "2026-12-21"
   },
   "/blog/ai-automation-cost-kansas": {
-    "hash": "c2c0905656aea3b7",
+    "hash": "aeb1a2d409eeddd0",
     "lastmod": "2026-12-21"
   },
   "/blog/ai-vs-traditional-workflow-automation": {
-    "hash": "1a68a665d6a09b4d",
+    "hash": "fc7899b0e1994d5a",
     "lastmod": "2026-12-21"
   },
   "/blog/ai-without-replacing-staff-kansas": {
-    "hash": "3205dde7fa99140f",
+    "hash": "74ea26cfc8be5b40",
     "lastmod": "2026-12-21"
   },
   "/blog/best-automations-contractors": {
-    "hash": "20382876d40fd75d",
+    "hash": "e706456ceca809f0",
     "lastmod": "2026-12-21"
   },
   "/blog/best-automations-insurance": {
-    "hash": "628cc315fdd07046",
+    "hash": "7e60cc064bd3985e",
     "lastmod": "2026-12-21"
   },
   "/blog/best-automations-trucking": {
-    "hash": "a114c1f3875e76a3",
+    "hash": "7fccfb8b79ca08ea",
     "lastmod": "2026-12-21"
   },
   "/blog/custom-crm-vs-hubspot-vs-salesforce": {
-    "hash": "6dbb6a713ed79163",
+    "hash": "9362c27e9ffd090a",
     "lastmod": "2026-12-21"
   },
   "/blog/gbp-optimization-guide": {
-    "hash": "7b620514f5805a34",
+    "hash": "94e0232bc8692288",
     "lastmod": "2026-12-21"
   },
   "/blog/local-seo-checklist-kansas": {
-    "hash": "fddc7855d986bce7",
+    "hash": "08fae07f14ad67e2",
     "lastmod": "2026-12-21"
   },
   "/blog/missed-call-roi-calculator": {
-    "hash": "9ea79ec84e4d57e4",
+    "hash": "f5e83f2e8b7be736",
     "lastmod": "2026-12-21"
   },
   "/blog/reactivate-old-leads": {
-    "hash": "a85491295017bf4f",
+    "hash": "3d68f61759871e53",
     "lastmod": "2026-12-21"
   },
   "/blog/track-marketing-roi": {
-    "hash": "2cf1d6c83094b167",
+    "hash": "79216fb2fad7f223",
     "lastmod": "2026-12-21"
   },
   "/blog/website-for-ai-search": {
-    "hash": "38f53f54ff8d4db0",
+    "hash": "54af1e62b23a2a72",
     "lastmod": "2026-12-21"
   },
   "/blog/website-redesign-checklist": {
-    "hash": "732f09b1cbc1e2d1",
+    "hash": "adcbb0abb319bf12",
     "lastmod": "2026-12-21"
   },
   "/blog/what-is-ai-automation-for-small-businesses": {
-    "hash": "5eeeacafc4f8b3b2",
+    "hash": "1e221c2419733938",
     "lastmod": "2026-12-21"
   },
   "/blog/what-is-ai-search-optimization": {
-    "hash": "50aa0f9048a16ae4",
+    "hash": "02923ef18ca62bdf",
     "lastmod": "2026-12-21"
   },
   "/blog/what-is-an-ai-native-website": {
-    "hash": "f46375aef509f987",
+    "hash": "3ad206180497a173",
     "lastmod": "2026-12-21"
   },
   "/blog/what-is-llms-txt": {
-    "hash": "0fd1f41b0e5c65b6",
+    "hash": "f754a16468b7a073",
     "lastmod": "2026-12-21"
   },
   "/blog/when-to-build-custom-dashboard": {
-    "hash": "7659ff0641d41e34",
+    "hash": "4fa88931c75fc248",
     "lastmod": "2026-12-21"
   },
   "/blog/why-small-business-sites-dont-convert": {
-    "hash": "3f1b76cbcca86cd6",
+    "hash": "24757edac4ee670d",
     "lastmod": "2026-12-21"
   },
   "/business-automation": {
-    "hash": "d70edb5f07cc41e2",
+    "hash": "c045c891898f8fde",
     "lastmod": "2026-12-21"
   },
   "/case-studies": {
-    "hash": "518bf93bed6a0dc6",
+    "hash": "bf9efdaf22ff1ad4",
     "lastmod": "2026-12-21"
   },
   "/case-studies/after-hours-call-triage": {
-    "hash": "f0fdea5cde9dbd5b",
+    "hash": "90e0916936102d56",
     "lastmod": "2026-12-21"
   },
   "/case-studies/agentic-coding-specialists": {
-    "hash": "129afae63e4148a2",
+    "hash": "38fa85b8df1ef9fa",
     "lastmod": "2026-12-21"
   },
   "/case-studies/ai-document-analysis": {
-    "hash": "f00eb9df35866c7f",
+    "hash": "fbd940cd0912d556",
     "lastmod": "2026-12-21"
   },
   "/case-studies/ai-email-digest": {
-    "hash": "357bcb709fb9eee8",
+    "hash": "97d4158b6dad9eac",
     "lastmod": "2026-12-21"
   },
   "/case-studies/ai-fitness-wellness-agent": {
-    "hash": "45025f82fbd11756",
+    "hash": "ba60b821cfcddc9b",
     "lastmod": "2026-12-21"
   },
   "/case-studies/ai-invoice-processing-platform": {
-    "hash": "f3cce482887cc73e",
+    "hash": "f182ddadea760e14",
     "lastmod": "2026-12-21"
   },
   "/case-studies/ai-trend-behavioral-analysis": {
-    "hash": "ba5428aa8d6a279f",
+    "hash": "f4953ad0c2c1fee7",
     "lastmod": "2026-12-21"
   },
   "/case-studies/alliant-mgu-insurance": {
-    "hash": "2459f60c6610bf82",
+    "hash": "f38d3727343105ba",
     "lastmod": "2026-12-21"
   },
   "/case-studies/alpha-matrix": {
-    "hash": "890715a4a25a8d53",
+    "hash": "04a363bf0c4a0219",
     "lastmod": "2026-12-21"
   },
   "/case-studies/cassidy-hvac-marketing-engine": {
-    "hash": "84edbf6a0723ba7f",
+    "hash": "6677a114d13aa744",
     "lastmod": "2026-12-21"
   },
   "/case-studies/cassidy-hvac-reactivation": {
-    "hash": "b8e88fd18e6beab7",
+    "hash": "5b9fd579fe4ff195",
     "lastmod": "2026-12-21"
   },
   "/case-studies/chicago-bus-operator": {
-    "hash": "15425d4724334e4b",
+    "hash": "c6b500a29ac1e707",
     "lastmod": "2026-12-21"
   },
   "/case-studies/contact-form-crm-pipeline": {
-    "hash": "190a53176c2a0ccf",
+    "hash": "b6da3d75c4fcf74c",
     "lastmod": "2026-12-21"
   },
   "/case-studies/custom-local-ai-models": {
-    "hash": "8b1b8109dd051bd8",
+    "hash": "ddb2b8d612b7f2cf",
     "lastmod": "2026-12-21"
   },
   "/case-studies/farmbooks": {
-    "hash": "59253f6f722cb85d",
+    "hash": "9ffb07b60e509e9b",
     "lastmod": "2026-12-21"
   },
   "/case-studies/hg-oil-ai-invoice-processing": {
-    "hash": "22abab98a10ee2ee",
+    "hash": "664c08b471fc0dfb",
     "lastmod": "2026-12-21"
   },
   "/case-studies/hg-oil-inventory-system": {
-    "hash": "40b425f98969169a",
+    "hash": "d9c5e4c0b2a48629",
     "lastmod": "2026-12-21"
   },
   "/case-studies/hiring-pipeline-robin": {
-    "hash": "32331fa68564bbd6",
+    "hash": "1b885947e6a3a337",
     "lastmod": "2026-12-21"
   },
   "/case-studies/iron-and-oak-podcast": {
-    "hash": "ad24e77086f9bbfe",
+    "hash": "a4035296dca435cb",
     "lastmod": "2026-12-21"
   },
   "/case-studies/marcommand": {
-    "hash": "badbfefaff23c5c1",
+    "hash": "c1cc0ae808c1dc5b",
     "lastmod": "2026-12-21"
   },
   "/case-studies/marcommand-engine": {
-    "hash": "8c68ca94f954e393",
+    "hash": "0776c556f25b831d",
     "lastmod": "2026-12-21"
   },
   "/case-studies/nwks-encounter": {
-    "hash": "68a10a14d77e4133",
+    "hash": "c5e4d944c40502f1",
     "lastmod": "2026-12-21"
   },
   "/case-studies/preisser-back-office": {
-    "hash": "d61e8238de41bfb7",
+    "hash": "2b793d328a179c9c",
     "lastmod": "2026-12-21"
   },
   "/case-studies/preisser-solutions-site": {
-    "hash": "0d5f5ce47e9c3b12",
+    "hash": "3e5daf0ae95bae46",
     "lastmod": "2026-12-21"
   },
   "/case-studies/query-dominance": {
-    "hash": "b8a971007de66a7e",
+    "hash": "947d40ce3c8317e6",
     "lastmod": "2026-12-21"
   },
   "/case-studies/tyler-preisser-site": {
-    "hash": "3c60b81e2f3c0361",
+    "hash": "8edbcc886a6b27a3",
     "lastmod": "2026-12-21"
   },
   "/case-studies/wife-supply-co": {
-    "hash": "cb364cecef17c664",
+    "hash": "b3d5d666a98b09b8",
     "lastmod": "2026-12-21"
   },
   "/compare/adams-brown": {
-    "hash": "354ffdc395d89d2b",
+    "hash": "00f1de17d690908c",
     "lastmod": "2026-12-21"
   },
   "/compare/ai-search-optimization-vs-traditional-seo": {
-    "hash": "5a66b564186ffeb3",
+    "hash": "1accb90d4ce2e386",
     "lastmod": "2026-12-21"
   },
   "/compare/akeratos": {
-    "hash": "6005d8979d7cc58e",
+    "hash": "16b098b6c4b8c673",
     "lastmod": "2026-12-21"
   },
   "/compare/best-web-design-company-hays-kansas": {
-    "hash": "1ea2d1eb16b7349d",
+    "hash": "43176f99eb1e872f",
     "lastmod": "2026-12-21"
   },
   "/compare/bubble-vs-custom-coded": {
-    "hash": "c73a6b6222fb692a",
+    "hash": "9ed4cd812fdfd76e",
     "lastmod": "2026-12-21"
   },
   "/compare/csg-media": {
-    "hash": "ccd9e12b2c0a44a5",
+    "hash": "cca10b3391c7292d",
     "lastmod": "2026-12-21"
   },
   "/compare/flutterflow-vs-custom-coded": {
-    "hash": "0e633ec0738fea7e",
+    "hash": "591d266e2624a7b2",
     "lastmod": "2026-12-21"
   },
   "/compare/hubspot-vs-custom-crm": {
-    "hash": "309e3db407a4b304",
+    "hash": "6d4a1f3722d0c78a",
     "lastmod": "2026-12-21"
   },
   "/compare/kc-web-designer": {
-    "hash": "f582c9409522fbab",
+    "hash": "047013bd87116d12",
     "lastmod": "2026-12-21"
   },
   "/compare/local-seo-vs-paid-ads": {
-    "hash": "2f1c9ac2ee361b6d",
+    "hash": "fe1b82cd090cb0a8",
     "lastmod": "2026-12-21"
   },
   "/compare/make-com-vs-custom-automation": {
-    "hash": "b3721288aab2f02f",
+    "hash": "d23b14a442f43560",
     "lastmod": "2026-12-21"
   },
   "/compare/pluto-sites": {
-    "hash": "7a6ae4b00de523d5",
+    "hash": "fbfdc2b7089dd899",
     "lastmod": "2026-12-21"
   },
   "/compare/salesforce-vs-custom-crm": {
-    "hash": "fb1846965584a7ac",
+    "hash": "983b3333d977b9ee",
     "lastmod": "2026-12-21"
   },
   "/compare/shopify-vs-custom-ecommerce": {
-    "hash": "f3cd006c43d8462f",
+    "hash": "944d125cc9f5ac5d",
     "lastmod": "2026-12-21"
   },
   "/compare/squarespace-vs-custom": {
-    "hash": "ac5323195191cdd4",
+    "hash": "579b5a34b0f748d7",
     "lastmod": "2026-12-21"
   },
   "/compare/vs-kc-ai-pro": {
-    "hash": "0bc898143222ac2e",
+    "hash": "61cb69c1ea4cf6e5",
     "lastmod": "2026-12-21"
   },
   "/compare/vs-lithium-marketing": {
-    "hash": "16b946b2b6f1f56d",
+    "hash": "0807ae5e86434d4e",
     "lastmod": "2026-12-21"
   },
   "/compare/vs-marketing-agency": {
-    "hash": "91bf3ee4f5d84cab",
+    "hash": "d5120713f1796f79",
     "lastmod": "2026-12-21"
   },
   "/compare/vs-opinosis": {
-    "hash": "62e1c477793314ff",
+    "hash": "0a46fa2dade798f1",
     "lastmod": "2026-12-21"
   },
   "/compare/vs-virtual-assistant": {
-    "hash": "c7d4b2ead60b1aa4",
+    "hash": "d0835cd831857f84",
     "lastmod": "2026-12-21"
   },
   "/compare/webflow-vs-custom-coded": {
-    "hash": "eb0984cc56528a17",
+    "hash": "cb18f24694167815",
     "lastmod": "2026-12-21"
   },
   "/compare/wix-vs-custom": {
-    "hash": "f1a10ed01105935c",
+    "hash": "39e84184023d6a1a",
     "lastmod": "2026-12-21"
   },
   "/compare/wordpress-vs-custom-coded-website": {
-    "hash": "aafb8c33af4cbef1",
+    "hash": "75340b80d7e1cca4",
     "lastmod": "2026-12-21"
   },
   "/compare/zapier-vs-custom-automation-small-business": {
-    "hash": "769cdaded10a9729",
+    "hash": "afe278e5c595badc",
     "lastmod": "2026-12-21"
   },
   "/contact": {
-    "hash": "e3b41e8e08fe25b2",
+    "hash": "cff8e7c74f0731a6",
     "lastmod": "2026-12-21"
   },
   "/faq": {
-    "hash": "8b72a3a730ccba67",
+    "hash": "2f2857e384c440c2",
     "lastmod": "2026-12-21"
   },
   "/industries/hvac": {
-    "hash": "7f141d5506793652",
+    "hash": "5799d6f3e89d5a8e",
     "lastmod": "2026-12-21"
   },
   "/industries/hvac-ai-receptionist": {
-    "hash": "83fa4fbfedbc4529",
+    "hash": "2ecb36f5082fe34a",
     "lastmod": "2026-12-21"
   },
   "/industries/hvac-local-seo-kansas": {
-    "hash": "17bed82821aaad5c",
+    "hash": "6997ec783aa09350",
     "lastmod": "2026-12-21"
   },
   "/industries/insurance-financial": {
-    "hash": "5e453ea0a6c05810",
+    "hash": "7f8a17cced050829",
     "lastmod": "2026-12-21"
   },
   "/industries/manufacturing": {
-    "hash": "4439158220fff4d6",
+    "hash": "9985dcbfc3b74c22",
     "lastmod": "2026-12-21"
   },
   "/industries/oil-gas": {
-    "hash": "78d32d0bd368b5dc",
+    "hash": "1c2bdeaa74ddc767",
     "lastmod": "2026-12-21"
   },
   "/industries/retail": {
-    "hash": "8f8bc89788a2dd10",
+    "hash": "7aa24fdd5b4d9044",
     "lastmod": "2026-12-21"
   },
   "/industries/trucking-logistics": {
-    "hash": "f752d4b04016560c",
+    "hash": "6738542013081f5a",
     "lastmod": "2026-12-21"
   },
   "/insights/business-website-not-getting-traffic": {
-    "hash": "44940f414732a3a8",
+    "hash": "69859e7a2867c361",
     "lastmod": "2026-12-21"
   },
   "/insights/get-more-local-customers-from-google": {
-    "hash": "2b42867522f8c5fb",
+    "hash": "3e30eefd996111cd",
     "lastmod": "2026-12-21"
   },
   "/insights/google-business-profile-not-getting-calls": {
-    "hash": "24213d494ebf2e9e",
+    "hash": "b1128797a8cf5ed4",
     "lastmod": "2026-12-21"
   },
   "/insights/llms-txt-small-business-website": {
-    "hash": "2be36fafd8797c82",
+    "hash": "231b26fb9d95cf6f",
     "lastmod": "2026-12-21"
   },
   "/insights/small-business-website-not-generating-leads": {
-    "hash": "66c71aace5407e1f",
+    "hash": "de8364206ff7ab51",
     "lastmod": "2026-12-21"
   },
   "/insights/website-loads-slow-on-mobile": {
-    "hash": "49e994f10924aeab",
+    "hash": "3db4466cfed60bdf",
     "lastmod": "2026-12-21"
   },
   "/insights/website-not-showing-up-on-google": {
-    "hash": "5e53eb007e2d1aa3",
+    "hash": "01dea72705785fc8",
     "lastmod": "2026-12-21"
   },
   "/integrations": {
-    "hash": "a2e180ba70cf28ca",
+    "hash": "1af63556f578c922",
     "lastmod": "2026-12-21"
   },
   "/locations": {
-    "hash": "3c0a314b4914cee9",
+    "hash": "1818e585daa665f7",
     "lastmod": "2026-12-21"
   },
   "/locations/arkansas-city-kansas-web-design": {
-    "hash": "5d859f180c9548ae",
+    "hash": "cd95fece6a9a371b",
     "lastmod": "2026-12-21"
   },
   "/locations/atchison-kansas-web-design": {
-    "hash": "4eb4940285c7d559",
+    "hash": "528c87149c751e4a",
     "lastmod": "2026-12-21"
   },
   "/locations/beloit-kansas-web-design": {
-    "hash": "329f04e0c07c1734",
+    "hash": "320e866456bcdb12",
     "lastmod": "2026-12-21"
   },
   "/locations/chanute-kansas-web-design": {
-    "hash": "da689931d298ea16",
+    "hash": "17bfd726d70cb6ca",
     "lastmod": "2026-12-21"
   },
   "/locations/coffeyville-kansas-web-design": {
-    "hash": "f1be997687f11454",
+    "hash": "aaf4adba7e3882fe",
     "lastmod": "2026-12-21"
   },
   "/locations/colby-kansas-web-design": {
-    "hash": "b8216cf1139d8737",
+    "hash": "14795bf09e2785df",
     "lastmod": "2026-12-21"
   },
   "/locations/colorado-springs-colorado-web-design": {
-    "hash": "e550635208a2d10d",
+    "hash": "c450e1eecc16fd99",
     "lastmod": "2026-12-21"
   },
   "/locations/denver-colorado-web-design": {
-    "hash": "b2bebe334aa49e0a",
+    "hash": "b23f6f373d3a7bea",
     "lastmod": "2026-12-21"
   },
   "/locations/derby-kansas-web-design": {
-    "hash": "63ef487cb29bfba3",
+    "hash": "9c8656bb83663ab9",
     "lastmod": "2026-12-21"
   },
   "/locations/dodge-city-kansas": {
-    "hash": "da4849e634c8ecdc",
+    "hash": "858d037dc2d449f0",
     "lastmod": "2026-12-21"
   },
   "/locations/dodge-city-kansas-seo": {
-    "hash": "ca98e69ae716651f",
+    "hash": "591c54dbc5a3d5b8",
     "lastmod": "2026-12-21"
   },
   "/locations/dodge-city-kansas-web-design": {
-    "hash": "a301d470359d87b6",
+    "hash": "625307419ef44c2d",
     "lastmod": "2026-12-21"
   },
   "/locations/ellis-kansas-web-design": {
-    "hash": "ab8e645d7efe9c42",
+    "hash": "448b7325a0d81d3e",
     "lastmod": "2026-12-21"
   },
   "/locations/emporia-kansas-web-design": {
-    "hash": "824015369a4256e3",
+    "hash": "2ae7d2a738bbbd70",
     "lastmod": "2026-12-21"
   },
   "/locations/garden-city-kansas": {
-    "hash": "856ee7894b5a3069",
+    "hash": "47d3c43c87ae0f7f",
     "lastmod": "2026-12-21"
   },
   "/locations/garden-city-kansas-seo": {
-    "hash": "d7b61ef76d159f5b",
+    "hash": "8cf08c236d2731da",
     "lastmod": "2026-12-21"
   },
   "/locations/garden-city-kansas-web-design": {
-    "hash": "6c061a9cd2edfae2",
+    "hash": "015bcb7e82288258",
     "lastmod": "2026-12-21"
   },
   "/locations/goodland-kansas-web-design": {
-    "hash": "39d90085ded70cd4",
+    "hash": "419e1ecb604d08a2",
     "lastmod": "2026-12-21"
   },
   "/locations/great-bend-kansas": {
-    "hash": "9c7849f540dd9df4",
+    "hash": "fdf8d555923ee838",
     "lastmod": "2026-12-21"
   },
   "/locations/great-bend-kansas-digital-marketing": {
-    "hash": "db95280d5ec31161",
+    "hash": "86b35735f976d214",
     "lastmod": "2026-12-21"
   },
   "/locations/great-bend-kansas-web-design": {
-    "hash": "5a15bc83da0521f1",
+    "hash": "53da6dcc7ab0d4cd",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas": {
-    "hash": "53399af999c8c931",
+    "hash": "5767971a4dd288b7",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-custom-software": {
-    "hash": "5bbb8922dfd93b2a",
+    "hash": "f5913d7e908fb508",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-digital-marketing": {
-    "hash": "3de590df03a3d65a",
+    "hash": "e8032f8dc439ff41",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-healthcare-software": {
-    "hash": "62e82aa45735f51a",
+    "hash": "6a1a972c8f415a97",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-hvac-software": {
-    "hash": "4811d95c9287d39c",
+    "hash": "e51c4426dfd23976",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-insurance-software": {
-    "hash": "f79bd6492f9007b4",
+    "hash": "616854478b751709",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-oil-gas-software": {
-    "hash": "18cde3b60a998307",
+    "hash": "fba7a586f4e85232",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-restaurant-marketing": {
-    "hash": "e83f627897c21a35",
+    "hash": "c61d8b7569a0f8b3",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-seo": {
-    "hash": "8fde675f649163d7",
+    "hash": "dee274d37963f87b",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-trucking-software": {
-    "hash": "a977d8080c862d63",
+    "hash": "70a0e9beb4f119ce",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-web-applications": {
-    "hash": "731526f67fc1bbd6",
+    "hash": "3b6b31069c4eba9a",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-web-design": {
-    "hash": "e0efc14c69008d61",
+    "hash": "c06a4d7399c70808",
     "lastmod": "2026-12-21"
   },
   "/locations/hays-kansas-web-development": {
-    "hash": "395037b11194b7f9",
+    "hash": "0dfe6599126cb7c8",
     "lastmod": "2026-12-21"
   },
   "/locations/hill-city-kansas-web-design": {
-    "hash": "58774e2f99862acb",
+    "hash": "16e3663e8aa3e67a",
     "lastmod": "2026-12-21"
   },
   "/locations/hutchinson-kansas-web-design": {
-    "hash": "b795e0c04e5696c4",
+    "hash": "755d132abdbb162e",
     "lastmod": "2026-12-21"
   },
   "/locations/independence-kansas-web-design": {
-    "hash": "e052854598218a4d",
+    "hash": "1c6c7338f6e30603",
     "lastmod": "2026-12-21"
   },
   "/locations/junction-city-kansas-web-design": {
-    "hash": "14c5d7e9421afcd9",
+    "hash": "1375be9c56c6ddf3",
     "lastmod": "2026-12-21"
   },
   "/locations/kansas-city-missouri-custom-software": {
-    "hash": "bade4d8e0cf43437",
+    "hash": "45d83c7ffc6c8c9f",
     "lastmod": "2026-12-21"
   },
   "/locations/lawrence-kansas-custom-software": {
-    "hash": "db7757bb86e726a8",
+    "hash": "63f55c5f354f217d",
     "lastmod": "2026-12-21"
   },
   "/locations/lawrence-kansas-web-design": {
-    "hash": "3a8f7845ba4965ca",
+    "hash": "504a126e4da78afa",
     "lastmod": "2026-12-21"
   },
   "/locations/lenexa-kansas-custom-software": {
-    "hash": "7ff5a1e6a6a78ac5",
+    "hash": "dcc6fb8710056cff",
     "lastmod": "2026-12-21"
   },
   "/locations/liberal-kansas-web-design": {
-    "hash": "7a4eedb8c07d13ba",
+    "hash": "d55e98502f0a869f",
     "lastmod": "2026-12-21"
   },
   "/locations/lincoln-nebraska-web-design": {
-    "hash": "e53edb04ef345ce1",
+    "hash": "96d6eb6425c1bd3b",
     "lastmod": "2026-12-21"
   },
   "/locations/manhattan-kansas": {
-    "hash": "a2384fa85b312c78",
+    "hash": "d7469580d332a964",
     "lastmod": "2026-12-21"
   },
   "/locations/manhattan-kansas-custom-software": {
-    "hash": "21c10e67ce98dfab",
+    "hash": "506c1501125620a6",
     "lastmod": "2026-12-21"
   },
   "/locations/manhattan-kansas-seo": {
-    "hash": "efd0ffc0ff75ad72",
+    "hash": "0a75695ccee9f43d",
     "lastmod": "2026-12-21"
   },
   "/locations/mcpherson-kansas-web-design": {
-    "hash": "96a391de6702b947",
+    "hash": "f15c4ba6c50f85d3",
     "lastmod": "2026-12-21"
   },
   "/locations/newton-kansas-web-design": {
-    "hash": "bca90bf7ff2ca4d8",
+    "hash": "65d607447294db97",
     "lastmod": "2026-12-21"
   },
   "/locations/norton-kansas-web-design": {
-    "hash": "d96c0068a5c6a8e6",
+    "hash": "0e59423a3824a643",
     "lastmod": "2026-12-21"
   },
   "/locations/oakley-kansas-web-design": {
-    "hash": "4c54a1f2f96e1197",
+    "hash": "5c071b03d8f6ab22",
     "lastmod": "2026-12-21"
   },
   "/locations/oklahoma-city-oklahoma-custom-software": {
-    "hash": "2b08b4b0ae6caf65",
+    "hash": "afe0c9199cd4d878",
     "lastmod": "2026-12-21"
   },
   "/locations/olathe-kansas-custom-software": {
-    "hash": "cf0da63200ac8b26",
+    "hash": "d7e05925cdb47135",
     "lastmod": "2026-12-21"
   },
   "/locations/omaha-nebraska-web-design": {
-    "hash": "d226f5917dc014a5",
+    "hash": "158a6d3b48580634",
     "lastmod": "2026-12-21"
   },
   "/locations/ottawa-kansas-web-design": {
-    "hash": "316cd958d504a93e",
+    "hash": "42cb4cc30a0d5ade",
     "lastmod": "2026-12-21"
   },
   "/locations/overland-park-kansas-custom-software": {
-    "hash": "cada521b46e6fdb4",
+    "hash": "d5dca7cf4f119577",
     "lastmod": "2026-12-21"
   },
   "/locations/parsons-kansas-web-design": {
-    "hash": "1a255fb541dd1b42",
+    "hash": "d71bbd74c24e61f1",
     "lastmod": "2026-12-21"
   },
   "/locations/phillipsburg-kansas-web-design": {
-    "hash": "50d22f2d90b7bba5",
+    "hash": "dae0210c0645e6a6",
     "lastmod": "2026-12-21"
   },
   "/locations/pittsburg-kansas-web-design": {
-    "hash": "d5b69e5a68dea16a",
+    "hash": "a95e77d0b4be83c0",
     "lastmod": "2026-12-21"
   },
   "/locations/plainville-kansas-web-design": {
-    "hash": "30bd8b1cffc52a95",
+    "hash": "07596d3194153ce2",
     "lastmod": "2026-12-21"
   },
   "/locations/pratt-kansas-web-design": {
-    "hash": "e7158cfc7e5eb7f3",
+    "hash": "8a45412274259aef",
     "lastmod": "2026-12-21"
   },
   "/locations/salina-kansas": {
-    "hash": "760f435dddf152fe",
+    "hash": "dd7c45ef22a80610",
     "lastmod": "2026-12-21"
   },
   "/locations/salina-kansas-seo": {
-    "hash": "957a0037c1fa6013",
+    "hash": "92fb225f51e77934",
     "lastmod": "2026-12-21"
   },
   "/locations/salina-kansas-web-design": {
-    "hash": "0ef8cae0fa07b3c5",
+    "hash": "23255c40f3431038",
     "lastmod": "2026-12-21"
   },
   "/locations/topeka-kansas": {
-    "hash": "2ea453dc74cf259e",
+    "hash": "3f563efad54a134c",
     "lastmod": "2026-12-21"
   },
   "/locations/topeka-kansas-custom-software": {
-    "hash": "a3c1cf7fe0e45e97",
+    "hash": "9c67b594639e0a9a",
     "lastmod": "2026-12-21"
   },
   "/locations/topeka-kansas-digital-marketing": {
-    "hash": "556bdb0ac22ddc9a",
+    "hash": "fc9c3c7bc780854a",
     "lastmod": "2026-12-21"
   },
   "/locations/topeka-kansas-seo": {
-    "hash": "911f250571a46bc0",
+    "hash": "6d1663347c693944",
     "lastmod": "2026-12-21"
   },
   "/locations/tulsa-oklahoma-web-design": {
-    "hash": "6c7792ae3f3171c2",
+    "hash": "dc5a019c13f7b2df",
     "lastmod": "2026-12-21"
   },
   "/locations/wakeeney-kansas-web-design": {
-    "hash": "860e38bc924ff9fd",
+    "hash": "fae02a6c1049ff00",
     "lastmod": "2026-12-21"
   },
   "/locations/western-kansas-web-design": {
-    "hash": "252282da84d51654",
+    "hash": "4d00866ca203fb8f",
     "lastmod": "2026-12-21"
   },
   "/locations/wichita-kansas": {
-    "hash": "bab23cf1261df93c",
+    "hash": "b3c6a650f501acf5",
     "lastmod": "2026-12-21"
   },
   "/locations/wichita-kansas-custom-software": {
-    "hash": "b0a1348fc3ac90e3",
+    "hash": "2d0767f7ba97e745",
     "lastmod": "2026-12-21"
   },
   "/locations/wichita-kansas-digital-marketing": {
-    "hash": "171a320c65e938a4",
+    "hash": "df6db7d7a7d4c7a6",
     "lastmod": "2026-12-21"
   },
   "/locations/wichita-kansas-seo": {
-    "hash": "77e4f87632bc7518",
+    "hash": "f6274750b4e71a20",
     "lastmod": "2026-12-21"
   },
   "/locations/wichita-kansas-web-applications": {
-    "hash": "94500571cf1dd3b3",
+    "hash": "693f372c6844485c",
     "lastmod": "2026-12-21"
   },
   "/locations/winfield-kansas-web-design": {
-    "hash": "566b67429ae45518",
+    "hash": "3a4bf2c4a729907d",
     "lastmod": "2026-12-21"
   },
   "/preisser-solutions": {
-    "hash": "33240694bfddc7c6",
+    "hash": "ce6bb3877c2c40c3",
     "lastmod": "2026-12-21"
   },
   "/premium-web-development-kansas": {
-    "hash": "88c8816cce1b5d84",
+    "hash": "e298891c306ccacb",
     "lastmod": "2026-12-21"
   },
   "/press": {
-    "hash": "76bae9cf65c60c70",
+    "hash": "03e72f8991d4c7af",
     "lastmod": "2026-12-21"
   },
   "/pricing": {
-    "hash": "72c1130e73eb2ff8",
+    "hash": "071fdc00c6d926c3",
     "lastmod": "2026-12-21"
   },
   "/privacy": {
-    "hash": "bc27e2306dc6c36f",
+    "hash": "19ce6b719510d2fe",
     "lastmod": "2026-12-21"
   },
   "/process": {
-    "hash": "a7116a0e17d26ed6",
+    "hash": "f22cb58992a169d5",
     "lastmod": "2026-12-21"
   },
   "/products": {
-    "hash": "ce84468c2237653c",
+    "hash": "0219aa9855729499",
     "lastmod": "2026-12-21"
   },
   "/products/agentic-coding-specialists": {
-    "hash": "c74c6114f640087b",
+    "hash": "47347b20691af8be",
     "lastmod": "2026-12-21"
   },
   "/products/ai-bookkeeper": {
-    "hash": "6cb7a8541e5cf7fc",
+    "hash": "37e438f542a1b4a8",
     "lastmod": "2026-12-21"
   },
   "/products/ai-digital-receptionist": {
-    "hash": "17f2526ea68d45d2",
+    "hash": "243c2f997620a6ac",
     "lastmod": "2026-12-21"
   },
   "/products/business-forecast-agent": {
-    "hash": "09a8bd8b4f910a6e",
+    "hash": "01fec4715d319e71",
     "lastmod": "2026-12-21"
   },
   "/products/business-triage-agent": {
-    "hash": "19150ccc9dcd09ab",
+    "hash": "d89d01e53cde859e",
     "lastmod": "2026-12-21"
   },
   "/products/compliance-agent": {
-    "hash": "a309164dfa721a23",
+    "hash": "ef8e42a423f0df16",
     "lastmod": "2026-12-21"
   },
   "/products/custom-agent-development": {
-    "hash": "7da4a39f2371308f",
+    "hash": "9ef182d22b01d5dd",
     "lastmod": "2026-12-21"
   },
   "/products/customer-reactivation-agent": {
-    "hash": "8e283b2d13378066",
+    "hash": "592efdaa351c3de9",
     "lastmod": "2026-12-21"
   },
   "/products/customer-research-agent": {
-    "hash": "1a9c755e62162a63",
+    "hash": "6cdf6b9f7b4e240b",
     "lastmod": "2026-12-21"
   },
   "/products/industry-specific-agent": {
-    "hash": "789bd6beb2babf43",
+    "hash": "c1c989b9ce3fd5b3",
     "lastmod": "2026-12-21"
   },
   "/products/intelligent-inventory-monitoring": {
-    "hash": "8edb3c3d1fe47d00",
+    "hash": "53261b92c78768ae",
     "lastmod": "2026-12-21"
   },
   "/products/invoice-processing-agent": {
-    "hash": "a68cf7e0a9be08c0",
+    "hash": "4f3e93b03d761bcc",
     "lastmod": "2026-12-21"
   },
   "/products/local-ai-deployment-agent": {
-    "hash": "b340c693b7571d22",
+    "hash": "0413239d121a3d97",
     "lastmod": "2026-12-21"
   },
   "/products/marcommand-engine": {
-    "hash": "c5132867358b8fc7",
+    "hash": "c0bdd96575db5a3c",
     "lastmod": "2026-12-21"
   },
   "/products/outbound-sales-agent": {
-    "hash": "c5d3429ea14982a5",
+    "hash": "eb23a303cb8970b8",
     "lastmod": "2026-12-21"
   },
   "/products/social-marketing-agent": {
-    "hash": "87d7a45c93c2dfa9",
+    "hash": "89b7515e245de7f9",
     "lastmod": "2026-12-21"
   },
   "/resources": {
-    "hash": "39d51be245f541dc",
+    "hash": "b9320385ad0b3179",
     "lastmod": "2026-12-21"
   },
   "/roi-calculator": {
-    "hash": "c3990ccebc279ada",
+    "hash": "5e8df0ce70bb9219",
     "lastmod": "2026-12-21"
   },
   "/security": {
-    "hash": "453a1d61114092e5",
+    "hash": "a9b284c2a3afd9f6",
     "lastmod": "2026-12-21"
   },
   "/services": {
-    "hash": "8f6da90bd239bb48",
+    "hash": "8a20f71253d65f7b",
     "lastmod": "2026-12-21"
   },
   "/services/ai-automation": {
-    "hash": "fb5a1cba58e2f1ee",
+    "hash": "1bb4847ce88c4fe3",
     "lastmod": "2026-12-21"
   },
   "/services/ai-automation-hays-ks": {
-    "hash": "e1820ed69d7d0f09",
+    "hash": "129256240e4e4d96",
     "lastmod": "2026-12-21"
   },
   "/services/ai-consulting-hays-ks": {
-    "hash": "8c43d72d5dc51aec",
+    "hash": "6e88151ab9f8cf84",
     "lastmod": "2026-12-21"
   },
   "/services/ai-customer-service": {
-    "hash": "853b76186c7aa5e3",
+    "hash": "5f71aef54bbe1686",
     "lastmod": "2026-12-21"
   },
   "/services/ai-invoicing": {
-    "hash": "fc1232678afddc5a",
+    "hash": "5a1a0359fd623188",
     "lastmod": "2026-12-21"
   },
   "/services/ai-search-optimization": {
-    "hash": "4b5ac1009c602024",
+    "hash": "c7fa9b161198f457",
     "lastmod": "2026-12-21"
   },
   "/services/api-integration": {
-    "hash": "3ac3ba75595a3317",
+    "hash": "ba2219d3d12cfef0",
     "lastmod": "2026-12-21"
   },
   "/services/business-automation-hays-ks": {
-    "hash": "ce612de88d81b23f",
+    "hash": "623e0c4b1a60df29",
     "lastmod": "2026-12-21"
   },
   "/services/client-portal": {
-    "hash": "8d32aa8fd04caa6f",
+    "hash": "eb76a380769b95de",
     "lastmod": "2026-12-21"
   },
   "/services/conversion-optimization": {
-    "hash": "21ae6ad549bdf7ca",
+    "hash": "5a80921216e5cb61",
     "lastmod": "2026-12-21"
   },
   "/services/crm-systems": {
-    "hash": "df80a3322dd1201b",
+    "hash": "c6815bd5a4e1637b",
     "lastmod": "2026-12-21"
   },
   "/services/custom-ai-agents-hays-ks": {
-    "hash": "ff9af0f0917fd66a",
+    "hash": "93b4b4da4be5be97",
     "lastmod": "2026-12-21"
   },
   "/services/custom-crm-small-business-kansas": {
-    "hash": "230b6200ffafffc3",
+    "hash": "8f0c7a339125ac44",
     "lastmod": "2026-12-21"
   },
   "/services/custom-websites": {
-    "hash": "ad27a498b8175dfd",
+    "hash": "09b6f75577e9378b",
     "lastmod": "2026-12-21"
   },
   "/services/customer-reactivation": {
-    "hash": "f2929d6cddb8e8cf",
+    "hash": "42590108c6e15b6e",
     "lastmod": "2026-12-21"
   },
   "/services/dashboards-and-analytics": {
-    "hash": "da3b62c702febc9c",
+    "hash": "377529871a72eb06",
     "lastmod": "2026-12-21"
   },
   "/services/digital-marketing-hays-ks": {
-    "hash": "1b6c6815f8a80015",
+    "hash": "92c1b8b5c9d1c1e5",
     "lastmod": "2026-12-21"
   },
   "/services/google-ads-local-seo-service-business": {
-    "hash": "0b058c5646b3cfca",
+    "hash": "840991cf2a95c0da",
     "lastmod": "2026-12-21"
   },
   "/services/local-seo": {
-    "hash": "c145452c0832738f",
+    "hash": "a4cea540630833a3",
     "lastmod": "2026-12-21"
   },
   "/services/local-seo-hays-ks": {
-    "hash": "cd739020b8ed9a56",
+    "hash": "b354b130d0eb6fba",
     "lastmod": "2026-12-21"
   },
   "/services/paid-ads": {
-    "hash": "f9778bf0f65c5624",
+    "hash": "fc64ae1bdc680ff6",
     "lastmod": "2026-12-21"
   },
   "/services/seo-hays-ks": {
-    "hash": "97a99c5269352f20",
+    "hash": "ab10dcabcb4227d6",
     "lastmod": "2026-12-21"
   },
   "/services/website-migration": {
-    "hash": "80f28fd086190a6d",
+    "hash": "e9eb093fe439c42b",
     "lastmod": "2026-12-21"
   },
   "/services/website-redesign": {
-    "hash": "0d98203feec4497e",
+    "hash": "c6bc755a1eb06234",
     "lastmod": "2026-12-21"
   },
   "/site-map": {
-    "hash": "a40727b159e3ae0e",
+    "hash": "1f5363820a66c161",
     "lastmod": "2026-12-21"
   },
   "/terms": {
-    "hash": "d242f2bba21c56f8",
+    "hash": "b002566c81d5c6d6",
     "lastmod": "2026-12-21"
   },
   "/tyler-preisser": {
-    "hash": "39e33047795cf9d7",
+    "hash": "ff67979b298c40da",
     "lastmod": "2026-12-21"
   },
   "/use-cases/after-hours-ai-receptionist-small-business": {
-    "hash": "6608039e0d636200",
+    "hash": "f6d91ccff6e6a4bb",
     "lastmod": "2026-12-21"
   },
   "/use-cases/ai-invoice-processing-small-business": {
-    "hash": "3f76e0321e2b8710",
+    "hash": "48b6e92e16156843",
     "lastmod": "2026-12-21"
   },
   "/use-cases/automate-customer-follow-up": {
-    "hash": "af9042657d506cd6",
+    "hash": "924eb8338b710f12",
     "lastmod": "2026-12-21"
   },
   "/use-cases/automate-data-entry-small-business": {
-    "hash": "e73de5ea77656ac2",
+    "hash": "3db91feee7af68ea",
     "lastmod": "2026-12-21"
   },
   "/web-applications": {
-    "hash": "129d74a8af408a3a",
+    "hash": "7e3943bc5678efb3",
     "lastmod": "2026-12-21"
   },
   "/why-automation": {
-    "hash": "a2f5de9f16aed219",
+    "hash": "417c97859f21d9e2",
     "lastmod": "2026-12-21"
   }
 }
