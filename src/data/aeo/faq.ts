@@ -1,4 +1,5 @@
 import type { AeoPageData } from "./types";
+import { missionStatement } from "@/data/site-config";
 
 /**
  * MASTER FAQ HUB — /faq
@@ -63,6 +64,11 @@ export const pageData: AeoPageData = {
       question: "Where is Preisser Solutions located?",
       answer:
         "Preisser Solutions is headquartered in Hays, Kansas (Ellis County, ZIP 67601). The firm serves businesses throughout Kansas, the Great Plains region, and select remote clients nationally. The firm is based locally: in-person engagements within driving distance of Hays, video calls and remote collaboration otherwise.",
+    },
+
+    {
+      question: "What is Preisser Solutions' mission?",
+      answer: missionStatement,
     },
 
     // ============ SERVICES ============

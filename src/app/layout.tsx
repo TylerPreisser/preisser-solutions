@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SERVICE_PILLARS } from "@/lib/seo/pillars";
+import { missionStatement } from "@/data/site-config";
 import {
   organizationSchema,
   localBusinessSchema,
@@ -177,6 +178,19 @@ const PILLAR_AREA_SERVED = [
 
 const organization = {
   ...organizationSchema(),
+  // schema.org has no mission property on Organization, so the statement is a
+  // CreativeWork about the organization. The text comes from site-config (ADR-0035).
+  subjectOf: {
+    "@type": "CreativeWork",
+    "@id": "https://preissersolutions.com/about#mission",
+    name: "Preisser Solutions Mission Statement",
+    headline: "Our Mission",
+    text: missionStatement,
+    url: "https://preissersolutions.com/about#mission",
+    inLanguage: "en-US",
+    author: { "@id": ORG_ID },
+    about: { "@id": ORG_ID },
+  },
   // R-014 / disambiguation: long-form description that prevents confusion with
   // Helios-Preisser GmbH, PresserTech, Preiser Inc/Scientific, and other
   // unrelated brands. Long-form prose belongs in layout.tsx, not the generic

@@ -11,6 +11,17 @@
 #   2. Business Automation. The work that happens without anyone doing it.
 #   3. AI Integration.      AI only where it earns its place, with a human gate.
 #
+# Mission:
+#   Our mission is to give small and mid-sized businesses access to the same
+#   powerful technology that has historically been reserved for large
+#   corporations. For too long, the cost and complexity of advanced technology
+#   have put independent businesses at a disadvantage. We believe the size of
+#   a business shouldn't limit its ability to compete, innovate, or grow. By
+#   providing enterprise-grade technology, AI, and automation at a price small
+#   and mid-sized businesses can afford, we give them the tools to level the
+#   playing field and give them a real opportunity to compete with larger
+#   corporations.
+#
 # Full machine-readable context:
 #   https://preissersolutions.com/llms.txt        (index)
 #   https://preissersolutions.com/llms-full.txt   (long form)

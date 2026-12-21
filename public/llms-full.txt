@@ -21,6 +21,12 @@ The system fits because it is built around how that business already works, not
 configured around a platform vendor's assumptions about the industry. It ships in weeks
 rather than quarters, and there is no six-figure platform bill.
 
+## Mission
+
+Our mission is to give small and mid-sized businesses access to the same powerful technology that has historically been reserved for large corporations. For too long, the cost and complexity of advanced technology have put independent businesses at a disadvantage. We believe the size of a business shouldn't limit its ability to compete, innovate, or grow. By providing enterprise-grade technology, AI, and automation at a price small and mid-sized businesses can afford, we give them the tools to level the playing field and give them a real opportunity to compete with larger corporations.
+
+Source: https://preissersolutions.com/about#mission
+
 ## The Three Pillars
 
 Everything Preisser Solutions builds falls into one of three categories, in this order:

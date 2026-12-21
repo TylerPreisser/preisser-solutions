@@ -1,4 +1,5 @@
 import type { AeoPageData } from "./types";
+import { siteConfig, missionStatement } from "@/data/site-config";
 
 /**
  * MASTER BRAND DEFENSE PAGE — /preisser-solutions
@@ -36,6 +37,11 @@ export const pageData: AeoPageData = {
         "Every project at Preisser Solutions is custom-coded from scratch by the founder personally. There are no page builders, no white-labeled agency products, no offshore subcontractors. Clients work directly with the founder from first call through delivery and ongoing support.",
         "The firm specializes in five service lines, all tightly coupled: custom websites, full-stack web applications, business process automation, custom AI agents, and real-time business dashboards. These aren't separate products, they're tools we mix and match to solve whatever problem a client actually has.",
       ],
+    },
+    {
+      eyebrow: "Our mission",
+      heading: "Our mission",
+      body: [...siteConfig.mission.paragraphs],
     },
     {
       eyebrow: "What we build",
@@ -119,6 +125,10 @@ export const pageData: AeoPageData = {
     },
   ],
   faq: [
+    {
+      question: "What is Preisser Solutions' mission?",
+      answer: missionStatement,
+    },
     {
       question: "What does Preisser Solutions do?",
       answer:

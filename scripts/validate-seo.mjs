@@ -639,6 +639,83 @@ for (const file of ROOT_FILES) {
 }
 
 // ---------------------------------------------------------------------------
+// 1b. Mission statement — verbatim in the AI-facing files and the About page
+//     (added 2026-12-21, ADR-0035)
+//
+// The words live in src/data/site-config.ts (`siteConfig.mission.paragraphs`).
+// This script is plain .mjs and cannot import the TS config, so it reads the
+// paragraph strings out of the `mission: {` block with a regex. If that block
+// cannot be parsed the check FAILS: it must never pass by comparing nothing.
+// MISSION-CHECK-START
+const SITE_CONFIG_FILE = path.join(PROJECT_ROOT, "src", "data", "site-config.ts");
+
+function readMissionParagraphs(source) {
+  const start = source.indexOf("mission: {");
+  if (start === -1) return null;
+  const arrStart = source.indexOf("paragraphs: [", start);
+  if (arrStart === -1) return null;
+  const arrEnd = source.indexOf("],", arrStart);
+  if (arrEnd === -1) return null;
+  const body = source.slice(arrStart + "paragraphs: [".length, arrEnd);
+  const out = [];
+  for (const m of body.matchAll(/^\s*"((?:[^"\\]|\\.)*)",?\s*$/gm)) out.push(m[1]);
+  return out.length > 0 ? out : null;
+}
+
+const squash = (t) => t.replace(/\s+/g, " ").trim();
+const normHtml = (t) =>
+  t.replace(/&#x27;|&#39;|&apos;|&rsquo;/g, "'").replace(/\s+/g, " ");
+
+/** Returns the labels of the sources that do not contain the mission verbatim. */
+function missionMisses(paragraphs, sources) {
+  const statement = paragraphs.join(" ");
+  const misses = [];
+  for (const src of sources) {
+    if (src.text === null) {
+      misses.push(`${src.label} (file not found)`);
+      continue;
+    }
+    if (src.kind === "html") {
+      const html = normHtml(src.text);
+      if (!paragraphs.every((para) => html.includes(para))) misses.push(src.label);
+    } else if (src.kind === "ai") {
+      const stripped = squash(src.text.replace(/^#\s?/gm, " "));
+      if (!stripped.includes(statement)) misses.push(src.label);
+    } else if (!squash(src.text).includes(statement)) {
+      misses.push(src.label);
+    }
+  }
+  return misses;
+}
+// MISSION-CHECK-END
+
+{
+  const missionParagraphs = fs.existsSync(SITE_CONFIG_FILE)
+    ? readMissionParagraphs(fs.readFileSync(SITE_CONFIG_FILE, "utf8"))
+    : null;
+  if (!missionParagraphs) {
+    fail("mission statement: could not parse siteConfig.mission.paragraphs from src/data/site-config.ts");
+  } else {
+    const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null);
+    const aboutHtml =
+      [path.join(OUT_DIR, "about.html"), path.join(OUT_DIR, "about", "index.html")]
+        .map(readIf)
+        .find((t) => t !== null) ?? null;
+    const misses = missionMisses(missionParagraphs, [
+      { label: "public/llms.txt", kind: "txt", text: readIf(path.join(PUBLIC_DIR, "llms.txt")) },
+      { label: "public/llms-full.txt", kind: "txt", text: readIf(path.join(PUBLIC_DIR, "llms-full.txt")) },
+      { label: "public/ai.txt", kind: "ai", text: readIf(path.join(PUBLIC_DIR, "ai.txt")) },
+      { label: "out/about (built About page)", kind: "html", text: aboutHtml },
+    ]);
+    if (misses.length === 0) {
+      pass("mission statement present verbatim in llms.txt, llms-full.txt, ai.txt and the About page");
+    } else {
+      for (const m of misses) fail(`mission statement missing or altered in ${m}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 2. Sitemap — must contain every required route
 // ---------------------------------------------------------------------------
 const REQUIRED_ROUTES = [
