@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# THIS REPO'S CI GATE: .github/workflows/pages.yml ("Validate Site") step for step, sourced by scripts/ci-local.sh
+# THIS REPO'S CI GATE: .github/workflows/pages.yml ("Validate Site") step for step, sourced by the _workspace ci-local run.sh
 # inside a CLEAN worktree ($WT). The first failing step ends the gate, as the workflow stops. Keep it in step
 # with pages.yml (deploy.yml repeats its build/lint/tsc/validate:seo steps before deploying).
 CI_NODE=22
