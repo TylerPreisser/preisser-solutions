@@ -1,5 +1,5 @@
 # ADR-0036: The mission statement is also a section of the home page, between the client work and "Get in Touch"
-Status: Accepted — 2026-12-21 (conversation) — Owner: Tyler Preisser
+Status: Superseded by ADR-0037
 Supersedes / Superseded by: —. Settles the item ADR-0035 left open ("the home page"); ADR-0035 is not edited and still governs the words and the About page.
 
 ## Context
