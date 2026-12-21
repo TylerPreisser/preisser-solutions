@@ -4265,13 +4265,17 @@ ul, ol {
 }
 
 /* Home (ADR-0036): between the client work and "Get in Touch". It takes the
-   page's own ground, the one both neighbours stand on, and no padding of its
-   own: the work section's bottom padding is the space above it and the closing
-   block's top padding the space below. The column starts at the container's
-   left edge, where the page's other section headings start. */
+   page's own ground, the one both neighbours stand on. The work section's
+   bottom padding is the space above it and the closing block's top padding
+   the space below; its own 20px at the bottom keeps the last line of text and
+   the blue rule clear of the seam with that block, which must read as plain
+   ground on both sides (tests/cta-blend.probe.mjs samples 4 to 10px above it;
+   with no padding the text sat in the sample: a colour step of 9 to 35 against
+   a limit of 2). The column starts at the container's left edge, where the
+   page's other section headings start. */
 .ps-mission--home {
   background: var(--theme-bg-primary);
-  padding: 0;
+  padding: 0 0 20px;
   transition: background 300ms ease;
   /* It has no top padding, so a link to /#mission must stop short of the
      floating header (the site's rule for anchor targets). */

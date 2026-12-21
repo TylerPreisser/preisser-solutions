@@ -13,14 +13,14 @@ Supersedes / Superseded by: —. Settles the item ADR-0035 left open ("the home 
 ## Decision
 1. **The home page has an "Our Mission" section**, `#mission`, between the client work and "Get in Touch". The page then reads: what we sell, how we work, what we build, the work itself, why we do it, get in touch.
 2. **It is the same section as the About page's**, one component (`src/components/mission/mission-section.tsx`): the label "Our Mission", the first sentence set large with "the same powerful technology" in the brand blue, the other three sentences as two paragraphs behind a blue rule. **The words are `siteConfig.mission`, verbatim** (ADR-0035 points 1 and 2 apply unchanged).
-3. **It stands on the page's own ground** (`--theme-bg-primary`, the ground of both its neighbours) with no padding of its own, and its column starts at the container's left edge, where the page's other section headings start. "Get in Touch" below it must still pass `tests/cta-blend.probe.mjs` unchanged.
+3. **It stands on the page's own ground** (`--theme-bg-primary`, the ground of both its neighbours) with no top padding and 20px at the bottom (enough to keep its last line and blue rule off the seam with "Get in Touch", which `tests/cta-blend.probe.mjs` reads as plain ground on both sides), and its column starts at the container's left edge, where the page's other section headings start. "Get in Touch" below it must still pass `tests/cta-blend.probe.mjs` unchanged.
 4. **`npm run validate:seo` fails the build** if the visible section on the built home page is missing or differs from `siteConfig.mission` by a word, as it already does for the About page.
 5. **Not allowed, by any agent:** rewording, shortening or reordering the statement here; moving How We Work off its place under the hero, or putting anything between Services and the client work, to make room for it; giving the section its own background band; loosening a bound in `tests/cta-blend.probe.mjs` or probe A14 to fit it.
 
 ## Consequences
 - `src/app/page.tsx` mounts `<MissionSection page="home" />` before `<CtaSection />`; `src/app/about/page.tsx` mounts `<MissionSection page="about" />`; the home rules are `.ps-mission--home` in `src/styles/globals.css`.
 - The home page is about 440px longer on a desktop and about 630px longer on a phone.
-- Review agents must not flag: the statement appearing on both `/` and `/about`; the section having no padding of its own; the text column being narrower than the container.
+- Review agents must not flag: the statement appearing on both `/` and `/about`; the section having no top padding and only 20px at the bottom; the text column being narrower than the container.
 
 ## Open / not yet decided
 - **Where on the home page.** The owner did not name a place; "between the client work and Get in Touch" is the lead's choice, made because every join above it is pinned by an earlier decision. If he wants it higher, that is a new decision that also says which pinned join gives way.
