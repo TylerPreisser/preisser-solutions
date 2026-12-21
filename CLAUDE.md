@@ -31,7 +31,7 @@ active instructions must point at the canonical workspace above.
 
 ```bash
 npm ci
-npm run build          # next build && strip-404-noindex.mjs && generate-sitemap.mjs
+npm run build          # build-next.mjs (next build; retried if Google Fonts answers badly) && strip-404-noindex.mjs && generate-sitemap.mjs
 npm run lint           # eslint . --max-warnings=0 (next/core-web-vitals)
 npx tsc --noEmit
 npm run validate:seo   # scripts/validate-seo.mjs

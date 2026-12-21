@@ -29,7 +29,7 @@ number instead.
    not a leak. Only flag `wrangler.toml` if it contains `RESEND_API_KEY` or
    another actual credential.
 4. **SEO pipeline order.** `npm run build` chains
-   `next build && strip-404-noindex.mjs && generate-sitemap.mjs`, and
+   `build-next.mjs && strip-404-noindex.mjs && generate-sitemap.mjs` (`build-next.mjs` runs `next build`, and again if it dies in the Google Fonts download), and
    `npm run validate:seo` is a separate gate. A finding that a route is
    "missing from the sitemap" must be checked against a fresh build's
    `out/sitemap.xml`, not a stale one — `out/` is often present locally from
