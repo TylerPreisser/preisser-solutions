@@ -53,6 +53,20 @@ ps_probes() {  # <i> <K>: this machine's slice of the probes, side by side again
   kill "$serve" 2>/dev/null
   return "$rc"
 }
+# TOUCH RULES (owner, 2026-12-01: "RUN THE LITTLE STUFF NEEDED"). The probes open "/", "/services", "/privacy" and
+# "/why-automation". A change made ONLY of files that cannot reach those pages skips them; the nightly and a full gate always
+# run them. The list is what is known not to reach (checked 2026-12-21 by who imports what), never a guess the other way:
+# city routes are leaves, tests/e2e is the Proof Stage's own, the text files are not rendered. NOT on it, on purpose:
+# src/lib/seo (service-pillars.tsx imports it), src/data/locations (cta-section.tsx imports it), src/data/site-config.ts.
+PS_NOT_ON_PROBED_PAGES='docs/** DECISIONS/** *.md .github/** scripts/sitemap-lastmod.json tests/e2e/** src/app/locations/** src/components/location/** public/llms.txt public/llms-full.txt public/ai.txt public/feed.xml'
+ps_only_touches() {  # glob... -> 0 when this is an affected gate and EVERY changed file matches a glob (1 on any doubt)
+  local f
+  [ "${CI_MODE:-full}" = affected ] || return 1
+  declare -f ci_path_matches > /dev/null 2>&1 || return 1
+  [ -s "${CI_CHANGED_FILES:-}" ] || return 1
+  while IFS= read -r f; do ci_path_matches "$f" "$@" || return 1; done < "$CI_CHANGED_FILES"
+  return 0
+}
 ps_stage() {  # [--shard=i/K]: the Proof Stage matrix, this machine's slice. 1/1 is dropped, so off a fan-out playwright runs the command it always did.
   [ "${1:-}" = --shard=1/1 ] && shift
   # Workers follow the CPUs this step may use (nproc honours a cpu lease): 6 on a 16-CPU cloud machine, never fewer than the
@@ -77,7 +91,12 @@ ci_steps() {
   # The probes launch chromium (two of them webkit as well, from the gate image). The other browsers are the Proof
   # Stage matrix's and are installed below, only when that step runs. macOS has no apt, so no --with-deps.
   run playwright-chromium . npx playwright install chromium
-  run_sharded e2e . ps_probes '{shard}' '{of}'
+  # shellcheck disable=SC2086  # the list is globs, split on purpose; set -f keeps the shell from expanding them here
+  if ( set -f; ps_only_touches $PS_NOT_ON_PROBED_PAGES ); then
+    ci_skip e2e "the change cannot reach the pages the probes open"
+  else
+    run_sharded e2e . ps_probes '{shard}' '{of}'
+  fi
   # Proof Stage (ADR-0016). The privacy guard proves it can fail before it is trusted, then scans
   # out/. The real run reads the deny list at PS_DEMO_DENYLIST or ~/.config/preisser/demo-denylist.txt
   # and FAILS CLOSED when it is missing.
@@ -85,10 +104,12 @@ ci_steps() {
   run demo-privacy . node tests/demo-privacy.probe.mjs
   # The Proof Stage matrix (3 browsers x 14 viewports x 2 themes) is the slow step. It runs when the change can
   # reach the stage: its scenes and data, the case-study pages, shared layout/styles, or the test setup. A change
-  # elsewhere (a home card's copy or link) skips it; a full gate and the nightly always run it.
+  # elsewhere (a home card's copy or link) skips it; a full gate and the nightly always run it. src/lib is named file
+  # by file: src/lib/seo (structured data and <head> metadata) is not on the list, because the stage imports none of it
+  # and gate 0886a93, an SEO-links change, paid 22 minutes of stage for it. A NEW file in src/lib the stage uses goes here.
   if ci_touched 'src/components/case-study/**' 'src/data/demos/**' 'src/data/case-studies/**' 'src/app/case-studies/**' \
       'src/app/layout.tsx' 'src/app/globals.css' 'src/styles/**' 'src/components/layout/**' 'src/components/ui/**' \
-      'src/lib/**' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
+      'src/lib/animations.ts' 'src/lib/breadcrumbs.ts' 'src/lib/gsap.ts' 'src/lib/utils.ts' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
       'postcss.config.mjs' 'scripts/ci-steps.sh'; then
     run playwright-stage-browsers . npx playwright install webkit firefox
     run_sharded e2e-demo-stage . ps_stage '--shard={shard}/{of}'
