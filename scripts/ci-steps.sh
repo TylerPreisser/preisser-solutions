@@ -3,31 +3,81 @@
 # inside a CLEAN worktree ($WT). The first failing step ends the gate, as the workflow stops. Keep it in step
 # with pages.yml (deploy.yml repeats its build/lint/tsc/validate:seo steps before deploying).
 CI_NODE=22
+# SPEED (owner, 2026-12-21, on a 48-minute gate: "THE GATE TOOK 48 MINUTES..."). Measured on gate 0886a93: 1453 s were the four
+# browser probes run one after another, 1351 s were the Proof Stage's 453 tests on 3 workers on a 16-CPU cloud machine, and
+# every other step together was 139 s. Both now run sliced (README "Shards"): a cloud fan-out of K machines gives each one
+# its share of the probes and --shard=i/K of the stage. Off a fan-out (K=1) the four probes run side by side on the one
+# machine and the stage uses the machine's CPUs instead of a fixed 3 workers.
+CI_SHARD_EVERY='npm-ci build playwright-chromium playwright-stage-browsers'   # what every slice needs: the modules, out/, the browsers
+# Older runners: no parallel groups, no shards. There a group runs as plain steps and a sliced step runs once, as 1/1.
+declare -f parallel_begin > /dev/null 2>&1 || { parallel_begin() { :; }; parallel_end() { :; }; }
+declare -f run_sharded > /dev/null 2>&1 || run_sharded() {
+  local n="$1" d="$2" a; shift 2; local -a x=()
+  for a in "$@"; do a="${a//\{shard\}/1}"; x[${#x[@]}]="${a//\{of\}/1}"; done
+  run "$n" "$d" "${x[@]}"
+}
+
+# The browser probes (package.json test:e2e names the same four, in this order). They only READ the built site, so they share
+# one static server and run side by side.
+PS_PROBES='footer how-we-work marcommand-card cta-blend'
+ps_probe_slice() {  # <i> <K> -> the probes of slice i of K, one per line. A PARTITION for any K: probe j (from 0) is in slice (j mod K)+1 only.
+  local i="$1" k="$2" j=0 p
+  for p in $PS_PROBES; do
+    [ $(( j % k )) -eq $(( i - 1 )) ] && echo "$p"
+    j=$(( j + 1 ))
+  done
+  return 0
+}
+ps_probes() {  # <i> <K>: this machine's slice of the probes, side by side against one server on a FREE port
+  local mine port serve p pid rc=0 pids="" x
+  mine="$(ps_probe_slice "$1" "$2")"
+  if [ -z "$mine" ]; then echo "no browser probe falls in slice $1 of $2"; return 0; fi
+  # A FREE port, never a fixed one: other sessions' servers squat ports and answer 200 with a foreign build (CLAUDE.md,
+  # browser matrix traps). The probes' own copy checks are the fingerprint that the served page is this worktree's export.
+  port=$("$CI_PYTHON3" -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])") || return 1
+  npx --yes serve out -l "$port" --no-clipboard > "$WT/.ci-local-serve.log" 2>&1 &
+  serve=$!
+  for _ in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:$port/privacy" && break; sleep 1; done
+  # Hard assert the bind: a probe pointed at nothing must not pass as a probe that passed.
+  if ! curl -sf -o /dev/null "http://127.0.0.1:$port/privacy"; then kill "$serve" 2>/dev/null; echo "the static server never answered on $port"; return 1; fi
+  for p in $mine; do
+    ( t0=$SECONDS; r=0; PS_TEST_BASE_URL="http://127.0.0.1:$port" node "tests/$p.probe.mjs" || r=$?
+      echo "probe $p: exit=$r, took $(( SECONDS - t0 ))s"; exit "$r" ) > "$WT/.ci-local-probe-$p.log" 2>&1 &
+    pids="$pids $!:$p"
+  done
+  for x in $pids; do
+    pid="${x%%:*}"; p="${x#*:}"
+    if wait "$pid"; then echo "===== probe $p: green"; else rc=1; echo "===== probe $p: RED"; fi
+    cat "$WT/.ci-local-probe-$p.log"
+  done
+  kill "$serve" 2>/dev/null
+  return "$rc"
+}
+ps_stage() {  # [--shard=i/K]: the Proof Stage matrix, this machine's slice. 1/1 is dropped, so off a fan-out playwright runs the command it always did.
+  [ "${1:-}" = --shard=1/1 ] && shift
+  # Workers follow the CPUs this step may use (nproc honours a cpu lease): 6 on a 16-CPU cloud machine, never fewer than the
+  # 3 the config defaults to, never more than 8 (the motion tests are timed).
+  local n; n=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 8); n=$(( n * 3 / 8 ))
+  [ "$n" -lt 3 ] && n=3; [ "$n" -gt 8 ] && n=8
+  PS_E2E_WORKERS="${PS_E2E_WORKERS:-$n}" npx playwright test --config playwright.config.ts "$@"
+}
+
 ci_steps() {
   run npm-ci . npm ci --no-audit --no-fund
   run node-version . node --version
   # Hermetic probes (contact endpoint + host middleware): before the build, so it fails in seconds.
   run test . npm test
   run build . npm run build
+  # Side by side: each only reads (lint the source, tsc the source and .next/types, validate-seo the export in out/).
+  parallel_begin
   run lint . npm run lint
   run tsc . npx tsc --noEmit
   run validate-seo . npm run validate:seo
-  # The footer probe launches chromium only (tests/footer.probe.mjs). The other two browsers are the Proof Stage
-  # matrix's and are installed below, only when that step runs. macOS has no apt, so no --with-deps.
+  parallel_end
+  # The probes launch chromium (two of them webkit as well, from the gate image). The other browsers are the Proof
+  # Stage matrix's and are installed below, only when that step runs. macOS has no apt, so no --with-deps.
   run playwright-chromium . npx playwright install chromium
-  # A FREE port, never the workflow's fixed 4321: on this Mac other sessions' servers squat ports and answer
-  # 200 with a foreign build (CLAUDE.md, browser matrix traps); the first gate run hit exactly that and the
-  # probe refused ("NOT the current build"). The probe's copy check is the fingerprint that the served page
-  # is this worktree's export.
-  run e2e . bash -c '
-    PORT=$("$CI_PYTHON3" -c "import socket; s=socket.socket(); s.bind((\"127.0.0.1\", 0)); print(s.getsockname()[1])")
-    npx --yes serve out -l "$PORT" --no-clipboard > "$WT/.ci-local-serve.log" 2>&1 &
-    SERVE=$!
-    trap "kill $SERVE 2>/dev/null" EXIT
-    for _ in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:$PORT/privacy" && break; sleep 1; done
-    # Hard assert the bind: a probe pointed at nothing must not pass as a probe that passed.
-    curl -sf -o /dev/null "http://127.0.0.1:$PORT/privacy"
-    PS_TEST_BASE_URL="http://127.0.0.1:$PORT" npm run test:e2e'
+  run_sharded e2e . ps_probes '{shard}' '{of}'
   # Proof Stage (ADR-0016). The privacy guard proves it can fail before it is trusted, then scans
   # out/. The real run reads the deny list at PS_DEMO_DENYLIST or ~/.config/preisser/demo-denylist.txt
   # and FAILS CLOSED when it is missing.
@@ -41,7 +91,7 @@ ci_steps() {
       'src/lib/**' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
       'postcss.config.mjs' 'scripts/ci-steps.sh'; then
     run playwright-stage-browsers . npx playwright install webkit firefox
-    run e2e-demo-stage . npx playwright test --config playwright.config.ts
+    run_sharded e2e-demo-stage . ps_stage '--shard={shard}/{of}'
   else
     ci_skip e2e-demo-stage "the change does not reach the Proof Stage"
   fi
