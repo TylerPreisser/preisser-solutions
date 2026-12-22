@@ -311,7 +311,12 @@ for (const m of MANIFESTS) {
           // Lane FB's diagnosis on a 4-track stage). Whole-page end-state
           // coverage belongs to the "every visible track plays once, ends,
           // and disarms" test above, which scrolls and settles each in turn.
-          expect(await t.evaluate(trackEndStateViolations)).toEqual([]);
+          // Asked until it holds, for at most 3 s, not once: ci-local 3a7a7d5 (WebKit 1440x900, farmbooks, a
+          // 16-CPU machine running six workers) read "end" and, in the next call, one "read" card still at the
+          // pending ghost's 0.28. A card that RESTS hidden still fails here, with the same detail, 3 s later.
+          await expect
+            .poll(() => t.evaluate(trackEndStateViolations), { timeout: 3_000, intervals: [100, 250, 500], message: "the replayed track reads \"end\" but is not at its end frame" })
+            .toEqual([]);
         } finally {
           await context.close();
         }
