@@ -17,19 +17,33 @@ declare -f run_sharded > /dev/null 2>&1 || run_sharded() {
   run "$n" "$d" "${x[@]}"
 }
 
-# The browser probes (package.json test:e2e names the same four, in this order). They only READ the built site, so they share
-# one static server and run side by side.
-PS_PROBES='footer how-we-work marcommand-card cta-blend'
-ps_probe_slice() {  # <i> <K> -> the probes of slice i of K, one per line. A PARTITION for any K: probe j (from 0) is in slice (j mod K)+1 only.
-  local i="$1" k="$2" j=0 p
-  for p in $PS_PROBES; do
-    [ $(( j % k )) -eq $(( i - 1 )) ] && echo "$p"
+# The browser probes (package.json test:e2e names the same four). They only READ the built site, so they share one static
+# server and run side by side. Measured on gate 67f61d0, each alone on a 16-CPU machine: footer 3 s, cta-blend 40 s,
+# how-we-work 581 s, marcommand-card about 830 s. The two long ones are a chain of independent checks (each opens its own
+# browser context), so each runs as parts (PS_TEST_PART=i/n in the probe: every n-th check; the parts together are every
+# check, each once). A UNIT is a probe or one part of one, and the units are what a fan-out slices. The order puts one
+# how-we-work part and one or two marcommand-card parts on each of 4 machines.
+PS_PROBE_UNITS='how-we-work@1/4 how-we-work@2/4 how-we-work@3/4 how-we-work@4/4 marcommand-card@1/6 marcommand-card@2/6 marcommand-card@3/6 marcommand-card@4/6 marcommand-card@5/6 marcommand-card@6/6 footer cta-blend'
+PS_PROBE_AT_ONCE=4   # units side by side on one machine; the rest wait their turn (several of the checks are timed)
+ps_probe_slice() {  # <i> <K> -> the units of slice i of K, one per line. A PARTITION for any K: unit j (from 0) is in slice (j mod K)+1 only.
+  local i="$1" k="$2" j=0 u
+  for u in $PS_PROBE_UNITS; do
+    [ $(( j % k )) -eq $(( i - 1 )) ] && echo "$u"
     j=$(( j + 1 ))
   done
   return 0
 }
-ps_probes() {  # <i> <K>: this machine's slice of the probes, side by side against one server on a FREE port
-  local mine port serve p pid rc=0 pids="" x
+ps_probe_collect() {  # waits for the units started (the caller's $pids), prints each one's output whole, in order; sets the caller's rc
+  local x pid u
+  for x in $pids; do
+    pid="${x%%:*}"; u="${x#*:}"
+    if wait "$pid"; then echo "===== probe $u: green"; else rc=1; echo "===== probe $u: RED"; fi
+    cat "$WT/.ci-local-probe-${u//[@\/]/-}.log"
+  done
+  pids=""
+}
+ps_probes() {  # <i> <K>: this machine's slice of the probe units against one server on a FREE port
+  local mine port serve u p part rc=0 pids="" n=0
   mine="$(ps_probe_slice "$1" "$2")"
   if [ -z "$mine" ]; then echo "no browser probe falls in slice $1 of $2"; return 0; fi
   # A FREE port, never a fixed one: other sessions' servers squat ports and answer 200 with a foreign build (CLAUDE.md,
@@ -40,16 +54,14 @@ ps_probes() {  # <i> <K>: this machine's slice of the probes, side by side again
   for _ in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:$port/privacy" && break; sleep 1; done
   # Hard assert the bind: a probe pointed at nothing must not pass as a probe that passed.
   if ! curl -sf -o /dev/null "http://127.0.0.1:$port/privacy"; then kill "$serve" 2>/dev/null; echo "the static server never answered on $port"; return 1; fi
-  for p in $mine; do
-    ( t0=$SECONDS; r=0; PS_TEST_BASE_URL="http://127.0.0.1:$port" node "tests/$p.probe.mjs" || r=$?
-      echo "probe $p: exit=$r, took $(( SECONDS - t0 ))s"; exit "$r" ) > "$WT/.ci-local-probe-$p.log" 2>&1 &
-    pids="$pids $!:$p"
+  for u in $mine; do
+    p="${u%%@*}"; part=""; case "$u" in *@*) part="${u#*@}" ;; esac
+    ( t0=$SECONDS; r=0; PS_TEST_BASE_URL="http://127.0.0.1:$port" PS_TEST_PART="$part" node "tests/$p.probe.mjs" || r=$?
+      echo "probe $u: exit=$r, took $(( SECONDS - t0 ))s"; exit "$r" ) > "$WT/.ci-local-probe-${u//[@\/]/-}.log" 2>&1 &
+    pids="$pids $!:$u"; n=$(( n + 1 ))
+    if [ "$n" -ge "$PS_PROBE_AT_ONCE" ]; then ps_probe_collect; n=0; fi
   done
-  for x in $pids; do
-    pid="${x%%:*}"; p="${x#*:}"
-    if wait "$pid"; then echo "===== probe $p: green"; else rc=1; echo "===== probe $p: RED"; fi
-    cat "$WT/.ci-local-probe-$p.log"
-  done
+  ps_probe_collect
   kill "$serve" 2>/dev/null
   return "$rc"
 }

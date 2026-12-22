@@ -83,6 +83,10 @@ if (!process.env.PS_TEST_NO_WARMUP) await warmUp(browser, "chromium");
 let pass = 0;
 let fail = 0;
 const ONLY = (process.env.PS_TEST_ONLY || "").toLowerCase();
+// PS_TEST_PART=i/n runs every n-th check, starting at the i-th. The gate runs the n parts side by side (each check
+// opens its own context, none reads another's state); together they are every check, each exactly once.
+const PART = (process.env.PS_TEST_PART || "").match(/^(\d+)\/(\d+)$/);
+let seen = 0;
 
 const ctxFor = (s, extra = {}) => ({
   viewport: { width: s.w, height: s.h },
@@ -95,6 +99,8 @@ const ctxFor = (s, extra = {}) => ({
 let webkitBrowser = null;
 async function check(name, contextOptions, fn, { theme, noOpen, before, engine } = {}) {
   if (ONLY && !name.toLowerCase().includes(ONLY)) return;
+  seen += 1;
+  if (PART && (seen - 1) % Number(PART[2]) !== Number(PART[1]) - 1) return;
   let b = browser;
   if (engine === "webkit") {
     if (!webkitBrowser) {
@@ -1036,5 +1042,5 @@ for (const s of [pick("768x1024")[0], pick("820x1180")[0], EXTRA_WIDTHS[2]]) {
 
 await browser.close();
 if (webkitBrowser) await webkitBrowser.close();
-console.log(`\n${pass} passed, ${fail} failed`);
+console.log(`\n${pass} passed, ${fail} failed${PART ? ` (part ${PART[1]} of ${PART[2]}: ${pass + fail} of ${seen} checks)` : ""}`);
 process.exit(fail ? 1 : 0);

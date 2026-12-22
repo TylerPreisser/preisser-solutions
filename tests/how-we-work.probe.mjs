@@ -76,9 +76,15 @@ let fail = 0;
 // PS_TEST_ONLY=<words from a check's name> runs just the checks whose name has those words, for
 // working on one of them. The gate runs them all.
 const ONLY = (process.env.PS_TEST_ONLY || "").toLowerCase();
+// PS_TEST_PART=i/n runs every n-th check, starting at the i-th. The gate runs the n parts side by side (each check
+// opens its own context, none reads another's state); together they are every check, each exactly once.
+const PART = (process.env.PS_TEST_PART || "").match(/^(\d+)\/(\d+)$/);
+let seen = 0;
 
 async function check(name, contextOptions, fn) {
   if (ONLY && !name.toLowerCase().includes(ONLY)) return;
+  seen += 1;
+  if (PART && (seen - 1) % Number(PART[2]) !== Number(PART[1]) - 1) return;
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   try {
@@ -1168,5 +1174,5 @@ await check("no JavaScript: all the words are there to read, with no empty scrol
   });
 
 await browser.close();
-console.log(`\n${pass} passed, ${fail} failed`);
+console.log(`\n${pass} passed, ${fail} failed${PART ? ` (part ${PART[1]} of ${PART[2]}: ${pass + fail} of ${seen} checks)` : ""}`);
 process.exit(fail ? 1 : 0);
