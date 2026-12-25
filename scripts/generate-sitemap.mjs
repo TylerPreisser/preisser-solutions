@@ -11,8 +11,14 @@ const PUBLIC_DIR = path.resolve("public");
 const SCRIPTS_DIR = path.resolve("scripts");
 const REDIRECTS_FILE = path.join(PUBLIC_DIR, "_redirects");
 // Per-URL content fingerprints + the date each URL's content last changed.
-// Committed to the repo so <lastmod> survives CI rebuilds. See buildLastmod().
+// Committed to the repo so <lastmod> survives CI rebuilds. Builds read this
+// manifest without dirtying it; pass `--update-manifest` (or PS_UPDATE_LASTMOD=1)
+// to record updated fingerprints.
 const LASTMOD_MANIFEST = path.join(SCRIPTS_DIR, "sitemap-lastmod.json");
+const UPDATE_MANIFEST =
+  process.argv.includes("--update-manifest") || process.env.PS_UPDATE_LASTMOD === "1";
+const PRESERVE_DATES =
+  UPDATE_MANIFEST && process.argv.includes("--preserve-dates");
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const EXCLUDED_HTML = new Set([
@@ -154,26 +160,37 @@ for (const p of redirects.prefixes) {
 // <lastmod> that reflects reality
 //
 // Every URL used to be stamped with today's date on every build. That is a
-// freshness claim we cannot support: it tells Google 232 pages changed tonight
+// freshness claim we cannot support: it tells Google 234 pages changed tonight
 // when three did, and a source that cries wolf gets its lastmod ignored.
 //
-// Instead we fingerprint each page's *meaningful* content and only move
-// lastmod when the fingerprint actually moves. Normalization strips the parts
-// of the document that churn on every build regardless of content — the Next.js
-// hydration payload and the fingerprinted asset URLs — so an untouched page
-// keeps its date across rebuilds.
+// Instead we fingerprint each page's *meaningful* content — its <title>,
+// <meta name="description">, and <main id="main-content"> — and only move
+// lastmod when that fingerprint actually moves. Shared chrome (<Header>,
+// <Footer>, head fonts/styles/chunks) sits outside <main>, so layout or chrome
+// edits never poison unrelated pages' dates. Normalization also strips HTML
+// comments, non-JSON-LD <script> tags, and /_next/static/ chunk hashes inside
+// the extracted slice so untouched pages stay byte-identical across rebuilds.
 // ---------------------------------------------------------------------------
-function contentFingerprint(html) {
-  const normalized = html
-    // Next.js stamps the build ID into an HTML comment on every page
-    // (<!--AKOq7ZRVKQNLq_4DV3cS_-->) and React emits <!--$--> suspense markers.
-    // The build ID is different on every single build, so without this every
-    // page would look "changed" every time and lastmod would be worthless.
-    // Verified: with comments stripped, an untouched page (/terms, /privacy)
-    // normalizes byte-identically across two consecutive builds.
+function contentFingerprint(html, urlPath = "") {
+  const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  const head = headMatch ? headMatch[1] : html;
+  const title = head.match(/<title\b[^>]*>[\s\S]*?<\/title>/i)?.[0] ?? "";
+  const metaDesc =
+    head.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] ?? "";
+  const mainMatch = html.match(
+    /<main\b[^>]*\bid=["']main-content["'][^>]*>[\s\S]*?<\/main>/i,
+  );
+  if (!mainMatch) {
+    throw new Error(
+      `[generate-sitemap] Missing <main id="main-content"> in built HTML for ${urlPath || "page"}.`,
+    );
+  }
+  const normalized = `${title}\n${metaDesc}\n${mainMatch[0]}`
+    // React emits <!--$--> / <!--/$--> suspense markers and Next emits build-ID
+    // comments; strip HTML comments so untouched pages normalize identically.
     .replace(/<!--[\s\S]*?-->/g, "")
-    // Drop every <script> except JSON-LD: the __next_f hydration payload and
-    // the chunk <script src> list change whenever ANY page's JS changes.
+    // Drop every <script> except JSON-LD: hydration payloads and chunk scripts
+    // change whenever ANY page's JS changes.
     .replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, "")
     // Drop preload/stylesheet links to build-fingerprinted assets.
     .replace(/<link[^>]+\/_next\/static\/[^>]*>/gi, "")
@@ -373,7 +390,10 @@ let seeded = 0;
 const lastmodFor = new Map();
 
 for (const urlPath of urls) {
-  const hash = contentFingerprint(await readFile(fileByUrl.get(urlPath), "utf8"));
+  const hash = contentFingerprint(
+    await readFile(fileByUrl.get(urlPath), "utf8"),
+    urlPath,
+  );
   const prior = previous[urlPath];
   let lastmod;
   if (!prior) {
@@ -383,7 +403,7 @@ for (const urlPath of urls) {
   } else if (prior.hash === hash) {
     lastmod = prior.lastmod; // content is genuinely unchanged — keep the date
   } else {
-    lastmod = TODAY;
+    lastmod = PRESERVE_DATES ? prior.lastmod : TODAY;
     changed += 1;
   }
   manifest[urlPath] = { hash, lastmod };
@@ -407,7 +427,9 @@ ${urls
 </urlset>
 `;
 
-await writeFile(LASTMOD_MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+if (UPDATE_MANIFEST) {
+  await writeFile(LASTMOD_MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+}
 
 await stat(OUT_DIR);
 await writeFile(path.join(OUT_DIR, "sitemap.xml"), xml, "utf8");
@@ -416,6 +438,16 @@ console.log(
   `[generate-sitemap] lastmod: ${changed} changed, ${seeded} newly tracked, ` +
     `${urls.length - changed - seeded} unchanged (date preserved).`,
 );
+if (UPDATE_MANIFEST) {
+  console.log(
+    `[generate-sitemap] Updated ${path.relative(process.cwd(), LASTMOD_MANIFEST)}.`,
+  );
+} else if (changed + seeded > 0) {
+  console.log(
+    `[generate-sitemap] Manifest not updated (${changed + seeded} route(s) changed); ` +
+      `run \`node scripts/generate-sitemap.mjs --update-manifest\` to record new fingerprints.`,
+  );
+}
 
 // A page that exists, is indexable, and is not redirected but never reaches
 // sitemap.xml is invisible to Search Console. Say so loudly rather than

@@ -82,8 +82,7 @@ npm run validate:seo
 [ -f out/index.html ] || { echo "FATAL: build produced no out/index.html; not deploying" >&2; exit 1; }
 CHUNK="$(grep -o '_next/static/chunks/app/page-[a-f0-9]*\.js' out/index.html | head -n1 || true)"
 [ -n "$CHUNK" ] || { echo "FATAL: no app/page chunk found in out/index.html; not deploying" >&2; exit 1; }
-# generate-sitemap.mjs (part of `npm run build`) rewrites scripts/sitemap-lastmod.json by design; nothing else may change.
-DIRTY="$(git -C "$WT" status --porcelain | grep -v ' scripts/sitemap-lastmod.json$' || true)"
+DIRTY="$(git -C "$WT" status --porcelain)"
 [ -z "$DIRTY" ] || { echo "FATAL: tree is dirty after the build: $(echo "$DIRTY" | head -5)" >&2; exit 1; }
 echo "built; the home page chunk this build serves: $CHUNK"
 

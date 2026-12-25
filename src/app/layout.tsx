@@ -17,21 +17,19 @@ import {
   WEBSITE_ID,
 } from "@/lib/seo/schema";
 
+// Omit `weight` so Next.js requests the variable font ranges (wght@100..900 /
+// wght@100..800) as a single self-hosted woff2 per subset, avoiding discrete
+// Google Fonts `/l/font?kit=` crashes in Next 15.5's font loader.
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mono",
-  // Only weights actually used in the codebase: 500 (font-medium) and 600
-  // (font-semibold). 400 kept as a safe baseline. 100-300 and 700-800 dropped
-  // to eliminate 5 unnecessary font-file round-trips.
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
