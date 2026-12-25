@@ -268,7 +268,9 @@ function checkDocument(cfg) {
 }
 
 function* walk(dir) {
-  if (!fs.existsSync(dir)) return;
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    throw new ConfigError(`directory missing or not a directory: ${dir}. Failing closed, ADR-0016 §5.`);
+  }
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) yield* walk(p);
@@ -299,12 +301,32 @@ function withoutOwnIdentity(text) {
   return out;
 }
 
+function resolveSourceRoots() {
+  const env = process.env.PS_SOURCE_ROOTS;
+  const roots = env
+    ? env
+        .split(new RegExp(`[${escapeRe(path.delimiter)},]`))
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => path.resolve(s))
+    : SOURCE_ROOTS;
+  if (roots.length === 0) {
+    throw new ConfigError("source root list (SOURCE_ROOTS / PS_SOURCE_ROOTS) is empty. Failing closed, ADR-0016 §5.");
+  }
+  return roots;
+}
+
 function sourceChecks(deny) {
   const V = [];
   const res = deny.map((d) => ({ ...d, re: phraseRe(d.term, "iu") }));
-  for (const root of SOURCE_ROOTS) {
+  for (const root of resolveSourceRoots()) {
+    if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+      throw new ConfigError(`source root missing or not a directory: ${root}. Failing closed, ADR-0016 §5.`);
+    }
+    let scanned = 0;
     for (const f of walk(root)) {
       if (!/\.(tsx?|css|json|md)$/.test(f)) continue;
+      scanned += 1;
       const raw = fs.readFileSync(f, "utf8");
       const rel = path.relative(ROOT, f);
       const text = isClientFile(f) ? withoutOwnIdentity(raw) : raw;
@@ -317,6 +339,9 @@ function sourceChecks(deny) {
           if (RESERVED_VAR.test(m[1])) V.push({ rule: "css-namespace", stage: null, detail: `${rel} declares ${m[1]}` });
         }
       }
+    }
+    if (scanned === 0) {
+      throw new ConfigError(`source root yielded 0 scannable files (.ts/.tsx/.css/.json/.md): ${root}. Failing closed, ADR-0016 §5.`);
     }
   }
   return V;
@@ -662,22 +687,40 @@ async function runSelfTest() {
     await browser.close();
   }
 
-  // Fail-closed: a missing or empty deny list, or a missing export, is exit 2.
+  // Fail-closed: a missing or empty deny list, missing export, or missing/empty source root is exit 2.
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "demo-privacy-"));
-  fs.mkdirSync(path.join(tmp, "case-studies"));
-  fs.writeFileSync(path.join(tmp, "case-studies", "x.html"), PAGE("Paid."));
-  const empty = path.join(tmp, "empty.txt");
-  fs.writeFileSync(empty, "# no entries\n");
-  const runs = [
-    ["missing deny list exits 2", { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: path.join(tmp, "absent.txt") }],
-    ["empty deny list exits 2", { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: empty }],
-    ["missing export exits 2", { PS_OUT_DIR: path.join(tmp, "absent-out"), PS_DEMO_DENYLIST: empty }],
-  ];
-  for (const [name, env] of runs) {
-    const r = spawnSync(process.execPath, [SELF], { env: { ...process.env, ...env }, encoding: "utf8" });
-    say(r.status === 2, `${name} (got ${r.status})`);
+  const emptySrc = fs.mkdtempSync(path.join(os.tmpdir(), "demo-privacy-empty-src-"));
+  try {
+    fs.mkdirSync(path.join(tmp, "case-studies"));
+    fs.writeFileSync(path.join(tmp, "case-studies", "x.html"), PAGE("Paid."));
+    const empty = path.join(tmp, "empty.txt");
+    fs.writeFileSync(empty, "# no entries\n");
+    const validDeny = path.join(tmp, "deny.txt");
+    fs.writeFileSync(validDeny, "SelfTestSourceTerm\n");
+    const runs = [
+      ["missing deny list exits 2", { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: path.join(tmp, "absent.txt") }],
+      ["empty deny list exits 2", { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: empty }],
+      ["missing export exits 2", { PS_OUT_DIR: path.join(tmp, "absent-out"), PS_DEMO_DENYLIST: empty }],
+      [
+        "missing source root exits 2",
+        { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: validDeny, PS_SOURCE_ROOTS: "/tmp/nonexistent-ps-source-root-xyz" },
+        /source root/i,
+      ],
+      [
+        "empty source root exits 2",
+        { PS_OUT_DIR: tmp, PS_DEMO_DENYLIST: validDeny, PS_SOURCE_ROOTS: emptySrc },
+        /source root/i,
+      ],
+    ];
+    for (const [name, env, stderrRe] of runs) {
+      const r = spawnSync(process.execPath, [SELF], { env: { ...process.env, ...env }, encoding: "utf8" });
+      const stderrOk = !stderrRe || stderrRe.test(r.stderr || "");
+      say(r.status === 2 && stderrOk, `${name} (got ${r.status}${stderrOk ? "" : `, stderr=${JSON.stringify((r.stderr || "").trim().slice(0, 120))}`})`);
+    }
+  } finally {
+    fs.rmSync(emptySrc, { recursive: true, force: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
-  fs.rmSync(tmp, { recursive: true, force: true });
 
   // review-F.md MEDIUM 4: deny-site, css-namespace and the source-file deny
   // check (sourceChecks) are not exercised by checkDocument at all — they read
