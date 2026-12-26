@@ -464,8 +464,7 @@ async function showcaseStages(browser) {
     await page.goto("http://probe.local/", { waitUntil: "load" });
     const toggles = page.locator("article [aria-haspopup='dialog']");
     // The first page in a fresh browser can hold its main thread for 15-38 s on a loaded machine (one long task
-    // after load; the showcase bench measured the same), and every evaluate below waits for it: wait for the cards
-    // to be hydrated first, with room, as tests/showcase-window.probe.mjs does.
+    // after load), and every evaluate below waits for it: wait for the cards to be hydrated first, with room.
     await page.waitForFunction(() => {
       const el = document.querySelector("article [aria-haspopup='dialog']");
       return !!el && Object.keys(el).some((k) => k.startsWith("__react"));

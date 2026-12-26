@@ -31,13 +31,13 @@ Always pass `-B` to `python3` when running repo scripts (`python3 -B scripts/...
 
 | Step | When |
 |---|---|
-| `test-guard`, `quarantine-check`, `test-size-cap` (arriving in Landing 2), `landing-size` (`>50` non-delete file warning), `regression` (`node regression/run.mjs`) | every gate, first |
+| `test-guard`, `quarantine-check`, `test-size-cap`, `landing-size` (`>50` non-delete file warning), `regression` (`node regression/run.mjs`) | every gate, first |
 | `npm-ci`, `node-version`, unit probes (`middleware`, `contact`, `headers`, `how-we-work-motion`), `build` | every gate |
 | `lint`, `tsc`, `validate-seo` (parallel) | every gate |
 | `new-tests` (`python3 -B scripts/new_tests.py .` — any newly added test file alone, 3× in a row under its cap) | every gate when a new test file is added |
 | `playwright-chromium`, `e2e` browser probes | unless every changed file matches `PS_NOT_ON_PROBED_PAGES` |
 | `demo-privacy-selftest`, `demo-privacy` (fails closed on missing deny list or source roots) | every gate |
-| `playwright-stage-browsers`, `e2e-demo-stage` (Proof Stage matrix) | when a changed file can reach the Proof Stage (`ci_touched` list), and in every full gate / nightly |
+| `playwright-stage-browsers`, `e2e-demo-stage` (Proof Stage suite: chromium, webkit, firefox) | when a changed file can reach the Proof Stage (`ci_touched` list), and in every full gate / nightly |
 
 ## The four kinds of test that stay
 
@@ -53,8 +53,9 @@ Rules enforced across every test:
 - **No wording-only or mock-only tests:** `python3 -B scripts/test_guard.py .` blocks out-of-date phrase pins and newly added tests that cannot fail, check only mocks, read source as text, or assert mostly wording — unless a real guard explains why inline:
   - `// keeps: bug YYYY-MM-DD <what happened>`
   - `// keeps: money|access|consent|privacy|data|filing <the rule>`
-- **No live paid/external calls in offline tests:** unit and probe suites stub external services (such as Resend) at the seam; reaching a real provider from an offline test is a defect.
-- **Test size cap (`scripts/check_test_size.py`):** wired in Landing 2 at ~10% above the post-purge baseline across `tests/**/*.probe.mjs` and `tests/e2e/**/*.spec.ts`. Only the owner raises the cap.
+- **No live paid/external calls in offline tests:** unit and probe suites stub external services (such as Resend) at the seam and abort cross-origin browser requests (`url.origin !== ALLOWED_ORIGIN`); reaching a real provider from an offline test is a defect.
+- **No runtime skip loops or `.only`/`.fixme`:** keep route selection data-driven (`tests/e2e/stages/*.json` `"tabbed": true`) so routes lacking a feature never boot browsers just to skip.
+- **Test size cap (`python3 -B scripts/check_test_size.py`):** enforces ~10% ceilings above the post-purge baseline across `tests/**/*.probe.mjs` and `tests/e2e/**/*.spec.ts` (plus all helper code under `tests/**`). Only the owner raises the cap.
 
 ## Parking an unrelated red (`tests/quarantine.txt`)
 

@@ -27,7 +27,7 @@ ci_test_prep() {
   local f
   for f in "$@"; do
     case "$f" in
-      tests/demo-privacy.probe.mjs|tests/cta-blend.probe.mjs|tests/footer.probe.mjs|tests/how-we-work.probe.mjs|tests/marcommand-card.probe.mjs|tests/e2e/*.spec.ts)
+      tests/demo-privacy.probe.mjs|tests/cta-blend.probe.mjs|tests/how-we-work.probe.mjs|tests/marcommand-card.probe.mjs|tests/e2e/*.spec.ts)
         [ -d out ] || npm run build
         break ;;
     esac
@@ -129,17 +129,13 @@ ps_new_tests() {
   python3 -B scripts/new_tests.py . --base "$base" --glob '*.spec.ts,*.spec.js' --run 'node scripts/run_new_test.mjs {file}' --cap 90 || return $?
 }
 
-# The browser probes (package.json test:e2e names the same four). They only READ the built site, so they share one static
-# server and run side by side. Measured on gate 67f61d0, each alone on a 16-CPU machine: footer 3 s, cta-blend 40 s,
-# how-we-work 581 s, marcommand-card about 830 s. The two long ones are a chain of independent checks (each opens its own
-# browser context), so each runs as parts (PS_TEST_PART=i/n in the probe: every n-th check; the parts together are every
-# check, each once). A UNIT is a probe or one part of one, and the units are what a fan-out slices. The order puts one
-# how-we-work part and one or two marcommand-card parts on each of 4 machines.
-PS_PROBE_UNITS='how-we-work@1/4 how-we-work@2/4 how-we-work@3/4 how-we-work@4/4 marcommand-card@1/6 marcommand-card@2/6 marcommand-card@3/6 marcommand-card@4/6 marcommand-card@5/6 marcommand-card@6/6 footer cta-blend'
+# The browser probes (package.json test:e2e names the same three). They only READ the built site, so they share one static
+# server and run side by side. After the 2026-12-25 purge each probe has only its golden/bug checks left (how-we-work,
+# marcommand-card, cta-blend), so each runs as one unit (~23-34s each). A fan-out of K machines partitions these units across slices.
+PS_PROBE_UNITS='how-we-work marcommand-card cta-blend'
 PS_PROBE_AT_ONCE=4   # units side by side on one machine; the rest wait their turn (several of the checks are timed)
-# Per-probe wall-clock watchdog cap (seconds). Pre-purge how-we-work@1/4 measured 252s on c84734614 (8/12 units >120s);
-# Landing 2 lowers this default to 120s once the purge trims how-we-work and marcommand-card.
-PS_PROBE_TIMEOUT_S="${PS_PROBE_TIMEOUT_S:-360}"
+# Per-probe wall-clock watchdog cap (seconds). Post-purge probes run ~23-34s each in cloud; 120s bounds hangs cleanly.
+PS_PROBE_TIMEOUT_S="${PS_PROBE_TIMEOUT_S:-120}"
 ps_probe_slice() {  # <i> <K> -> the units of slice i of K, one per line. A PARTITION for any K: unit j (from 0) is in slice (j mod K)+1 only.
   local i="$1" k="$2" j=0 u
   for u in $PS_PROBE_UNITS; do
@@ -248,6 +244,7 @@ ci_steps() {
   # SKILL §5 fast guards first (git/static only, seconds, run no tests).
   run test-guard . python3 -B scripts/test_guard.py . --base "${CI_BASE:-origin/main}"
   run quarantine-check . python3 -B scripts/quarantine.py . check
+  run test-size-cap . python3 -B scripts/check_test_size.py
   run landing-size . ps_landing_size
   run npm-ci . npm ci --no-audit --no-fund
   run node-version . node --version
@@ -261,8 +258,8 @@ ci_steps() {
   run tsc . npx tsc --noEmit
   run validate-seo . npm run validate:seo
   parallel_end
-  # The probes launch chromium (two of them webkit as well, from the gate image). The other browsers are the Proof
-  # Stage matrix's and are installed below, only when that step runs. macOS has no apt, so no --with-deps.
+  # The probes launch chromium (from the gate image). The other browsers are the Proof
+  # Stage suite's and are installed below, only when that step runs. macOS has no apt, so no --with-deps.
   run playwright-chromium . npx playwright install chromium
   # Any newly added test file proves itself 3x alone after build + Chromium are ready (15s unit, 60s probe, 90s spec).
   run new-tests . ps_new_tests
@@ -277,7 +274,7 @@ ci_steps() {
   # and FAILS CLOSED when it is missing.
   run demo-privacy-selftest . node tests/demo-privacy.probe.mjs --self-test
   run demo-privacy . node tests/demo-privacy.probe.mjs
-  # The Proof Stage matrix (3 browsers x 14 viewports x 2 themes) is the slow step. It runs when the change can
+  # The Proof Stage suite (chromium, webkit, firefox) runs when the change can
   # reach the stage: its scenes and data, the case-study pages, shared layout/styles, or the test setup. A change
   # elsewhere (a home card's copy or link) skips it; a full gate and the nightly always run it. src/lib is named file
   # by file: src/lib/seo (structured data and <head> metadata) is not on the list, because the stage imports none of it

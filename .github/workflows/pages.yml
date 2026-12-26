@@ -53,13 +53,12 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run validate:seo
 
-      # Drives the footer signup in a real browser against the static export
-      # produced by the build above. /api/subscribe is intercepted in-page, so
-      # no email is ever sent.
-      - name: Install Playwright browsers (footer test + Proof Stage gate)
+      # Drives the homepage/CTA/service-card browser probes against the static export
+      # produced by the build above. External network origins are aborted in-context.
+      - name: Install Playwright browsers (browser probes + Proof Stage gate)
         run: npx playwright install --with-deps chromium webkit firefox
 
-      - name: Test the footer signup in a browser
+      - name: Run browser probes
         run: |
           npx --yes serve out -l 4321 --no-clipboard &
           for _ in $(seq 1 30); do

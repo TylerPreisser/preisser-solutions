@@ -1,30 +1,15 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { ORIGIN, OUT_DIR, serveOut } from "./lib/serve-out";
+import { ORIGIN, serveOut } from "./lib/serve-out";
 import { VIEWPORTS, vpName, type Vp } from "./lib/viewports";
-import {
-  aimAtNextStep,
-  armEverything,
-  contrast,
-  endStateViolations,
-  installRevealRecorder,
-  overflowViolations,
-  parseRgb,
-  revealInBand,
-  renderedStageIds,
-  stepBarOcclusion,
-  tapViolations,
-  themeReadout,
-  tourPanelGeometry,
-  trackEndStateViolations,
-  type RevealRecord,
-} from "./lib/checks";
+import { aimAtNextStep, endStateViolations, installRevealRecorder, tourPanelGeometry, trackEndStateViolations, type RevealRecord } from "./lib/checks";
 
-/** One file per stage lane: tests/e2e/stages/<slug>.json = { route, stages }. */
+/** One file per stage lane: tests/e2e/stages/<slug>.json = { route, stages, tabbed? }. */
 interface Manifest {
   route: string;
   stages: string[];
+  tabbed?: boolean;
 }
 const MANIFESTS: Manifest[] = (() => {
   const dir = path.resolve("tests/e2e/stages");
@@ -36,8 +21,6 @@ const MANIFESTS: Manifest[] = (() => {
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as Manifest);
 })();
 
-const SHOTS = path.resolve("test-results/demo-stage-shots");
-const GROUND = { dark: [10, 22, 40], light: [255, 255, 255] } as const; // --theme-section-alt, globals.css:155, :215
 /** A replayed capture's moves (tests/e2e/regression/tour-guard-delayed-pagedown.json). */
 type Replay = { keyAfterStep: number; keyDelayMs: number; beforeStepPx: number; visitorScrollPx: number; afterStepScrollMs: number };
 const byName = (w: number, h: number) => VIEWPORTS.find((v) => v.w === w && v.h === h) as Vp;
@@ -60,48 +43,6 @@ async function hydrated(page: Page) {
   await page.waitForFunction(
     () => document.querySelectorAll("[data-track]").length > 0 && document.querySelectorAll("[data-track]:not([data-track-js])").length === 0,
   );
-}
-
-/** Post-load, never addInitScript: layout.tsx overwrites an init-script theme (CLAUDE.md trap). */
-async function setTheme(page: Page, theme: "dark" | "light") {
-  await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-  await expect
-    .poll(async () => {
-      const r = await page.evaluate(themeReadout);
-      return r.section ? parseRgb(r.section) : null;
-    }, { message: `section ground did not become ${theme}` })
-    .toEqual([...GROUND[theme]]);
-}
-
-/**
- * Screenshots here are EVIDENCE, never the assertion: every call site captures
- * only after its own real checks (renderedStageIds/endStateViolations/
- * overflowViolations/contrast) already passed. A real six-tab stage stacks
- * to ~11,880 CSS px without JS (review-NW.md, PR #12 `b8a5aab`); at
- * deviceScaleFactor 3 (phone contexts, `open()` above) that is ~35,600
- * device px, past Firefox's own 32,767px screenshot ceiling
- * ("Cannot take screenshot larger than 32767") even though nothing is wrong
- * with the page. `scale: "css"` renders one image pixel per CSS pixel,
- * ignoring deviceScaleFactor, which stays under the ceiling for any
- * page this site would ever ship; fall back to it instead of failing a test
- * whose checks already passed. If even that throws, log and move on rather
- * than lose the whole test to a screenshot.
- */
-async function shot(page: Page, slug: string, engine: string, vp: Vp, theme: string, mode: string) {
-  const file = path.join(SHOTS, slug, engine, `${vpName(vp)}-${theme}-${mode}.png`);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const target = page.locator("[data-demo-section]");
-  try {
-    await target.screenshot({ path: file, animations: "disabled" });
-  } catch (err) {
-    const msg = (err as Error).message.split("\n")[0];
-    console.warn(`[demo-stage.spec] ${engine} ${vpName(vp)} ${theme}/${mode}: full-resolution screenshot failed (${msg}); retrying at scale:"css"`);
-    try {
-      await target.screenshot({ path: file, animations: "disabled", scale: "css" });
-    } catch (err2) {
-      console.warn(`[demo-stage.spec] ${engine} ${vpName(vp)} ${theme}/${mode}: screenshot skipped entirely (${(err2 as Error).message.split("\n")[0]})`);
-    }
-  }
 }
 
 /**
@@ -163,81 +104,9 @@ async function installRecorder(page: Page) {
   await page.evaluate(installRevealRecorder);
 }
 
-test("every built stage route is declared in tests/e2e/stages, and every declared route is built", () => {
-  const dir = path.join(OUT_DIR, "case-studies");
-  expect(fs.existsSync(dir), `no export at ${dir}; run npm run build first`).toBe(true);
-  const htmlBySlug = new Map<string, string>();
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".html"))) {
-    htmlBySlug.set(f.slice(0, -".html".length), fs.readFileSync(path.join(dir, f), "utf8"));
-  }
-  const built = [...htmlBySlug.entries()]
-    .filter(([, html]) => html.includes("data-demo-section"))
-    .map(([slug]) => `/case-studies/${slug}`)
-    .sort();
-  expect(built).toEqual(MANIFESTS.map((m) => m.route).sort());
-
-  // Non-vacuous even at zero manifests (review-F.md HIGH 1): assert the built
-  // stage COUNT per route matches the manifest's declared count, not just the
-  // route set, and print how many stages this run actually exercised — so a
-  // gate with zero real stages is visibly a no-op, not silently identical to
-  // a passing one.
-  let exercised = 0;
-  for (const m of MANIFESTS) {
-    const slug = m.route.split("/").pop() as string;
-    const html = htmlBySlug.get(slug) ?? "";
-    const rendered = (html.match(/data-demo-stage="/g) ?? []).length;
-    expect(rendered, `${m.route}: built page has ${rendered} [data-demo-stage] element(s), manifest declares ${m.stages.length}`).toBe(
-      m.stages.length,
-    );
-    exercised += rendered;
-  }
-  console.log(`Proof Stage gate: ${MANIFESTS.length} route(s) declared, ${exercised} stage(s) exercised`);
-});
 
 for (const m of MANIFESTS) {
-  const slug = m.route.split("/").pop() as string;
-
   test.describe(m.route, () => {
-    for (const vp of VIEWPORTS) {
-      test(`${vpName(vp)} without JavaScript: end frame, no overflow, both themes`, async ({ browser, browserName }) => {
-        const { context, page } = await open(browser, browserName, vp, { js: false });
-        try {
-          await page.goto(`${ORIGIN}${m.route}`, { waitUntil: "load" });
-          expect(await page.evaluate(renderedStageIds)).toEqual({ expected: m.stages, rendered: m.stages });
-          expect(await page.evaluate(endStateViolations)).toEqual([]);
-          expect(await page.evaluate(overflowViolations)).toEqual([]);
-          for (const theme of ["dark", "light"] as const) {
-            await setTheme(page, theme);
-            await shot(page, slug, browserName, vp, theme, "nojs");
-          }
-        } finally {
-          await context.close();
-        }
-      });
-
-      test(`${vpName(vp)} reduced motion: end frame, no overflow, 44px targets, measured mat in both themes`, async ({ browser, browserName }) => {
-        const { context, page } = await open(browser, browserName, vp, { reduced: true });
-        try {
-          await page.goto(`${ORIGIN}${m.route}`, { waitUntil: "load" });
-          await hydrated(page);
-          await page.locator("[data-demo-section]").scrollIntoViewIfNeeded();
-          const states = await page.locator("[data-track]").evaluateAll((els) => els.map((e) => e.getAttribute("data-track-state")));
-          expect(states.filter((s) => s !== "end"), "a track armed under reduced motion").toEqual([]);
-          expect(await page.evaluate(endStateViolations)).toEqual([]);
-          expect(await page.evaluate(overflowViolations)).toEqual([]);
-          if (vp.phone) expect(await page.evaluate(tapViolations)).toEqual([]);
-          for (const theme of ["dark", "light"] as const) {
-            await setTheme(page, theme);
-            const r = await page.evaluate(themeReadout);
-            expect(contrast(r.matEdge, r.section), `${theme}: mat edge vs page`).toBeGreaterThanOrEqual(3);
-            if (r.screenEdge) expect(contrast(r.screenEdge, r.mat), `${theme}: screen edge vs mat`).toBeGreaterThanOrEqual(3);
-            await shot(page, slug, browserName, vp, theme, "rest");
-          }
-        } finally {
-          await context.close();
-        }
-      });
-    }
 
     for (const vp of [byName(390, 844), byName(1440, 900)]) {
       test(`${vpName(vp)} with motion: every visible track plays once, ends, and disarms`, async ({ browser, browserName }) => {
@@ -333,6 +202,7 @@ for (const m of MANIFESTS) {
     // B), so "where the panel landed" only exists at the moment its step 1
     // reveals -- the engine holds that tick until the panel scroll has come
     // to rest -- and "where each step landed" once the window is still again.
+    if (m.tabbed) {
     for (const { vp, reduced } of [
       { vp: byName(320, 568), reduced: false },
       { vp: byName(390, 844), reduced: false },
@@ -770,6 +640,9 @@ for (const m of MANIFESTS) {
     // during the tour's own scroll is NOT the visitor taking the page, so the
     // tour keeps carrying it to its later steps (review of 34b7c52: every
     // keydown used to count, Tab and the tab list's arrows included).
+    // Restored by planted-bug proof (#37, TabbedScreen.tsx:466 `!active || !interacted`):
+    // without that guard, hidden inactive TabPanels fire scrollIntoView() + premature
+    // tour.releaseOwnScroll() on frame 1, causing the tour to lose scroll control.
     for (const vp of [byName(390, 844)]) {
       test(`${vpName(vp)} a key that does not scroll, during the tour's own scroll, leaves the page with the tour`, async ({ browser, browserName }) => {
         test.setTimeout(120_000);
@@ -778,9 +651,6 @@ for (const m of MANIFESTS) {
           await page.goto(`${ORIGIN}${m.route}`, { waitUntil: "load" });
           await hydrated(page);
           const tabbed = page.locator(".demo-tabs").first();
-          if ((await tabbed.count()) === 0) {
-            test.skip(true, `${m.route}: no tabbed screen (ADR-0017) on this route`);
-          }
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
           const tourBtn = tabbed.locator(".demo-tabs__tour");
           await tourBtn.evaluate((el) => (el as HTMLButtonElement).click());
@@ -814,227 +684,7 @@ for (const m of MANIFESTS) {
         }
       });
     }
-
-    // Lane F7 item A (final-BO.md B1 autoplay): a reader scrolling through
-    // the stage at reading speed, no taps. Every step autoplay reveals must
-    // be inside the band the reader can see AT THE MOMENT IT REVEALS -- below
-    // the header and anything pinned over it, above the phone control bar --
-    // or, for a step taller than that band, fill it. And autoplay itself
-    // never scrolls: no scroll call reaches the window from the kit. Speed:
-    // PS_READ_SPEED px/s (default 250 in the gate; the lane's proof ran 100).
-    for (const vp of [byName(320, 568), byName(375, 667), byName(393, 659), byName(390, 844)]) {
-      test(`${vpName(vp)} autoplay never reveals a step the reader cannot see, scrolling at reading speed`, async ({ browser, browserName }) => {
-        const speed = Number(process.env.PS_READ_SPEED ?? 250);
-        test.setTimeout(240_000);
-        const { context, page } = await open(browser, browserName, vp);
-        try {
-          await page.goto(`${ORIGIN}${m.route}`, { waitUntil: "load" });
-          await hydrated(page);
-          await installRecorder(page);
-          const run = await page.evaluate(async (speed) => {
-            const calls: string[] = [];
-            const scrollTo = window.scrollTo.bind(window);
-            const wrap = <T extends object>(obj: T, key: string, name: string) => {
-              const o = (obj as Record<string, unknown>)[key] as (...a: unknown[]) => unknown;
-              (obj as Record<string, unknown>)[key] = function (this: unknown, ...a: unknown[]) {
-                calls.push(`${name} ${JSON.stringify(a[0] ?? null)}`);
-                return o.apply(this, a);
-              };
-            };
-            wrap(window, "scrollTo", "window.scrollTo");
-            wrap(window, "scrollBy", "window.scrollBy");
-            wrap(window, "scroll", "window.scroll");
-            wrap(Element.prototype, "scrollIntoView", "scrollIntoView");
-            const stage = document.querySelector("[data-demo-stage]") as HTMLElement;
-            const r = stage.getBoundingClientRect();
-            const from = Math.max(0, window.scrollY + r.top - window.innerHeight);
-            const to = window.scrollY + r.bottom;
-            scrollTo({ top: from, behavior: "instant" });
-            await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
-            const t0 = performance.now();
-            await new Promise<void>((res) => {
-              const frame = () => {
-                const y = from + ((performance.now() - t0) / 1000) * speed;
-                if (y >= to) return res();
-                scrollTo({ top: y, behavior: "instant" });
-                requestAnimationFrame(frame);
-              };
-              requestAnimationFrame(frame);
-            });
-            await new Promise((res) => setTimeout(res, 500));
-            return { calls, from: Math.round(from), to: Math.round(to), secs: Math.round((performance.now() - t0) / 100) / 10 };
-          }, speed);
-          const recs = await page.evaluate(() => (window as unknown as { __reveals: RevealRecord[] }).__reveals);
-          console.log(
-            `[read] ${m.route} ${browserName} ${vpName(vp)} ${speed}px/s ${run.from}->${run.to} in ${run.secs}s: ${recs.length} reveals, ${run.calls.length} kit scroll calls`,
-          );
-          for (const r of recs) {
-            const v = revealInBand(r);
-            const gs = r.groups
-              .map((g) => `${g.host ? `on ${g.host} ` : ""}union ${g.union.top.toFixed(1)}..${g.union.bottom.toFixed(1)} band ${g.band.top.toFixed(1)}..${g.band.bottom.toFixed(1)} [${g.band.coveredBy}]`)
-              .join(" + ");
-            console.log(
-              `[reveal] ${m.route} ${browserName} ${vpName(vp)} ${r.track} s${r.step} ${r.els.length}el ${gs} ${v.fits ? "fits" : "taller"} ${v.ok ? "OK" : "OUT"}`,
-            );
-          }
-          expect(run.calls, "autoplay scrolled the window").toEqual([]);
-          expect(recs.length, "no step revealed while the reader scrolled the stage: nothing was exercised").toBeGreaterThan(0);
-          const out = recs
-            .filter((r) => !revealInBand(r).ok)
-            .map((r) => `${r.track} step ${r.step}: ${r.groups.map((g) => `union ${g.union.top.toFixed(1)}..${g.union.bottom.toFixed(1)}, band ${g.band.top.toFixed(1)}..${g.band.bottom.toFixed(1)}`).join(" + ")}`);
-          expect(out, "revealed outside the band the reader can see").toEqual([]);
-        } finally {
-          await context.close();
-        }
-      });
     }
 
-    for (const vp of [byName(320, 568), byName(375, 667), byName(393, 659), byName(390, 844)]) {
-      test(`${vpName(vp)} a step landing stays clear of the sticky phone control bar`, async ({ browser, browserName }) => {
-        test.setTimeout(60_000);
-        const { context, page } = await open(browser, browserName, vp);
-        try {
-          await page.goto(`${ORIGIN}${m.route}`, { waitUntil: "load" });
-          await hydrated(page);
-          const t = page.locator("[data-demo-stage] [data-track]:visible").first();
-          if ((await t.count()) === 0) {
-            test.skip(true, `${m.route}: no visible track on this route`);
-          }
-          // Scroll ONLY this one track to a natural viewing position and
-          // wait for it to finish its own entry autoplay (settleTrack, not
-          // settleVisibleTracks): settling every visible track in turn would
-          // leave the window wherever the LAST one settled, which can be far
-          // past THIS track -- off screen above, not below the bar -- and
-          // silently defeats the whole check.
-          await settleTrack(t);
-          const n = Number(await t.getAttribute("data-track-n"));
-          if (n < 1) {
-            test.skip(true, `${m.route}: track has no steps`);
-          }
-          // Rewind to step 0 (Back is a no-op once there), then step forward
-          // one at a time with Next -- the same control a real visitor uses,
-          // and what autoplay does on its own -- checking after every landing
-          // that the newly revealed row clears the sticky bar (critic-BO.md
-          // B1: "a step that reveals an element below the fold lands UNDER
-          // the sticky phone control bar").
-          // Real DOM clicks (`el.click()`), not Playwright's `.click()`: the
-          // latter auto-scrolls its target into view as part of its own
-          // actionability wait, which would bring the row above the bar by
-          // itself and mask a broken fix underneath (same trap as the
-          // tour-scroll test above, review-NW.md B3).
-          for (let i = 0; i < n; i++) {
-            await t.getByRole("button", { name: "Back", exact: true }).evaluate((el) => (el as HTMLButtonElement).click());
-          }
-          await expect(t).toHaveAttribute("data-track-step", "0");
-          for (let i = 0; i < n; i++) {
-            await t.getByRole("button", { name: "Next", exact: true }).evaluate((el) => (el as HTMLButtonElement).click());
-            await expect(t).toHaveAttribute("data-track-step", String(i + 1));
-            // Let the fix's own smooth scroll settle before measuring (same
-            // stability poll as the tour-scroll test above).
-            await page.waitForTimeout(200);
-            let lastY = -1;
-            await expect
-              .poll(
-                async () => {
-                  const y = await page.evaluate(() => window.scrollY);
-                  const stable = y === lastY;
-                  lastY = y;
-                  return stable;
-                },
-                { timeout: 5_000, message: "the page never stopped scrolling" },
-              )
-              .toBe(true);
-            let geo = await t.evaluate(stepBarOcclusion);
-            if (geo === null) continue; // no sticky bar at this width/track (e.g. a beat with no reachable [data-stage-step] yet)
-            // The kit corrects a short landing within its settle window
-            // (useStageTimeline.ts SETTLE_WINDOW_MS, a late layout shift on a
-            // cold first load): if the first read is short, wait that window
-            // out once and read again. Still a real assertion: the second
-            // read must clear the bar by the designed 8px.
-            if (-geo.occludedPx < 8) {
-              await page.waitForTimeout(1_600);
-              geo = await t.evaluate(stepBarOcclusion);
-              if (geo === null) continue;
-            }
-            // Designed clearance, not flush: the kit lands a tapped step's
-            // bottom BAR_CLEARANCE_PX (8px) above the bar's top. A flush
-            // landing let rounding tip tall FarmBooks cards up to 2px under
-            // the bar (fb-stage-gatefix-20260929.md), so "<= 1px under" was
-            // the wrong bar to clear.
-            const clearance = -geo.occludedPx;
-            console.log(`[clearance] ${m.route} ${browserName} ${vpName(vp)} step ${i + 1}: ${clearance.toFixed(2)}px (row bottom ${geo.elBottom.toFixed(2)}, bar top ${geo.barTop.toFixed(2)})`);
-            expect(
-              clearance,
-              `step ${i + 1}: revealed row bottom ${geo.elBottom.toFixed(1)} is only ${clearance.toFixed(1)}px above the bar top (${geo.barTop.toFixed(1)}); the design is at least 8px`,
-            ).toBeGreaterThanOrEqual(8);
-          }
-        } finally {
-          await context.close();
-        }
-      });
-    }
-
-    test("the guards can fail: armed steps, an invisible ancestor, an over-wide child, an invisible inner scene element, an invisible graphic inside a screen body", async ({
-      browser,
-      browserName,
-    }) => {
-      const { context, page } = await open(browser, browserName, byName(390, 844), { js: false });
-      const url = `${ORIGIN}${m.route}`;
-      try {
-        await page.goto(url);
-        expect(await page.evaluate(armEverything), "no [data-stage-step] to arm").toBeGreaterThan(0);
-        const armed = await page.evaluate(endStateViolations);
-        expect(armed.some((v) => v.rule === "opacity" || v.rule === "clip-path"), "armed CSS was not seen by computed style").toBe(true);
-
-        await page.goto(url);
-        await page.evaluate(() => {
-          (document.querySelector("[data-demo-section]") as HTMLElement).style.opacity = "0";
-        });
-        expect((await page.evaluate(endStateViolations)).some((v) => v.rule === "opacity")).toBe(true);
-
-        await page.goto(url);
-        await page.evaluate(() => {
-          const d = document.createElement("div");
-          d.style.width = "2000px";
-          d.style.height = "10px";
-          document.querySelector(".demo-stage__beats")?.appendChild(d);
-        });
-        expect((await page.evaluate(overflowViolations)).length).toBeGreaterThan(0);
-
-        // review-F.md MEDIUM 3: an inner scene element that carries no
-        // data-stage-* attribute at all (e.g. a Framer motion.div left at its
-        // opacity:0 initial state) must still be caught by the whole-stage walk.
-        await page.goto(url);
-        await page.evaluate(() => {
-          const d = document.createElement("div");
-          d.textContent = "planted invisible scene content";
-          d.style.opacity = "0";
-          document.querySelector("[data-demo-stage]")?.appendChild(d);
-        });
-        expect((await page.evaluate(endStateViolations)).some((v) => v.rule === "opacity")).toBe(true);
-
-        // review-F2.md MEDIUM A: ProductScreen.tsx puts aria-hidden="true" on
-        // the WHOLE non-scroller screen body, so the decorative-graphic
-        // exemption must not follow "any aria-hidden ancestor" -- it is
-        // scoped to the kit's own .demo-screen__chrome only. A textless
-        // graphic resting at opacity 0 inside the screen BODY (not the
-        // chrome) must still go red.
-        await page.goto(url);
-        const plantedSvg = await page.evaluate(() => {
-          const body = document.querySelector(".demo-screen__body");
-          if (!body) return false;
-          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("width", "40");
-          svg.setAttribute("height", "40");
-          svg.setAttribute("style", "opacity:0");
-          body.appendChild(svg);
-          return true;
-        });
-        expect(plantedSvg, "no [data-demo-stage] .demo-screen__body on this page to plant into").toBe(true);
-        expect((await page.evaluate(endStateViolations)).some((v) => v.rule === "opacity")).toBe(true);
-      } finally {
-        await context.close();
-      }
-    });
   });
 }

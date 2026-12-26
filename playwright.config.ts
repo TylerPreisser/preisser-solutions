@@ -13,7 +13,7 @@ export default defineConfig({
   retries: 0,
   // This Mac runs several sessions at once; three workers keep the gate steady.
   workers: process.env.PS_E2E_WORKERS ? Number(process.env.PS_E2E_WORKERS) : 3,
-  timeout: 60_000,
+  timeout: 15_000,
   reporter: [["list"]],
   projects: [
     { name: "chromium", use: { browserName: "chromium" } },

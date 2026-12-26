@@ -613,7 +613,5 @@ except number counters, which always end on the server's exact text.
 ```bash
 npm run test:privacy:self   # the Proof Stage privacy guard must go red on planted strings
 npm run test:privacy        # scans out/ ; reads ~/.config/preisser/demo-denylist.txt, fails closed
-npm run test:stage          # Playwright: chromium, webkit, firefox x 14 viewports x both themes
+npm run test:stage          # Playwright (chromium, webkit, firefox): Proof Stage motion, Back/Next/Replay, and NWKS tour/scroll guards
 ```
-Screenshots land in `test-results/demo-stage-shots/<slug>/<engine>/<WxH>-<dark|light>-<nojs|rest>.png`;
-read them with the Read tool, per the repo's browser-matrix rule.
