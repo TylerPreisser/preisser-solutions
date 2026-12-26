@@ -1,0 +1,419 @@
+[
+  {
+    "id": "options-cors-preflight",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb3e680cf91891-ORD",
+    "oracle": "Fetch Standard null-body 204 + CORS preflight (previously HTTP 500 error code 1101)",
+    "request": {
+      "method": "OPTIONS",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 204,
+      "emptyBody": true,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, HEAD, POST, OPTIONS",
+        "access-control-allow-headers": "content-type, mcp-session-id"
+      },
+      "absentHeaders": ["x-robots-tag"]
+    }
+  },
+  {
+    "id": "head-discovery",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb3c591c236157-ORD",
+    "oracle": "RFC 9110 §9.3.2 HEAD mirrors GET metadata with empty body (previously 404 text/html)",
+    "request": {
+      "method": "HEAD",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 200,
+      "emptyBody": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "access-control-allow-methods": "GET, HEAD, POST, OPTIONS"
+      },
+      "absentHeaders": ["x-robots-tag"]
+    }
+  },
+  {
+    "id": "get-discovery",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb3e61f9af61d5-ORD",
+    "oracle": "Live discovery contract + ADR-0009 §5 (zero em dashes)",
+    "request": {
+      "method": "GET",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "access-control-allow-methods": "GET, HEAD, POST, OPTIONS"
+      },
+      "absentHeaders": ["x-robots-tag"],
+      "forbidSubstring": "\u2014",
+      "jsonFields": {
+        "protocolVersion": "2025-06-18",
+        "serverInfo.name": "Preisser Solutions Agent Discovery",
+        "tools.0.name": "preisser_solutions_start_inquiry"
+      }
+    }
+  },
+  {
+    "id": "post-initialize",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb3e63896e7d78-ORD",
+    "oracle": "MCP 2025-06-18 JSON-RPC 2.0 initialize",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}"
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result.protocolVersion": "2025-06-18",
+        "result.serverInfo.name": "Preisser Solutions Agent Discovery"
+      }
+    }
+  },
+  {
+    "id": "post-json-null-invalid-request",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb42e3ee99bd06-ORD",
+    "oracle": "JSON-RPC 2.0 §4/§5 null body -> -32600 Invalid Request (previously HTTP 500 error code 1101)",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "null"
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "post-json-array-invalid-request",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb552e6cb06173-ORD",
+    "oracle": "JSON-RPC 2.0 non-object body (array) -> -32600 Invalid Request",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "[]"
+    },
+    "expected": {
+      "status": 200,
+      "headers": { "cache-control": "no-store" },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "post-json-primitive-invalid-request",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb552e6cb06173-ORD",
+    "oracle": "JSON-RPC 2.0 non-object primitive -> -32600 Invalid Request (previously -32601)",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "\"hello\""
+    },
+    "expected": {
+      "status": 200,
+      "headers": { "cache-control": "no-store" },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "post-accept-markdown-not-hijacked",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb5e837fe06189-ORD",
+    "oracle": "missed-1: POST /mcp with Accept: application/json, text/markdown must reach JSON-RPC handler, not /llms.txt",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/markdown"
+      },
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "absentHeaders": ["content-location"],
+      "forbidSubstring": "\u2014",
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result.tools.0.name": "preisser_solutions_start_inquiry"
+      }
+    }
+  },
+  {
+    "id": "get-accept-markdown-not-hijacked",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb5cf70a74381e-ORD",
+    "oracle": "missed-1: GET /mcp with Accept: application/json, text/markdown must return JSON discovery, not /llms.txt",
+    "request": {
+      "method": "GET",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {
+        "accept": "application/json, text/markdown"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300"
+      },
+      "absentHeaders": ["content-location"],
+      "jsonFields": {
+        "serverInfo.name": "Preisser Solutions Agent Discovery"
+      }
+    }
+  },
+  {
+    "id": "post-www-not-redirected",
+    "captured": "2026-12-25",
+    "cf_ray": "a6fb5cf8db990bcd-ORD",
+    "oracle": "missed-1: POST www.preissersolutions.com/mcp must not 301-downgrade to GET",
+    "request": {
+      "method": "POST",
+      "url": "https://www.preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "absentHeaders": ["location", "x-robots-tag"],
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result.tools.0.name": "preisser_solutions_start_inquiry"
+      }
+    }
+  },
+  {
+    "id": "put-method-not-allowed",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "RFC 9110 §15.5.6 unsupported HTTP method -> 405 JSON + Allow header",
+    "request": {
+      "method": "PUT",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{}"
+    },
+    "expected": {
+      "status": 405,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "allow": "GET, HEAD, POST, OPTIONS",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "delete-method-not-allowed",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "RFC 9110 §15.5.6 DELETE -> 405 JSON + Allow header",
+    "request": {
+      "method": "DELETE",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, POST, OPTIONS",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "patch-method-not-allowed",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "RFC 9110 §15.5.6 PATCH -> 405 JSON + Allow header",
+    "request": {
+      "method": "PATCH",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{}"
+    },
+    "expected": {
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, POST, OPTIONS",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "post-declared-content-length-over-64kb",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "RFC 9110 §15.5.14 declared Content-Length > 64 KB -> 413 JSON",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "70000"
+      },
+      "body": "{}"
+    },
+    "expected": {
+      "status": 413,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error.code": -32600
+      }
+    }
+  },
+  {
+    "id": "pages-dev-get-noindex",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "SEO duplicate-host guard: GET *.pages.dev/mcp emits x-robots-tag: noindex + public max-age=300",
+    "request": {
+      "method": "GET",
+      "url": "https://preisser-solutions.pages.dev/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-robots-tag": "noindex"
+      },
+      "jsonFields": {
+        "serverInfo.name": "Preisser Solutions Agent Discovery"
+      }
+    }
+  },
+  {
+    "id": "pages-dev-preview-head-noindex",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "SEO duplicate-host guard: HEAD preview *.pages.dev/mcp emits x-robots-tag: noindex",
+    "request": {
+      "method": "HEAD",
+      "url": "https://abc123.preisser-solutions.pages.dev/mcp",
+      "headers": {}
+    },
+    "expected": {
+      "status": 200,
+      "emptyBody": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-robots-tag": "noindex"
+      }
+    }
+  },
+  {
+    "id": "tools-call-non-string-arg-rejected",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "JSON-RPC 2.0 -32602 Invalid params when tools/call argument is non-string (never [object Object])",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"preisser_solutions_start_inquiry\",\"arguments\":{\"message\":{\"nested\":1}}}}"
+    },
+    "expected": {
+      "status": 200,
+      "headers": { "cache-control": "no-store" },
+      "forbidSubstring": "[object Object]",
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "error.code": -32602
+      }
+    }
+  },
+  {
+    "id": "tools-call-omitted-id-normalized-null",
+    "captured": "2026-12-25",
+    "cf_ray": "critic-8b-contract",
+    "oracle": "JSON-RPC 2.0 id normalization: omitted id -> id: null",
+    "request": {
+      "method": "POST",
+      "url": "https://preissersolutions.com/mcp",
+      "headers": { "content-type": "application/json" },
+      "body": "{\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"name\":\"preisser_solutions_start_inquiry\",\"arguments\":{\"company\":\"Acme\",\"message\":\"Automate invoicing\"}}}"
+    },
+    "expected": {
+      "status": 200,
+      "headers": { "cache-control": "no-store" },
+      "jsonFields": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "result.content.0.type": "text"
+      }
+    }
+  }
+]

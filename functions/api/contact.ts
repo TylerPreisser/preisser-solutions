@@ -308,6 +308,7 @@ const handlePost = async (context: PagesContext) => {
         html,
         text,
       }),
+      signal: AbortSignal.timeout(8_000),
     });
   } catch (error) {
     console.error("[contact] network failure calling Resend", error);

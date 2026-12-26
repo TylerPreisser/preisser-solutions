@@ -142,11 +142,11 @@ function isPageRequest(pathname: string) {
 }
 
 /**
- * Pages Function API routes (`functions/api/*.ts`).
+ * Pages Function API routes (`functions/api/*.ts`, `functions/mcp.ts`).
  *
  * These are NOT content and must never be treated as a canonical-host or
- * content-negotiation concern. A canonical-host 301 on `/api/*` silently
- * destroys form submissions, because a 301 does two fatal things to a POST:
+ * content-negotiation concern. A canonical-host 301 on `/api/*` or `/mcp`
+ * silently destroys POST requests, because a 301 does two fatal things:
  *
  *   1. The browser CORS-rejects the cross-origin hop. The contact form posts
  *      `content-type: application/json`, which is not a CORS-safelisted value,
@@ -154,23 +154,28 @@ function isPageRequest(pathname: string) {
  *      redirected request fails before it is ever handled.
  *   2. If it were followed, Fetch §4.4 (HTTP-redirect fetch, step 11) rewrites
  *      POST to GET and drops the body on a 301. That GET lands on the method
- *      dispatcher in `functions/api/contact.ts` and shows the visitor the
- *      literal string "Method not allowed."
+ *      dispatcher in `functions/api/contact.ts` (405) or replaces an MCP
+ *      JSON-RPC POST with discovery GET.
  *
- * Either way the message is lost. Verified against production 2026-09-05:
- *   curl -X POST https://www.preissersolutions.com/api/contact \
- *     -H 'content-type: application/json' --data '{}'
- *   -> HTTP/2 301  location: https://preissersolutions.com/api/contact
+ * Either way the request is lost. Verified against production:
+ *   - 2026-09-05: POST https://www.preissersolutions.com/api/contact -> 301
+ *   - 2026-12-25: POST https://www.preissersolutions.com/mcp -> 301
+ *   - 2026-12-25: POST /mcp with Accept: application/json, text/markdown -> /llms.txt
  *
  * The SEO reason for the host redirect is untouched: it exists to consolidate
- * indexable CONTENT on one hostname. `/api/*` returns `application/json` with
- * `cache-control: no-store`, is not in sitemap.xml, is not linked from any
- * page, and is not indexable by anything — so exempting it removes exactly
- * zero duplicate-content signal. Every page request on `www` and on
- * `preisser-solutions.pages.dev` still 301s to the apex, unchanged.
+ * indexable CONTENT on one hostname. `/api/*` and `/mcp` return
+ * `application/json` (with `x-robots-tag: noindex` on `.pages.dev` for `/mcp`),
+ * are not in sitemap.xml, and are not duplicate-content pages. Every page
+ * request on `www` and on `preisser-solutions.pages.dev` still 301s to the
+ * apex, unchanged.
  */
 function isApiRequest(pathname: string) {
-  return pathname === "/api" || pathname.startsWith("/api/");
+  return (
+    pathname === "/api" ||
+    pathname.startsWith("/api/") ||
+    pathname === "/mcp" ||
+    pathname.startsWith("/mcp/")
+  );
 }
 
 // Explicit maximum-permissive robots signal. Applied to every response that
@@ -285,7 +290,7 @@ export const onRequest = async (context: MiddlewareContext) => {
     return redirectToCanonical(url);
   }
 
-  // Duplicate-host consolidation. Exempts `/api/*` only — see isApiRequest().
+  // Duplicate-host consolidation. Exempts `/api/*` and `/mcp` — see isApiRequest().
   // Page requests on www / pages.dev still 301 to the apex.
   if (DUPLICATE_HOSTS.has(host) && !isApiRequest(url.pathname)) {
     return redirectToCanonical(url);

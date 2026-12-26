@@ -188,6 +188,47 @@ await check("GET -> 405", async () => {
   const res = await call(new Request("https://preissersolutions.com/api/contact"));
   assert.equal(res.status, 405);
 });
+await check("hanging Resend fetch aborts via timeout signal -> 502 JSON", async () => {
+  // keeps: bug 2026-12-25 Resend fetch had no AbortSignal.timeout and could hang indefinitely
+  let seenTimeoutMs = null;
+  const ctrl = new AbortController();
+  const prevFetch = globalThis.fetch;
+  const prevTimeout = AbortSignal.timeout;
+  AbortSignal.timeout = (ms) => {
+    seenTimeoutMs = ms;
+    return ctrl.signal;
+  };
+  globalThis.fetch = (url, init) => {
+    captured.push({ url: String(url), init });
+    if (!init?.signal) {
+      return Promise.reject(new Error("missing AbortSignal on Resend fetch"));
+    }
+    return new Promise((_, reject) => {
+      const onAbort = () =>
+        reject(init.signal.reason ?? new DOMException("Timed out", "TimeoutError"));
+      if (init.signal.aborted) {
+        onAbort();
+        return;
+      }
+      init.signal.addEventListener("abort", onAbort, { once: true });
+      queueMicrotask(() => ctrl.abort(new DOMException("The operation was aborted due to timeout", "TimeoutError")));
+    });
+  };
+  try {
+    const res = await call(post(GOOD));
+    const body = await res.json();
+    assert.equal(seenTimeoutMs, 8_000, "Resend fetch must use AbortSignal.timeout(8_000)");
+    assert.equal(captured.length, 1);
+    assert.equal(captured[0].init?.signal, ctrl.signal, "Resend fetch must receive the timeout signal");
+    assert.equal(res.status, 502);
+    assert.equal(res.headers.get("cache-control"), "no-store");
+    assert.equal(body.ok, false);
+    assert.equal(typeof body.error, "string");
+  } finally {
+    globalThis.fetch = prevFetch;
+    AbortSignal.timeout = prevTimeout;
+  }
+});
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

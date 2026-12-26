@@ -22,9 +22,9 @@ const MODULE = new URL("../functions/_middleware.ts", import.meta.url);
 const { onRequest } = await import(MODULE.href);
 
 let nextCalled = 0;
-const ctx = (request) => ({
+const ctx = (request, env = {}) => ({
   request,
-  env: {},
+  env,
   next: async () => {
     nextCalled += 1;
     return new Response(JSON.stringify({ reached: "origin-handler" }), {
@@ -66,6 +66,27 @@ await check("Accept: text/markdown POST /api/contact -> NOT llms.txt", async () 
   const res = await onRequest(ctx(post("https://preissersolutions.com/api/contact", { accept: "text/markdown" })));
   assert.equal(nextCalled, 1, "must reach the API, not serveMarkdownForAgents");
   assert.notEqual(res.headers.get("content-location"), "/llms.txt");
+});
+await check("Accept: application/json, text/markdown POST /mcp -> NOT llms.txt", async () => {
+  // keeps: bug 2026-12-25 POST /mcp with Accept text/markdown returned /llms.txt (cf-ray a6fb5e837fe06189-ORD)
+  const assetsEnv = {
+    ASSETS: { fetch: async () => new Response("# llms.txt\n", { status: 200 }) },
+  };
+  const res = await onRequest(
+    ctx(post("https://preissersolutions.com/mcp", { accept: "application/json, text/markdown" }), assetsEnv)
+  );
+  assert.equal(res.status, 200);
+  assert.equal(nextCalled, 1, "must reach /mcp handler, not serveMarkdownForAgents");
+  assert.notEqual(res.headers.get("content-location"), "/llms.txt");
+  assert.deepEqual(await res.json(), { reached: "origin-handler" });
+});
+await check("POST https://www.preissersolutions.com/mcp -> passes through (no 301)", async () => {
+  // keeps: bug 2026-12-25 POST www.preissersolutions.com/mcp returned 301 downgrade (cf-ray a6fb5cf8db990bcd-ORD)
+  const res = await onRequest(ctx(post("https://www.preissersolutions.com/mcp")));
+  assert.notEqual(res.status, 301, `got 301 -> ${res.headers.get("location")}`);
+  assert.equal(res.status, 200);
+  assert.equal(nextCalled, 1, "context.next() must have been called");
+  assert.deepEqual(await res.json(), { reached: "origin-handler" });
 });
 
 console.log("\n=== SEO CONSOLIDATION MUST BE INTACT FOR CONTENT ===");
