@@ -4,9 +4,6 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { MarCommandSheetHead } from "@/components/home/marcommand-sheet-head";
 import {
-  AutomationVisual,
-  SystemFixesVisual,
-  DashboardVisual,
   // Readopted 2026-09-03 under ADR-0006. WebsiteVisual sat exported and
   // unimported in that file since commit 7a8393b collapsed the grid 5 -> 3;
   // its header said it was kept so it could be "imported into a rebuilt card
@@ -17,12 +14,11 @@ import {
   // visuals with no current card, not dead code. CustomBuildVisual joined it
   // on 2026-09-04 when ADR-0007 merged the Custom Websites card it drew into
   // the Websites card, which keeps WebsiteVisual. Neither file is pruned.
-  SearchVisual,
 } from "@/components/home/card-visuals";
-import { DashboardVisualPick } from "@/components/home/card1-candidates";
-import { SystemFixesVisualPick } from "@/components/home/card2-candidates";
-import { AutomationVisualPick } from "@/components/home/card3-candidates";
-import { SearchVisualPick } from "@/components/home/card5-candidates";
+import { DashboardVisualA } from "@/components/home/card1-candidates";
+import { AutoFlowCarousel } from "@/components/home/card2-candidates";
+import { AutomationVisualScene } from "@/components/home/card3-candidates";
+import { SearchVisualA } from "@/components/home/card5-candidates";
 import {
   CardVisualBusinessChat,
   IconAfterHoursAiAgent,
@@ -233,7 +229,7 @@ const services: ServicePillar[] = [
     description:
       "The platform your team logs into. Admin dashboards, customer and member databases, client portals, and the internal tools that replace the shared spreadsheet. Real-time views of the numbers that actually run your business. Built for owners, not analysts.",
     href: "/contact",
-    visual: <DashboardVisualPick fallback={<DashboardVisual />} />,
+    visual: <DashboardVisualA />,
     bullets: [
       "Admin dashboards and internal tools",
       "Customer and member databases",
@@ -321,7 +317,7 @@ const services: ServicePillar[] = [
     description:
       "The work that happens without anyone doing it. Registration → confirmation → reminder. Bill → categorized ledger. Form → CRM → follow-up. Scheduled jobs, notifications, and the integrations that make the tools you already pay for talk to each other.",
     href: "/contact",
-    visual: <SystemFixesVisualPick fallback={<SystemFixesVisual />} />,
+    visual: <AutoFlowCarousel />,
     bullets: [
       "Scheduled jobs, reminders, and notifications",
       "Form and document intake routing",
@@ -407,7 +403,7 @@ const services: ServicePillar[] = [
     description:
       "AI put exactly where it earns its place (reading documents, classifying, drafting), with a human gate on anything that matters. It isn't a product you buy from us. It's how the work gets done, and where it belongs inside your system.",
     href: "/contact",
-    visual: <AutomationVisualPick fallback={<AutomationVisual />} />,
+    visual: <AutomationVisualScene />,
     bullets: [
       "Document extraction and classification",
       "AI-assisted drafting with approval gates",
@@ -630,7 +626,7 @@ const services: ServicePillar[] = [
     description:
       "Getting found on the three surfaces that matter now: the Google local pack, the AI assistants people ask instead of typing into Google, and paid placement for when you need volume sooner than SEO can deliver it. Audit first, then a plan, then the work.",
     href: "/contact",
-    visual: <SearchVisualPick fallback={<SearchVisual />} />,
+    visual: <SearchVisualA />,
     bullets: [
       "Google Business Profile and local pack",
       "Cited by ChatGPT, Perplexity, Gemini, and Claude",

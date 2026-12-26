@@ -390,11 +390,6 @@
    tall at every width so it can never match. Declared after the size steps
    so it wins, and at two classes so it also beats the dialog foot above. */
 @container c5art (max-height: 320px) {
-  /* NO DEAD ENDS IN THE SHORT DIALOG. Usable height there is 186px and the
-     ranked list alone is 168 of it (74 + 40 + 40 + two 7px gaps), so the
-     band would be 7px tall. Measured, not assumed. */
-  .ps-dialog-visual-art .ps-c5r-deadends { display: none; }
-
   /* TWO NAMED ROWS HERE, NOT THREE, AND THIS IS THE ONE BOX WHERE THAT IS
      TRUE. The 280-tall dialog gives 186px of stage: field 42 + stack 11
      leaves 133 for the list, and the lit row takes 62 of it. Three rows in
@@ -491,25 +486,6 @@
 
 .ps-c5r-results {
   display: flex;
-  flex-direction: column;
-  gap: var(--c5r-gap);
-}
-
-/* THE DEAD-END GROUP EXISTS ONLY IN THE WIDE SLOT, AND THE REASON IS
-   MEASURED, NOT PREFERRED. Concept A's single column already uses 256 of
-   its 266 usable pixels at the 412x392 box (field 44 + stack 16 + 84 + 8 +
-   48 + 8 + 48) and 235 of 266 at the 284x392 box. Two more rows need
-   another 104-112px, which no STACK box has, and the overrun would land in
-   the title band. The wide slot is the opposite case: there the field is a
-   fixed 231px object in the left grid column and the lower left of the
-   frame was measured EMPTY -- a 231 x 186 hole, 0.2% ink in the left-middle
-   cell and 0.0-6.1% across the whole bottom row, against card 4's 24-36% in
-   the same 380-tall geometry. So the rows appear exactly where there is
-   room for them and exactly where the picture needed something. Hidden
-   rather than absent so the markup stays one reading order and the
-   JS-dead render is complete in every regime. */
-.ps-c5r-deadends {
-  display: none;
   flex-direction: column;
   gap: var(--c5r-gap);
 }
@@ -658,65 +634,6 @@
    page falls away behind the first position. */
 .ps-c5r-results .ps-c5r-row--rest:last-child { opacity: 0.6; }
 
-/* A dead end. The row is there and the site is there, and where the
-   readable part should be there is a cross INSTEAD of a title -- it sits in
-   the flow, in the title's own place, at the title's own left edge. The
-   first attempt put it absolutely at the row's bottom-left where it landed
-   under the site mark at 15px and read as a smudge; substituting it for the
-   title is what makes the row say "this one came back with nothing". */
-.ps-c5r-row--dead .ps-c5r-x {
-  position: relative;
-  flex: 0 0 auto;
-  width: calc(var(--c5r-title-h) * 2);
-  aspect-ratio: 1;
-  align-self: flex-start;
-}
-
-/* STRUCK OUT. The row is a whole result -- site mark, domain, title -- with
-   a rule driven through the readable part of it. Value only, never hue: the
-   rule is `--c5r-cross`, the same slate the crosses already use, and there
-   is no new colour anywhere in this file. It is the TITLE's own
-   pseudo-element rather than a node of its own, so two struck rows cost
-   nothing but the rows themselves. It overhangs the title by 6% each side
-   because a rule that stops exactly at the bar's ends reads as part of the
-   bar instead of through it. */
-/* WIDER THAN AN UNLIT TITLE, and read off a crop rather than guessed: at
-   the unlit 52% these rows are 325px of plate carrying 250px of content and
-   they repeated, at row scale, the same "mostly empty" problem the band
-   exists to fix. At 80% the readable part is the row, and the rule that
-   goes through it is long enough to be a gesture rather than a tick. */
-.ps-c5r-row--struck .ps-c5r-title {
-  position: relative;
-  width: 80%;
-}
-
-.ps-c5r-row--struck .ps-c5r-title::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  /* Overhang in PIXELS, not per cent, and half the row's own padding: at
-     -9% of an 80%-wide bar the rule reached 21px past the bar's left end
-     inside 12px of row padding and poked out through the plate's rounded
-     left edge, which looks like a rendering fault rather than a gesture.
-     Half the padding always clears the bar and never leaves the plate. */
-  left: calc(var(--c5r-row-px) * -0.5);
-  right: calc(var(--c5r-row-px) * -0.5);
-  /* Value, not hue: this is the same slate the crosses are drawn in, at
-     full alpha instead of 0.62. Read off the first render at 2.2px and
-     0.62 the rule sat within a few values of the bar it was crossing and
-     looked like a highlight ON the bar rather than a line THROUGH it. */
-  height: max(2px, calc(var(--c5r-line-h) * 0.5));
-  margin-top: calc(max(2px, calc(var(--c5r-line-h) * 0.5)) / -2);
-  border-radius: 1px;
-  background: var(--c5r-strike);
-}
-
-/* A TILT WAS TRIED AND REJECTED FROM THE RENDER. -2.4deg on a rule 260px
-   long is an 11px rise: it left the bar at both ends and crossed the row's
-   own bottom edge, which reads as a broken shape rather than as a struck
-   one. Horizontal, longer than the bar, and brighter than it does the job.
-   Recorded so it is not tried again. */
-
 .ps-c5r-mark {
   flex: 0 0 auto;
   width: var(--c5r-mark);
@@ -744,18 +661,6 @@
 
 .ps-c5r-line--a { width: 92%; }
 .ps-c5r-line--b { width: 64%; }
-/* Prose widths for the assistant's answer. Uneven, and none of them full,
-   because a paragraph does not have a straight right edge. */
-.ps-c5r-line--c { width: 84%; }
-.ps-c5r-line--d { width: 90%; }
-.ps-c5r-line--e { width: 58%; }
-
-/* Concept C states a size hierarchy that A does not: A is a RANKING, so
-   its results are near-peers with one of them lit; C is about LEGIBILITY,
-   so the page that can be read is much bigger than the ones that cannot.
-   Same parts, deliberately different shape. */
-.ps-c5r-c .ps-c5r-row--ours { height: calc(var(--c5r-ours-h) * 1.28); }
-.ps-c5r-c .ps-c5r-row--rest { height: calc(var(--c5r-rest-h) * 0.92); }
 
 /* ── 4b. CONCEPT A'S SIZING ────────────────────────────────────────
    THIS BLOCK USED TO SIZE TWO PANELS INTO ONE COLUMN AND IT NOW SIZES ONE.
@@ -893,197 +798,6 @@
    reproduced inside one object. */
 .ps-c5r-row--named .ps-c5r-title { display: none; }
 
-/* ── 5. THE CONVERSATION (symptoms #9 and #11) ───────────────────────
-   A filled bubble on the right is a person talking; a tailed panel on the
-   left is the thing answering. An earlier round drew both as plain rounded
-   panels with one squared corner and the render did not read as a
-   conversation at all -- the reply looked like a second, dimmer search
-   result. Both now carry a real TAIL, which is the single shape that makes
-   a rounded rectangle mean speech. The tail is a rotated square owned by
-   the bubble and painted with the bubble's own fill, so it cannot drift out
-   of register at any aspect and costs no extra node. */
-
-.ps-c5r-bubble {
-  position: relative;
-  flex: 0 0 auto;
-  padding: var(--c5r-bub-py) var(--c5r-bub-px);
-  border-radius: var(--c5r-bub-r);
-}
-
-.ps-c5r-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: calc(var(--c5r-bub-r) * -0.12);
-  width: calc(var(--c5r-bub-r) * 0.56);
-  height: calc(var(--c5r-bub-r) * 0.56);
-  border-radius: 2px;
-}
-
-.ps-c5r-bubble--ask {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--c5r-line-h) * 1.1);
-  align-self: flex-end;
-  max-width: 86%;
-  margin-right: max(0px, calc(var(--c5r-keep) - var(--c5r-pad-x)));
-  background: var(--c5r-accent);
-  box-shadow: var(--c5r-lift-sm);
-}
-
-.ps-c5r-bubble--ask::after {
-  right: calc(var(--c5r-bub-r) * 0.42);
-  background: var(--c5r-accent);
-  transform: rotate(45deg) skew(6deg, 6deg);
-}
-
-.ps-c5r-bubble--ask .ps-c5r-q {
-  display: block;
-  color: #ffffff;
-}
-
-/* What was said, when the sentence itself is already on screen. */
-.ps-c5r-said {
-  display: block;
-  height: var(--c5r-line-h);
-  border-radius: calc(var(--c5r-line-h) / 2);
-  background: rgba(255, 255, 255, 0.92);
-}
-
-.ps-c5r-said--a { width: calc(var(--c5r-q) * 9); }
-.ps-c5r-said--b { width: calc(var(--c5r-q) * 5.6); }
-
-.ps-c5r-bubble--reply {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--c5r-line-h) * 1.05);
-  align-self: flex-start;
-  width: 88%;
-  background: linear-gradient(180deg, var(--c5r-reply-a) 0%, var(--c5r-reply-b) 100%);
-  border: 1px solid var(--c5r-reply-bd);
-  box-shadow: var(--c5r-lift-sm);
-}
-
-.ps-c5r-bubble--reply::after {
-  left: calc(var(--c5r-bub-r) * 0.42);
-  background: var(--c5r-reply-b);
-  border-right: 1px solid var(--c5r-reply-bd);
-  border-bottom: 1px solid var(--c5r-reply-bd);
-  transform: rotate(45deg) skew(-6deg, -6deg);
-}
-
-.ps-c5r-bubble--reply .ps-c5r-title { background: var(--c5r-page-ink); width: 56%; }
-.ps-c5r-bubble--reply .ps-c5r-domain { background: var(--c5r-dim-rule-2); }
-.ps-c5r-bubble--reply .ps-c5r-line { background: var(--c5r-dim-rule); }
-.ps-c5r-bubble--reply .ps-c5r-line--b { background: var(--c5r-dim-rule-2); }
-
-/* ── 6. THE PAGES IT OPENS (symptom #10) ─────────────────────────────
-   Four small pages, each with a header and a body. Three give the reader
-   nothing and are crossed out. One is lit, and everything it came for is
-   sitting in plain rows it can lift straight out. */
-
-.ps-c5r-scan {
-  display: flex;
-  align-items: stretch;
-  flex: 0 0 auto;
-  gap: calc(var(--c5r-gap) * 1.2);
-  height: var(--c5r-tile-h);
-}
-
-.ps-c5r-tile {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--c5r-tile-r);
-  overflow: hidden;
-}
-
-.ps-c5r-tile-head {
-  display: block;
-  flex: 0 0 auto;
-  /* Capped: in SPREAD the page stretches to the height of the whole
-     conversation beside it and a proportional header became a 40px band. */
-  height: clamp(7px, calc(var(--c5r-tile-h) * 0.17), 17px);
-}
-
-.ps-c5r-tile--dead {
-  background: linear-gradient(180deg, var(--c5r-dim-a) 0%, var(--c5r-dim-b) 100%);
-}
-
-.ps-c5r-tile--dead .ps-c5r-tile-head {
-  background: rgba(148, 163, 184, 0.14);
-}
-
-.ps-c5r-tile--live {
-  /* Stands proud of the row it is in, by margin rather than by transform,
-     so nothing in this file needs a transform at all. */
-  margin-top: calc(var(--c5r-tile-h) * -0.07);
-  margin-bottom: calc(var(--c5r-tile-h) * 0.07);
-  background: var(--c5r-page);
-  box-shadow: var(--c5r-lift);
-}
-
-.ps-c5r-tile--live .ps-c5r-tile-head {
-  background: var(--c5r-accent);
-}
-
-.ps-c5r-tile-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: calc(var(--c5r-line-h) * 1.15);
-  flex: 1 1 auto;
-  /* Under the header, not floating in the middle: on a tall page a centred
-     block of rules read as a fragment rather than as a page. */
-  padding: calc(var(--c5r-line-h) * 2) calc(var(--c5r-row-px) * 0.62) 0;
-}
-
-.ps-c5r-tile-body span {
-  display: block;
-  height: var(--c5r-line-h);
-  border-radius: calc(var(--c5r-line-h) / 2);
-  background: var(--c5r-rule);
-}
-
-.ps-c5r-tile-body span:nth-child(2) { width: 84%; background: var(--c5r-rule-2); }
-.ps-c5r-tile-body span:nth-child(3) { width: 56%; background: var(--c5r-rule-2); }
-.ps-c5r-tile-body span:nth-child(4) { width: 92%; }
-.ps-c5r-tile-body span:nth-child(5) { width: 66%; background: var(--c5r-rule-2); }
-
-/* Three rules on a 74px page, five on a tall one. Five on the short page is
-   mush; three on a tall page is a blank sheet with a caption. */
-.ps-c5r-tile-body span:nth-child(n + 4) { display: none; }
-
-/* The cross. Two bars owned by one node. */
-.ps-c5r-tile .ps-c5r-x {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + var(--c5r-tile-h) * 0.085);
-  /* Sized off the page's WIDTH: in SPREAD the page stretches vertically and
-     a height-derived cross grew with it. */
-  width: 38%;
-  max-width: 42px;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
-
-.ps-c5r-x::before,
-.ps-c5r-x::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  margin-top: -1px;
-  border-radius: 1px;
-  background: var(--c5r-cross);
-}
-
-.ps-c5r-x::before { transform: rotate(45deg); }
-.ps-c5r-x::after { transform: rotate(-45deg); }
-
 /* THE TALL SHEET HAS THE SAME FADE AND NEEDED THE SAME LEVER. Gated on
    `min-height: 321px` rather than written as a plain dialog rule, because
    the short-box query above already owns every value at the same three
@@ -1148,46 +862,6 @@
    903x392 -- wider than any dialog. */
 
 @container c5art (min-aspect-ratio: 3/2) and (min-width: 560px) {
-  .ps-c5r-a .ps-c5r-stage,
-  .ps-c5r-b .ps-c5r-stage,
-  .ps-c5r-c .ps-c5r-stage {
-    display: grid;
-    /* TWO ALIGNMENTS DOING TWO DIFFERENT JOBS, and both were read off
-       renders. `align-items: start` aligns the field's top edge with the
-       first result's top edge -- centring two objects of very different
-       heights against each other left a hole in the lower left. But
-       `align-content: center` then centres the whole grid as a block in the
-       frame, because top-aligning the block as well left a third of the
-       604x392 banner empty under it. Tops aligned to each other, block
-       centred in the box. */
-    align-items: start;
-    align-content: center;
-    /* In SPREAD it is the right-hand column, not the field, that reaches
-       the top-right corner, so the keep-clear moves to the stage. Caught in
-       the 768 dialog render, where the white result's top-right corner sat
-       under the close button. */
-    right: max(var(--c5r-pad-x), var(--c5r-keep));
-  }
-
-  /* THE ASKING COLUMN IS SIZED BY ITS CONTENT, NOT BY A PERCENTAGE.
-     At 42% of the 604x392 banner the column was 254px and the query
-     clipped to "who insures oil fiel" with the caret gone -- the precise
-     failure the copy ceiling exists to prevent, and a percentage column
-     will always find some width where it happens. `auto` takes the field's
-     own max-content width and `minmax(0, 1fr)` gives every remaining pixel
-     to the results, which is also the better composition: the input is a
-     fixed object and the list is what should grow.
-
-     A AND C NOW SHARE THIS RULE. They used to need two, because A was two
-     panels side by side and C was one; with A's conversation deleted the
-     two concepts have the same parts in the same order and there is nothing
-     left to say twice. */
-  .ps-c5r-c .ps-c5r-stage {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "field results";
-    column-gap: 6%;
-  }
-
   /* ═══ CONCEPT A DOES NOT TAKE THE GRID AT ALL, AND THAT IS THIS ROUND'S
      CORRECTION. Deleting the chat panel removed the CONTENT of the second
      column but left the two-column TRACK, and the search field is a 44-56px
@@ -1204,11 +878,11 @@
      box is used by making the objects BIGGER and by capping the column so
      the rows stay result-shaped instead of stretching into 20:1 bars. The
      cap is centred, so the space either side reads as framing rather than
-     as a hole beneath something.
-
-     `--c5r-stage` is still gridded for B and C; only A opts out. */
+     as a hole beneath something. */
   .ps-c5r-a .ps-c5r-stage {
     display: flex;
+    align-items: start;
+    align-content: center;
 
     /* KEEP-CLEAR STAYS ON THE STAGE, AND THE FIRST CUT OF THIS RULE GOT IT
        WRONG. I moved it back onto the field and then centred the field with
@@ -1254,31 +928,7 @@
     margin-inline: auto;
   }
 
-  .ps-c5r-field { grid-area: field; margin-right: 0; }
-  .ps-c5r-results { grid-area: results; }
-
-
-  .ps-c5r-bubble--ask {
-    grid-area: ask;
-    align-self: start;
-    justify-self: end;
-    width: max-content;
-    max-width: 100%;
-    margin-right: 0;
-  }
-
-  .ps-c5r-bubble--reply { grid-area: reply; align-self: start; width: 100%; }
-
-  .ps-c5r-scan {
-    grid-area: scan;
-    align-self: stretch;
-    height: auto;
-    /* Capped: stretched to the full height of the conversation beside it, a
-       page became a 1:5 sliver and read as a blank panel. */
-    max-height: calc(var(--c5r-tile-h) * 1.8);
-  }
-
-  .ps-c5r-tile-body span:nth-child(n + 4) { display: block; }
+  .ps-c5r-field { margin-right: 0; }
 }
 
 /* Narrow SPREAD, 560-819 inline. The 460 step's 15px query is too wide for
@@ -1340,13 +990,8 @@
 }
 
 /* A white card on a near-white ground still needs an edge. */
-[data-theme="light"] .ps-c5r-row--ours,
-[data-theme="light"] .ps-c5r-tile--live {
+[data-theme="light"] .ps-c5r-row--ours {
   border: 1px solid rgba(15, 23, 42, 0.06);
-}
-
-[data-theme="light"] .ps-c5r-tile--dead .ps-c5r-tile-head {
-  background: rgba(71, 85, 105, 0.14);
 }
 
 /* ── 9. THE SEARCH LOOP (symptom #10) ────────────────────────────────

@@ -188,10 +188,11 @@ ps_probes() {  # <i> <K>: this machine's slice of the probe units against one se
 }
 # TOUCH RULES (owner, 2026-12-01: "RUN THE LITTLE STUFF NEEDED"). The probes open "/", "/services", "/privacy" and
 # "/why-automation". A change made ONLY of files that cannot reach those pages skips them; the nightly and a full gate always
-# run them. The list is what is known not to reach (checked 2026-12-21 by who imports what), never a guess the other way:
-# city routes are leaves, tests/e2e is the Proof Stage's own, the text files are not rendered. NOT on it, on purpose:
-# src/lib/seo (service-pillars.tsx imports it), src/data/locations (cta-section.tsx imports it), src/data/site-config.ts.
-PS_NOT_ON_PROBED_PAGES='docs/** DECISIONS/** *.md .github/** scripts/sitemap-lastmod.json tests/e2e/** src/app/locations/** src/components/location/** public/llms.txt public/llms-full.txt public/ai.txt public/feed.xml'
+# run them. The list is what is known not to reach (checked by who imports what), never a guess the other way:
+# leaf routes cannot reach the probed pages, tests/e2e is the Proof Stage's own, the text files are not rendered. NOT on it,
+# on purpose: src/lib/seo (service-pillars.tsx imports it), src/data/locations (cta-section.tsx imports it), src/data/site-config.ts.
+# Keep globs as separate space-separated tokens (expanded under `set -f`, so `{a,b}` brace syntax would match nothing).
+PS_NOT_ON_PROBED_PAGES='docs/** DECISIONS/** *.md .github/** scripts/sitemap-lastmod.json tests/e2e/** src/app/locations/** src/components/location/** src/app/blog/** src/app/compare/** src/app/industries/** src/app/insights/** src/app/products/** src/app/use-cases/** src/app/about/** src/app/contact/** src/app/case-studies/** public/llms.txt public/llms-full.txt public/ai.txt public/feed.xml'
 ps_only_touches() {  # glob... -> 0 when this is an affected gate and EVERY changed file matches a glob (1 on any doubt)
   local f
   [ "${CI_MODE:-full}" = affected ] || return 1
@@ -275,13 +276,14 @@ ci_steps() {
   run demo-privacy-selftest . node tests/demo-privacy.probe.mjs --self-test
   run demo-privacy . node tests/demo-privacy.probe.mjs
   # The Proof Stage suite (chromium, webkit, firefox) runs when the change can
-  # reach the stage: its scenes and data, the case-study pages, shared layout/styles, or the test setup. A change
-  # elsewhere (a home card's copy or link) skips it; a full gate and the nightly always run it. src/lib is named file
-  # by file: src/lib/seo (structured data and <head> metadata) is not on the list, because the stage imports none of it
-  # and gate 0886a93, an SEO-links change, paid 22 minutes of stage for it. A NEW file in src/lib the stage uses goes here.
+  # reach the stage: its scenes and data, the case-study pages, shared layout/styles (globals.css + security-badge.css;
+  # homepage-only stylesheets in src/styles/ are imported only by src/app/page.tsx), or the test setup. A change
+  # elsewhere (a home card's copy, link, or home-only CSS) skips it; a full gate and the nightly always run it. src/lib is
+  # named file by file: src/lib/seo (structured data and <head> metadata) is not on the list, because the stage imports none
+  # of it and gate 0886a93, an SEO-links change, paid 22 minutes of stage for it. A NEW file in src/lib the stage uses goes here.
   if ci_touched 'src/components/case-study/**' 'src/data/demos/**' 'src/data/case-studies/**' 'src/app/case-studies/**' \
-      'src/app/layout.tsx' 'src/app/globals.css' 'src/styles/**' 'src/components/layout/**' 'src/components/ui/**' \
-      'src/lib/animations.ts' 'src/lib/breadcrumbs.ts' 'src/lib/gsap.ts' 'src/lib/utils.ts' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
+      'src/app/layout.tsx' 'src/styles/globals.css' 'src/styles/security-badge.css' 'src/components/layout/**' 'src/components/ui/**' \
+      'src/lib/breadcrumbs.ts' 'src/lib/gsap.ts' 'src/lib/utils.ts' 'tests/e2e/**' 'playwright.config.ts' 'package.json' 'package-lock.json' 'next.config.ts' \
       'postcss.config.mjs' 'scripts/ci-steps.sh'; then
     run playwright-stage-browsers . npx playwright install webkit firefox
     run_sharded e2e-demo-stage . ps_stage '--shard={shard}/{of}'

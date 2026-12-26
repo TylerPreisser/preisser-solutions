@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+// Homepage-only stylesheets (split out of src/styles/globals.css so the 234
+// interior routes do not download ~185 KB of unused homepage CSS). Preserve
+// the exact original import order from globals.css.
+import "@/styles/card-visuals.css";
+import "@/styles/hero-scroll-cue.css";
+import "@/styles/how-we-work.css";
+import "@/styles/work-card-reveal.css";
+import "@/styles/marcommand-live.css";
+import "@/styles/hero-entrance.css";
+import "@/styles/card1-candidates.css";
+import "@/styles/card2-candidates.css";
+import "@/styles/card3-candidates.css";
+import "@/styles/card5-candidates.css";
 import { Hero } from "@/components/home/hero";
 import { MissionSection } from "@/components/mission/mission-section";
 import { JsonLd } from "@/components/seo/JsonLd";

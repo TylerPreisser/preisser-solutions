@@ -1,19 +1,11 @@
 @import "tailwindcss";
-@import "./card-visuals.css";
-/* 2026-09-03 homepage overhaul — one stylesheet per new surface. Split out so the
-   work could be parallelized; every rule inside uses the :root tokens below. */
-@import "./hero-scroll-cue.css";
-@import "./how-we-work.css";
-@import "./work-card-reveal.css";
-@import "./marcommand-live.css";
-@import "./hero-entrance.css";
+/* security-badge.css is global (rendered by the shared Footer on every route).
+   The 10 homepage-only stylesheets (card-visuals, hero-scroll-cue, how-we-work,
+   work-card-reveal, marcommand-live, hero-entrance, card{1,2,3,5}-candidates)
+   are imported by src/app/page.tsx so interior routes do not download ~185 KB
+   of unused homepage CSS. Keep :root custom properties below global because
+   DemoStage (/case-studies/*) consumes 17 of them. */
 @import "./security-badge.css";
-/* Per-card candidate stylesheets (D28a). Appended after the sheets above so they
-   win on order. Read the cascade-layer prohibition banner directly below (D2). */
-@import "./card1-candidates.css";
-@import "./card2-candidates.css";
-@import "./card3-candidates.css";
-@import "./card5-candidates.css";
 
 /* ============================================================
    DO NOT WRAP THE SHEETS ABOVE — OR ANY PART OF THIS FILE —
@@ -2847,8 +2839,11 @@ ul, ol {
   transition: background-color 300ms ease;
 }
 
-/* Staggered reveal: each child starts hidden and fades/rises in */
-.ps-dialog-reveal {
+/* Staggered reveal: each child starts hidden and fades/rises in.
+   Doubled class (0,2,0) so opacity/transform transitions keep precedence over
+   .mc-live's background transition in marcommand-live.css (0,1,0, loaded after
+   globals.css on /), while remaining below .ps-dialog-panel--open :nth-child (0,3,0). */
+.ps-dialog-reveal.ps-dialog-reveal {
   opacity: 0;
   transform: translateY(30px);
   transition:
@@ -3499,6 +3494,21 @@ ul, ol {
   text-decoration: none;
   color: inherit;
   display: block;
+}
+
+/* Cascade guard: showcase.css loads before page.tsx's work-card-reveal.css
+   (which declares .ps-work-card:hover at 0,2,0). Keep [data-pressed] tactile
+   press feedback above :hover on fine pointers and under reduced motion. */
+.ps-work-card.ps-work-card[data-pressed] {
+  transform: scale(0.97);
+  transition: transform 90ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-work-card.ps-work-card[data-pressed] {
+    transform: none;
+    opacity: 0.85;
+    transition: none;
+  }
 }
 
 /* Gradient fill layer */
@@ -5380,65 +5390,9 @@ body {
     padding-bottom: calc(100lvh - 100svh) !important;
   }
 
-  /* The cue lifts by the same amount, back inside the visible band. This is
-     what makes lvh viable where §14.3 rejected it: lvh ALONE pushed the cue
-     below the fold, lvh + compensated padding does not. */
-  .ps-hero-cue {
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh));
-  }
-
-  /* ITEM 2 IS REVERSED, 2026-09-06. It read: "the hero CTAs go on mobile", and
-     hid them with `.ps-hero .ps-hero-ctas { display: none }` here.
-
-     WHY IT IS BACK. This is a lead-generation site and the rule left the mobile
-     hero with nothing tappable above the fold: measured, both buttons were
-     0x0 at 390 against 193x48 and 220x48 at 1440. Worse, they stayed
-     `display:inline-flex; visibility:visible; opacity:1` on the buttons
-     themselves — only the PARENT was `display:none` — so every property probe
-     reported them visible while they drew no pixels. Do not re-hide them by
-     restoring this rule; if the mobile hero ever needs to lose them again, take
-     it to the owner first, because "nothing to tap in the hero" is a
-     conversion decision and not a layout one.
-
-     ITEM 2's other two claims were checked and both still hold, so nothing else
-     here needed to move:
-       - the mark's stage anchors to the headline's measured ink and the cue,
-         never to the CTAs, so un-hiding them cannot disturb the P's layout;
-       - `.ps-hero .ps-btn-secondary`'s opaque fill was described as load-bearing
-         "at >=768 where the buttons remain". It is now load-bearing at phone
-         widths too, and that is exactly what makes the pair legible over the
-         filled mark: since f2f5cc7 the P is a solid mass, and after 60c08fb's
-         NARROW_MARK_TOP -0.18 it sits lower on a phone, i.e. closer to these
-         buttons than it ever was under ITEM 2.
-
-     The phone stacking these buttons need already exists and was never removed
-     with them: `flex-direction: column` / `align-items: stretch` plus
-     `.ps-btn { width: 100% }` at max-width 639px, and a row again between 641
-     and 768. Un-hiding is genuinely the whole change. */
-
-  /* ITEM 3 — the cue reads as incidental. 52px target and a transform-only bob.
-     On the ICON, deliberately: the button owns the entrance (hero-entrance.css)
-     and the wrapper owns translateX(-50%); animating either would clobber them.
-     Same three-element split hero-scroll-cue.css already documents. */
-  .ps-hero-cue__btn {
-    width: 52px;
-    height: 52px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .ps-hero-cue__icon {
-      /* var(--ease-standard), not a raw curve, so this matches the identical
-         declaration in hero-scroll-cue.css. The two keyframe sets are already
-         byte identical; this easing was the last thing making the cue pace
-         differently either side of 768px. Duration is unchanged at 2.4s. */
-      animation: ps-cue-bob 2.4s var(--ease-standard) infinite;
-    }
-  }
-}
-
-@keyframes ps-cue-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(5px); }
+  /* ITEM 2 IS REVERSED, 2026-09-06: mobile hero CTAs stay visible above the fold.
+     Mobile .ps-hero-cue / .ps-hero-cue__btn overrides live at the bottom of
+     src/styles/hero-scroll-cue.css (loaded after globals.css on /). */
 }
 html, body {
   background-color: var(--theme-bg-primary, #0A1628) !important;
@@ -7159,7 +7113,10 @@ body:has(.ps-contact2-hero) .ps-header-blur {
   .ps-dbc-root            { padding-bottom: 32px; }
   .ps-fix-root            { padding-bottom: 60px; }
   .ps-visual-automation   { padding-bottom: 76px; }
-  .ps-visual-website      { padding-bottom: 104px; }
+  /* Doubled class (0,2,0) so padding-bottom: 104px keeps precedence over
+     card-visuals.css's `.ps-visual-website { padding: 40px 24px 80px }` (0,1,0)
+     now that homepage stylesheets load after globals.css. */
+  .ps-visual-website.ps-visual-website { padding-bottom: 104px; }
   /* .ps-sr-root PADDING IS INERT — do not "finish the set" by adding it here.
      Tried at 80px, 96px and 128px; the declaration applied every time (computed
      paddingBottom read back as 128px) and the render was PIXEL-IDENTICAL at all

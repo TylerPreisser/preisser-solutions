@@ -757,15 +757,11 @@ function SearchField() {
    no colour, no snippet, and stepped back down the page. */
 function ResultRow({
   ours = false,
-  dead = false,
-  struck = false,
   label,
   w,
   n,
 }: {
   ours?: boolean;
-  dead?: boolean;
-  struck?: boolean;
   label?: string;
   w?: string;
   /* Position in the stack, and the ONLY thing it drives is the resolve
@@ -804,9 +800,7 @@ function ResultRow({
      of a dead band. */
   return (
     <div
-      className={`ps-c5r-row ps-c5r-row--rest${label ? " ps-c5r-row--named" : ""}${
-        dead ? " ps-c5r-row--dead" : ""
-      }${struck ? " ps-c5r-row--struck" : ""}`}
+      className={`ps-c5r-row ps-c5r-row--rest${label ? " ps-c5r-row--named" : ""}`}
       style={
         n === undefined
           ? ({ "--w": w } as Vars)
@@ -821,80 +815,7 @@ function ResultRow({
           <span className="ps-c5r-domain" />
         )}
       </span>
-      {dead ? <span className="ps-c5r-x" /> : <span className="ps-c5r-title" />}
-    </div>
-  );
-}
-
-/* THE ASK, symptom #9. A filled bubble on the right with a tail: the
-   universal form of "a person said this". `mute` swaps the typed question
-   for two lines of it, and concept C uses that -- C already shows the same
-   sentence typed into a search field a few pixels above, and the render
-   with the string printed twice in one 412px frame read as a mistake. A
-   bubble is recognised by its shape, not by its contents. */
-function AskBubble({ mute = false }: { mute?: boolean }) {
-  return (
-    <div className="ps-c5r-bubble ps-c5r-bubble--ask">
-      {mute ? (
-        <>
-          <span className="ps-c5r-said ps-c5r-said--a" />
-          <span className="ps-c5r-said ps-c5r-said--b" />
-        </>
-      ) : (
-        <span className="ps-c5r-q">{C5R_QUERY}</span>
-      )}
-    </div>
-  );
-}
-
-/* A PAGE THE ASSISTANT OPENS. `dead` is symptom #10 -- it has a header and
-   a body and nothing legible in it, and it is crossed out. `live` is
-   symptom #11 -- the same object, lit, with everything the reader came for
-   sitting in plain rows it can lift straight out. */
-function PageTile({ dead = false }: { dead?: boolean }) {
-  return (
-    <div
-      className={`ps-c5r-tile ${dead ? "ps-c5r-tile--dead" : "ps-c5r-tile--live"}`}
-    >
-      <span className="ps-c5r-tile-head" />
-      {dead ? (
-        <span className="ps-c5r-x" />
-      ) : (
-        <span className="ps-c5r-tile-body">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </span>
-      )}
-    </div>
-  );
-}
-
-/* THE ANSWER COMING BACK, symptom #11. A tailed reply panel whose payload
-   is the result: the same site mark, the same domain line and the same
-   link-coloured title that concept A shows in first position, because it is
-   the same page. Then two lines of the answer written from it. The owner's
-   words for this beat are "goes back and gives the user our site as a #1
-   search result" -- so the reply CONTAINS the result. No score, no rank
-   readout, no numeral: the product does not measure that and the drawing
-   does not claim it. `compact` drops the two answer lines for concept C,
-   where the reply is the second of two acts and has half the room. */
-function ReplyBubble({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="ps-c5r-bubble ps-c5r-bubble--reply">
-      <span className="ps-c5r-rowhead">
-        <span className="ps-c5r-mark" />
-        <span className="ps-c5r-domain" />
-      </span>
       <span className="ps-c5r-title" />
-      {compact ? null : (
-        <>
-          <span className="ps-c5r-line ps-c5r-line--a" />
-          <span className="ps-c5r-line ps-c5r-line--b" />
-        </>
-      )}
     </div>
   );
 }
@@ -976,88 +897,4 @@ export function SearchVisualA() {
       </div>
     </div>
   );
-}
-
-/* ═══ CONCEPT B -- THE CONVERSATION, AND WHAT IT RUNS INTO ══════════════
-   Symptoms #9, #10 and #11. Somebody asks an assistant the same question,
-   in a chat. The assistant goes out to the web: four pages, three of which
-   are crossed out because they hand it nothing it can use, and one that is
-   lit and legible. Then the reply comes back, and the reply IS our result.
-   Three objects and a row of four small ones.
-   ═══════════════════════════════════════════════════════════════════════ */
-export function SearchVisualB() {
-  return (
-    <div className="ps-c5r-root ps-c5r-b" aria-hidden="true">
-      <div className="ps-c5r-stage">
-        <AskBubble />
-        <div className="ps-c5r-scan">
-          <PageTile dead />
-          <PageTile dead />
-          <PageTile />
-          <PageTile dead />
-        </div>
-        <ReplyBubble />
-      </div>
-    </div>
-  );
-}
-
-/* ═══ CONCEPT C -- THE ONES IT CANNOT READ, AND THE ONE IT CAN ══════════
-   ONE ACT, and a different idea from A rather than a recolour of it.
-   A is about RANK: ours came first. C is about LEGIBILITY: the same
-   question, the same list, and most of what came back hands a reader
-   nothing it can use. Two results are crossed out where their content
-   should be. Ours is the one that is readable, and that is why it is on
-   top. Symptoms #7, #10 and #11 in a single still frame.
-
-   The two-act version that stood here -- search act above, chat act below
-   -- is gone deliberately. The animation spec settles it: the card arrives
-   as one finished object and then holds absolutely still, so a sequence
-   that needs time to be understood cannot be understood at all, and below
-   940px the still frame is the only thing a viewer ever gets. It also put
-   a second chat exchange on a grid where card 3 already has one.
-
-   THREE PICTURES, NOT THREE COLOURWAYS: A is a ranking, B is a crawl that
-   keeps hitting walls, C is a page of results most of which cannot be
-   read. Only B uses chat bubbles.
-   ═══════════════════════════════════════════════════════════════════════ */
-export function SearchVisualC() {
-  return (
-    <div className="ps-c5r-root ps-c5r-c" aria-hidden="true">
-      <div className="ps-c5r-stage">
-        <SearchField />
-        <div className="ps-c5r-results">
-          <ResultRow ours />
-          <ResultRow dead w="88%" />
-          <ResultRow dead w="76%" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ═══ THE SWITCH ═══════════════════════════════════════════════════════
-   `?c5=a|b|c|orig`. `orig` returns the fallback -- the artwork that shipped
-   before this rebuild -- so the owner gets a live A/B rather than four
-   screenshots. Read in an effect, never during render: this is a static
-   export, so there is no request-time query string and `useSearchParams()`
-   would force a prerender bail inside a card visual.
-   ═══════════════════════════════════════════════════════════════════════ */
-const C5R_DEFAULT = "a";
-
-export function SearchVisualPick({ fallback }: { fallback: React.ReactNode }) {
-  const [pick, setPick] = useState<string>(C5R_DEFAULT);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const v = new URLSearchParams(window.location.search).get("c5");
-    if (!v) return;
-    const k = v.toLowerCase();
-    if (k === "a" || k === "b" || k === "c" || k === "orig") setPick(k);
-  }, []);
-
-  if (pick === "orig") return <>{fallback}</>;
-  if (pick === "b") return <SearchVisualB />;
-  if (pick === "c") return <SearchVisualC />;
-  return <SearchVisualA />;
 }

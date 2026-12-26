@@ -636,28 +636,6 @@ export function IconGranularTracking() {
   );
 }
 
-/* W5 "Fast Because It's Built, Not Assembled": four mismatched slabs
-   bolted on top of each other on one side, one milled piece on the
-   other. No speedometer and no lightning bolt — the speed is the
-   difference between the two masses. */
-export function IconBuiltNotAssembled() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Bolted together out of whatever was to hand */}
-      <rect x="3" y="9" width="16" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="5" y="16.5" width="13" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="3.5" y="24" width="15" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="6" y="31.5" width="11" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <circle cx="11" cy="15.75" r="1.3" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.55" />
-      <circle cx="11" cy="30.75" r="1.3" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.55" />
-      {/* The line between the two ways of doing it */}
-      <line x1="23.5" y1="6" x2="23.5" y2="42" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      {/* ACCENT: made in one piece */}
-      <rect x="29" y="9" width="15" height="28.5" rx="3" fill="currentColor" fillOpacity="0.88" />
-    </svg>
-  );
-}
-
 /* W6 "Move Platforms Without Losing Your Rankings": the same ranked
    list on both sides, the same rung lit on both sides, and the only
    thing that changed is the box it lives in.
@@ -750,38 +728,6 @@ export function IconTrueAcquisitionCost() {
   );
 }
 
-/* S9 "Eight Specialists on Your Marketing, Not One Generalist": eight
-   separate specialists, two columns of four, gathered by one
-   orchestrator, and a review that has to pass before anything of
-   yours goes out. The count is drawn, not implied. */
-export function IconAgentTeam() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Eight of them, and none of them is doing all of it */}
-      <rect x="3" y="4" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="13" y="4" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="3" y="12" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="13" y="12" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="3" y="20" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="13" y="20" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="3" y="28" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="13" y="28" width="8" height="5" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* Gathered, not left to get on with it */}
-      <path d="M21 6.5q6 0 7.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      <path d="M21 30.5q6 0 7.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      <path d="M21 18.5h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      <circle cx="33" cy="18.5" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M30.5 18.5l1.9 1.9 3.4-3.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* Nothing of yours goes out until it has been read */}
-      <line x1="33" y1="24" x2="33" y2="28" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <rect x="25" y="28" width="16" height="9" rx="2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="28" y1="32.5" x2="38" y2="32.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      {/* ACCENT: and then it goes */}
-      <rect x="25" y="40" width="16" height="5" rx="2.5" fill="currentColor" fillOpacity="0.9" />
-    </svg>
-  );
-}
-
 /* S10 "We Fight for Your Position Every Month, Not Once": the
    position is a beam and every month is a column under it. Take the
    columns away and it comes down. No circular refresh arrows.
@@ -836,31 +782,6 @@ export function IconReviewFunnel() {
       {/* ACCENT: the one that just landed */}
       <rect x="3" y="29" width="21" height="8" rx="2.5" fill="currentColor" fillOpacity="0.88" />
       <rect x="3" y="39" width="21" height="8" rx="2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-    </svg>
-  );
-}
-
-/* "Get Answers About Your Business in Seconds" -- the STANDARD-SIZE
-   tile icon for the same card CardVisualBusinessChat serves. Built as
-   a fallback because that graphic needs 150px of width and the tile
-   slot is 80px (see the report). Two bubbles with nothing between
-   them: you ask in your own words, the figure comes straight back. No
-   clock -- the "in seconds" is that there is no step in the middle.
-   Distinct from IconPlainEnglishQuery, which is a query bar over a
-   chart and a list. */
-export function IconBusinessAnswers() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* You ask it the way you would ask a person */}
-      <rect x="10" y="5" width="34" height="13" rx="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M39 18v4.5l-5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="14.5" y1="11.5" x2="34" y2="11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      {/* It answers */}
-      <rect x="4" y="25" width="34" height="15" rx="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 40v4.5l5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* ACCENT: with the actual figure in it */}
-      <rect x="8" y="29" width="13" height="7" rx="2.5" fill="currentColor" fillOpacity="0.88" />
-      <line x1="24" y1="32.5" x2="34" y2="32.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
     </svg>
   );
 }
@@ -979,72 +900,6 @@ export function IconSnappyAndSecure() {
       {/* ACCENT: and it is quick. Diagonals, because a bolt without
           them is just a slab -- which is exactly what went live. */}
       <path d="M26 24l-6 8h3.5L22 38l6-8h-3.5z" fill="currentColor" fillOpacity="0.88" />
-    </svg>
-  );
-}
-
-/* B3-8 "We Migrate Your SEO Equity and All Your Content": years of
-   earned position as courses of masonry, every course lifted onto a
-   new footing with the count intact and the top one still on top. The
-   footing it left is drawn empty, which is the only way to show that
-   nothing stayed behind.
-
-   Deliberately NOT two panels with an arrow between them. The
-   existing IconPlatformMigration (:663) is already that, and batch
-   two's own report flags it as near-colliding with the existing
-   IconTwoListsReconciled -- a third two-panel migration icon would
-   have been the worst thing I could add to this set. Equity as
-   accumulated MASS on a plinth shares no silhouette with either.
-   Round one used five courses and a shallower footing and read as a
-   stack of coins; four courses and a plinth that oversails the column
-   on both sides reads as a standing structure. */
-export function IconSeoEquityMigration() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Where it used to stand. There is nothing left on it. */}
-      <rect x="3" y="38" width="9" height="6" rx="2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* Moved */}
-      <line x1="13" y1="41" x2="16" y2="41" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M14.5 39l2 2-2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* The footing it stands on now, oversailing on both sides */}
-      <rect x="18" y="38" width="26" height="6" rx="2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Every course of it came across. All of them, in order. */}
-      <rect x="23" y="30" width="17" height="5.5" rx="1.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="23" y="23.5" width="17" height="5.5" rx="1.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      <rect x="23" y="17" width="17" height="5.5" rx="1.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* ACCENT: including the one on top, which is the whole point */}
-      <rect x="23" y="10.5" width="17" height="5.5" rx="1.75" fill="currentColor" fillOpacity="0.88" />
-    </svg>
-  );
-}
-
-/* B3-10 "What's Your Real ROI on Ad Spend?": a small light thing goes
-   out, and a much heavier one comes back. The asymmetry of mass
-   between the two IS the return -- no figure is quoted because none
-   can honestly be, and the thin faint outbound against the solid
-   inbound says it without one.
-
-   No currency mark and no digit anywhere: a made-up number on a card
-   asking about ad spend would read as a client result and would
-   outlive me. REBUILT. Round one measured spend and return as two
-   bars off a shared left edge with the overrun lit inside the lower
-   one. It read as a small bar chart -- a diagram, not a picture --
-   and worse, it sat beside the existing IconTrueAcquisitionCost
-   (:728), which is also bars off a left edge, and the two looked like
-   two drawings of one idea. */
-export function IconRealRoi() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* What you put in */}
-      <rect x="4" y="7" width="11" height="9" rx="2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* Out it goes, and this is the light half of the picture */}
-      <line x1="17" y1="11.5" x2="38" y2="11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-      <path d="M35.5 9l2.5 2.5-2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.55" />
-      {/* And comes back. Full weight, because this is the half that matters. */}
-      <line x1="29" y1="32" x2="9" y2="32" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M11.5 29.5L9 32l2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* ACCENT: more came back than went out, and that is the answer */}
-      <rect x="30" y="24" width="14" height="16" rx="3.5" fill="currentColor" fillOpacity="0.88" />
     </svg>
   );
 }

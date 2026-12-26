@@ -167,7 +167,7 @@
    which the superseded arch art still owns in `card-visuals.css` and which is
    still live as `?c1=orig`.
    ============================================================================ */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 /* HOW MUCH OF THE ART ROOT MUST BE ON SCREEN BEFORE THE REVEAL IS RELEASED.
    Read by all three release paths in usePsC1xReveal -- the observer's
@@ -282,49 +282,6 @@ function usePsC1xReveal<T extends HTMLElement>() {
     /* Already on screen at hydration: leave the finished picture alone. You do
        not play a scroll reveal on something the visitor is already reading. */
     if (el.getBoundingClientRect().top <= window.innerHeight * 0.9) return;
-
-    /* RING ARC SUPPRESSION, AND IT IS MEASURED AT ARM TIME RATHER THAN KEYED
-       ON A WIDTH.  Across 375-430px the ring dial renders 58 x 7.9px -- an 86%
-       vertical collapse, a circle drawn into a 7.9px box -- and growing an arc
-       inside that animates a defect and walks the eye straight to it.  That
-       collapse is pre-existing, out of this work order's scope, and owned by
-       `responsive-mobile-adapter`; this only declines to animate it.
-
-       WHY NOT A CONTAINER QUERY, WHICH IS THE OBVIOUS SHAPE AND WAS TRIED.
-       Container width does not track the defect.  Measured across ten
-       viewports: container 314.66 (1024vw) is healthy at 44x44, container 345
-       (393vw) is BROKEN at 58x7.9, container 352 (768vw) is healthy at 58x57.
-       The broken case sits BETWEEN two healthy ones, so no width threshold can
-       express it -- and `max-width: 400px` additionally suppressed the arc on
-       every primary desktop view, because the bento container is exactly
-       400.00px at 1280/1440/1920 and container queries are inclusive.  The
-       stylesheet already says why in its own words at
-       card1-candidates.css:830: this is a HEIGHT problem a container query
-       cannot see.
-
-       SO THE INSTRUMENT IS THE RENDERED DIAMETER, and the threshold is stated
-       before it is trusted.  `min(width, height) < 24px`:
-
-         58 x 7.9  (375-430px)  -> 7.9   suppressed
-         44 x 34.6 (320, 360)   -> 34.6  animates
-         44 x 44   (1024)       -> 44    animates
-         58 x 57   (768)        -> 57    animates
-         58 x 58   (desktop)    -> 58    animates
-
-       4.4x separation between the broken case and the nearest healthy one.
-       NOT keyed on aspect ratio: 44x34.6 is ratio 0.786 and is NOT a defect --
-       the ring svg is `preserveAspectRatio="xMidYMid meet"`, so it letterboxes
-       into a smaller circle rather than distorting.  A ratio rule would have
-       wrongly suppressed it; a diameter rule does not.
-
-       IT SELF-DISABLES.  Fix the collapse and every dial clears 24px, so this
-       stops firing without anyone remembering to delete it.  A missing dial
-       measures 0 and suppresses, which is the safe direction. */
-    const dial = el.querySelector(".ps-c1x-ring__dial");
-    if (dial) {
-      const d = dial.getBoundingClientRect();
-      if (Math.min(d.width, d.height) < 24) el.classList.add("ps-c1x-no-arc");
-    }
 
     el.classList.add("ps-c1x-armed");
     /* Commit the hidden frame before `go` can be added in the same frame. */
@@ -507,7 +464,7 @@ function usePsC1xReveal<T extends HTMLElement>() {
       window.clearTimeout(disarmTimer);
       stopWatchingBox();
       el!.removeEventListener("transitionend", onTransitionEnd);
-      el!.classList.remove("ps-c1x-armed", "ps-c1x-go", "ps-c1x-no-arc");
+      el!.classList.remove("ps-c1x-armed", "ps-c1x-go");
     }
 
     function onTransitionEnd() {
@@ -604,7 +561,7 @@ function usePsC1xReveal<T extends HTMLElement>() {
       el.removeEventListener("transitionend", onTransitionEnd);
       stopWatchingBox();
       observer?.disconnect();
-      el.classList.remove("ps-c1x-armed", "ps-c1x-go", "ps-c1x-no-arc");
+      el.classList.remove("ps-c1x-armed", "ps-c1x-go");
     };
   }, []);
 
@@ -693,47 +650,6 @@ function Trend() {
   );
 }
 
-/* 2. DIAL — one arc on a track, and its centre is EMPTY.  The percentage that
-   used to sit inside it is deleted along with every other numeral (see the
-   header): an arc against a full track is a proportion the eye reads directly,
-   and the figure was the part that made a claim.
-   `meet`, so the circle stays a circle at every aspect.  The arc is drawn at
-   its final length; `pct` is a geometry input, never rendered as text. */
-function Dial({ pct, label }: { pct: number; label: string }) {
-  const r = 26;
-  const circ = 2 * Math.PI * r;
-  const dash = (circ * pct) / 100;
-  return (
-    <div className="ps-c1x-ring">
-      <div className="ps-c1x-ring__dial">
-        <svg className="ps-c1x-ring__svg" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" focusable="false">
-          <circle className="ps-c1x-ring__track" cx="32" cy="32" r={r} fill="none" />
-          {/* The arc is the ONE svg in this card that is safe to animate by
-              dash: computed `vector-effect: none` and
-              `preserveAspectRatio="xMidYMid meet"`, so it scales uniformly and
-              a dash is the same unit in all three engines. The trend is not
-              (see the stylesheet's section 14).  CSS cannot read an attribute,
-              so the same two numbers go out as custom properties for the
-              reveal to interpolate between; the attribute stays as the
-              no-JavaScript floor. */}
-          <circle
-            className="ps-c1x-ring__arc"
-            cx="32" cy="32" r={r} fill="none"
-            strokeDasharray={`${dash.toFixed(2)} ${(circ - dash).toFixed(2)}`}
-            style={{
-              "--arc-dash": dash.toFixed(2),
-              "--arc-gap": (circ - dash).toFixed(2),
-              "--arc-total": circ.toFixed(2),
-            } as React.CSSProperties}
-            transform="rotate(-90 32 32)"
-          />
-        </svg>
-      </div>
-      <span className="ps-c1x-ring__label">{label}</span>
-    </div>
-  );
-}
-
 /* 3. COLUMNS — six service lines, one carrying the accent.  Heights are
    percentages of the panel, so they stretch without distortion, and there is
    no axis and no count against any of them. */
@@ -785,37 +701,6 @@ const SAY = "Your whole business on one screen.";
 
 function Say() {
   return <p className="ps-c1x-say">{SAY}</p>;
-}
-
-/* 4. RAIL — one bar divided three ways: a share-of-total with no total. */
-const RAIL = [46, 31, 23];
-
-function Rail() {
-  return (
-    <div className="ps-c1x-rail">
-      {RAIL.map((w, n) => (
-        <span
-          key={n}
-          className={`ps-c1x-rail__seg ps-c1x-rail__seg--${n}`}
-          style={{ "--w": `${w}%` } as React.CSSProperties}
-        />
-      ))}
-    </div>
-  );
-}
-
-/* 5. STACK — concept B's lane of record chips.  Heights vary so the lane reads
-   as a column of individual records of different sizes rather than as a row of
-   identical pills; that is also the reason concept B was rejected, because
-   below the dialog it stops working (see the header). */
-function Stack({ chips, accent }: { chips: number[]; accent?: boolean }) {
-  return (
-    <div className={"ps-c1x-stack" + (accent ? " ps-c1x-stack--accent" : "")}>
-      {chips.map((h, n) => (
-        <span key={n} className="ps-c1x-chip" style={{ "--h": `${h}%` } as React.CSSProperties} />
-      ))}
-    </div>
-  );
 }
 
 /* ============================================================================
@@ -886,111 +771,4 @@ export function DashboardVisualA() {
       </div>
     </div>
   );
-}
-
-/* ============================================================================
-   CONCEPT B — "THE OPERATIONS BOARD".  REJECTED, kept live at `?c1=b`.
-   Three workflow lanes holding record chips, the middle lane lit.  The idea is
-   the right one — consolidated records sitting in a workflow state, which is
-   the spreadsheet-escape story — and the execution fails: read from the render
-   at 375x667 the chips are wider than they are tall and read as rows of grey
-   placeholder pills.
-   ============================================================================ */
-const B_LANES: Array<{ label: string; chips: number[]; lit?: boolean; accent?: boolean }> = [
-  { label: "Scheduled", chips: [21, 15, 18] },
-  { label: "In progress", chips: [18, 24, 16, 13], lit: true, accent: true },
-  { label: "Complete", chips: [16, 13, 19] },
-];
-
-export function DashboardVisualB() {
-  const root = usePsC1xReveal<HTMLDivElement>();
-
-  return (
-    <div className="ps-c1x-root ps-c1b-root" aria-hidden="true" ref={root}>
-      <div className="ps-c1b-board">
-        {B_LANES.map((lane, n) => (
-          <div
-            key={lane.label}
-            className={"ps-c1x-panel ps-c1b-lane" + (lane.lit ? " ps-c1x-panel--lit" : "")}
-            style={{ "--i": n } as React.CSSProperties}
-          >
-            <span className="ps-c1x-k">{lane.label}</span>
-            <Stack chips={lane.chips} accent={lane.accent} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ============================================================================
-   CONCEPT C — "THE QUADRANT BRIEF".  REJECTED, kept live at `?c1=c`.
-   Four instruments on an even 2x2, deliberately no hierarchy.  It is clean at
-   400x430 and cramped on a phone: with a tile in the top-right corner the
-   whole grid has to start below the 44x44 expand disc, which costs 56px out of
-   a 202px art box.
-   ============================================================================ */
-export function DashboardVisualC() {
-  const root = usePsC1xReveal<HTMLDivElement>();
-
-  return (
-    <div className="ps-c1x-root ps-c1c-root" aria-hidden="true" ref={root}>
-      <div className="ps-c1c-grid">
-        <div className="ps-c1x-panel ps-c1x-panel--lit ps-c1c-t1" style={{ "--i": 0 } as React.CSSProperties}>
-          <span className="ps-c1x-k">Jobs per week</span>
-          <Trend />
-        </div>
-
-        <div className="ps-c1x-panel ps-c1c-t2" style={{ "--i": 1 } as React.CSSProperties}>
-          <span className="ps-c1x-k">By service</span>
-          <Columns />
-        </div>
-
-        <div className="ps-c1x-panel ps-c1c-t3" style={{ "--i": 2 } as React.CSSProperties}>
-          <Dial pct={78} label="On time" />
-        </div>
-
-        <div className="ps-c1x-panel ps-c1c-t4" style={{ "--i": 3 } as React.CSSProperties}>
-          <span className="ps-c1x-k">Work in progress</span>
-          <Rail />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ============================================================================
-   THE SWITCH.  ?c1=a|b|c|orig — `orig` returns the shipped arch art so the
-   owner gets a live A/B against production.  The site is a STATIC EXPORT, so
-   the query is only readable on the client: `useSearchParams()` is deliberately
-   NOT used because in an app-router static export it is empty at build time and
-   forces a prerender bail / Suspense boundary, which has no business inside a
-   card visual.  Reading `window.location.search` in a mount effect means SSR
-   and the first client render both produce the DEFAULT concept, so there is no
-   hydration mismatch, and the query swaps it afterwards.  The parse accepts
-   exactly four values and ignores anything else.
-
-   NOTE ON THE NO-JAVASCRIPT PATH: this effect and the reveal hook are the only
-   JavaScript in the module, and neither one is what makes the art visible.
-   With scripts dead the server-rendered default concept still paints in full —
-   nothing in the base cascade is hidden — so a failed chunk costs the `?c1=`
-   switch and the reveal, never the artwork.
-
-   DEFAULT with no query = concept A, "the three-second read".
-   ============================================================================ */
-type C1Choice = "a" | "b" | "c" | "orig";
-
-export function DashboardVisualPick({ fallback }: { fallback: React.ReactNode }) {
-  const [choice, setChoice] = useState<C1Choice>("a");
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const q = new URLSearchParams(window.location.search).get("c1");
-    if (q === "a" || q === "b" || q === "c" || q === "orig") setChoice(q);
-  }, []);
-
-  if (choice === "orig") return <>{fallback}</>;
-  if (choice === "b") return <DashboardVisualB />;
-  if (choice === "c") return <DashboardVisualC />;
-  return <DashboardVisualA />;
 }

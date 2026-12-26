@@ -9,22 +9,14 @@
    ============================================================ */
 
 /* CASCADE NOTE — read before editing.
-   This sheet is UNLAYERED and is `@import`ed at the top of globals.css, so its
-   rules occupy the FIRST source positions in the built sheet.
-     - It BEATS everything inside `@layer components` (globals.css:260-432)
-       automatically: an unlayered rule outranks any named layer, whatever the
-       specificity or the order.
-     - It LOSES to any unlayered rule AFTER globals.css:432 on equal
-       specificity, because those come later in source order.
-   Therefore: only style class names that appear nowhere in globals.css. If you
-   must touch an existing name, win on SPECIFICITY and prove it with
-   getComputedStyle on a built page.
+   This sheet is UNLAYERED and is imported by src/app/page.tsx AFTER globals.css,
+   so it loads ONLY on the homepage (/) and occupies source positions after
+   globals.css. Mobile overrides for .ps-hero-cue* live at the bottom of this
+   file so they always follow the base rules above.
 
    Do NOT wrap this file in `@layer components`. Measured 2026-09-03: wrapping
-   all five new sheets demoted them beneath the unlayered globals rules (which
-   are the large majority — the layer block ends at line 432 of a 7,750-line
-   file) and broke two load-bearing overrides — work-card artwork opacity
-   1 -> 0 on hover/focus-within, and .ps-why padding-bottom 100px -> 72px. */
+   homepage sheets demoted them beneath the unlayered globals rules (the layer
+   block ends at line 432 of globals.css) and broke load-bearing overrides. */
 
 /* ── The cue ────────────────────────────────────────────────
    A 44x44 button pinned to the bottom of .ps-hero (position:
@@ -172,20 +164,11 @@
   }
 }
 
-/* TRANSFORM ONLY, and identical to `ps-cue-bob` in globals.css on purpose.
-
-   Two keyframe sets target this same icon. `ps-cue-bob` is declared later in
-   the built sheet and so wins at 767px and below; this one wins at 768 and
-   above. They used to differ in two ways: this one dipped opacity to 0.75 and
-   travelled -2px to +3px, the other holds opacity and travels 0 to +5px. The
-   result was a cue that looked slightly different either side of one pixel of
-   viewport width, and an opacity trough that pulled the icon from 7.07:1 down
-   to 4.50:1 on dark for part of every cycle.
-
-   Matching the other set exactly removes both. It also puts the cue back in
-   line with the repo convention of animating transform and opacity only, by
-   dropping to transform alone. Do not "restore" the opacity dip: it is the
-   defect, not the character. */
+/* TRANSFORM ONLY (0 -> +5px). Runs at all viewport widths via
+   .ps-hero-cue__icon above; the duplicate mobile `ps-cue-bob` keyframe set
+   previously in globals.css was byte-identical and removed during the
+   homepage CSS split. Do not "restore" the opacity dip: it is the defect,
+   not the character. */
 @keyframes ps-hero-cue-bob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(5px); }
@@ -223,5 +206,25 @@
 @media (max-height: 560px) {
   .ps-hero-cue {
     display: none;
+  }
+}
+
+/* Mobile Safari hero compensation (moved from globals.css during homepage CSS
+   split so source order stays after the base rules above). Matches .ps-hero's
+   `min-height: 100lvh; padding-bottom: calc(100lvh - 100svh)` at <=767px and
+   preserves the ADR-0015 hero mark anchor and 52px mobile tap target. */
+@media (max-width: 767px) {
+  /* The cue lifts by the same amount as .ps-hero's compensated padding, back
+     inside the visible svh band. */
+  .ps-hero-cue {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh));
+  }
+
+  /* 52px target on mobile. The idle bob runs on .ps-hero-cue__icon via
+     ps-hero-cue-bob above so the button keeps its entrance transform and the
+     wrapper keeps translateX(-50%). */
+  .ps-hero-cue__btn {
+    width: 52px;
+    height: 52px;
   }
 }

@@ -423,73 +423,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   5. INSTRUMENT 2 — THE DIAL. An arc against a full track: a proportion the
-   eye reads directly, with an EMPTY centre. The figure that used to sit in
-   there is deleted with every other numeral.
-   --------------------------------------------------------------------------- */
-
-.ps-c1x-ring {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 0;
-  flex: 1 1 auto;
-}
-
-.ps-c1x-ring__dial {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 1 auto;
-  min-height: 0;
-  /* 76, not 58. The dial is the ONLY thing in its tile, and at 58px in a
-     155x145 tile the render read as an underfilled panel with a small ring
-     floating in it. `preserveAspectRatio="xMidYMid meet"` means this is an
-     upper bound rather than a size: where the tile is shorter than 76px the
-     dial letterboxes down to the height it has (49px at a 327px card face,
-     measured) and stays a circle. */
-  width: 76px;
-  height: 76px;
-}
-
-.ps-c1x-ring__svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.ps-c1x-ring__track {
-  stroke: var(--p-bar);
-  stroke-width: 6;
-}
-
-.ps-c1x-ring__arc {
-  stroke: var(--p-accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  /* BASE = FINISHED, like everything else in this file. The same two numbers
-     the module writes as the `stroke-dasharray` ATTRIBUTE, restated as CSS so
-     section 14's reveal has a value to transition to. Both are emitted
-     server-side, so the no-JavaScript render is the completed arc either
-     way. */
-  stroke-dasharray: var(--arc-dash) var(--arc-gap);
-}
-
-.ps-c1x-ring__label {
-  flex: none;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--p-key);
-  white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------------------
    6. INSTRUMENT 3 — THE COLUMNS. Six service lines, one accented, no counts.
    CSS boxes, not SVG rects: these panels stretch across a 3.4x aspect swing
    and an SVG `rx` visibly ovalises when they do.
@@ -522,36 +455,6 @@
 .ps-c1x-col--accent {
   background: var(--p-accent);
 }
-
-/* ---------------------------------------------------------------------------
-   7. INSTRUMENT 4 — THE SHARE RAIL. One bar divided three ways: a
-   share-of-total with no total. Concept C only.
-   --------------------------------------------------------------------------- */
-
-.ps-c1x-rail {
-  flex: none;
-  /* ONE continuous bar. At `gap: 4px` with a 999px radius the three shares
-     read as three unrelated pills rather than as one quantity divided three
-     ways, which is the whole point of a share chart. */
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  height: 13px;
-  margin-top: 4px;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.ps-c1x-rail__seg {
-  width: var(--w, 33%);
-  border-radius: 2px;
-}
-
-/* One accent plus two neutral steps. A share bar's later segments carry no
-   direction and no state, so a second hue on them was decoration. */
-.ps-c1x-rail__seg--0 { background: var(--p-accent); }
-.ps-c1x-rail__seg--1 { background: var(--p-step); }
-.ps-c1x-rail__seg--2 { background: var(--p-bar); }
 
 /* ---------------------------------------------------------------------------
    8. CONCEPT A — "the three-second read". SHIPPED. Base = the portrait face.
@@ -612,82 +515,6 @@
 .ps-c1a-say   { grid-column: 2 / -1; --p-pad-y: 12px; --p-pad-x: 14px; }
 
 /* ---------------------------------------------------------------------------
-   9. CONCEPT B — "the operations board". REJECTED, live at ?c1=b.
-   --------------------------------------------------------------------------- */
-
-.ps-c1b-root {
-  /* Every lane reaches the top of the art box, so the board as a whole has to
-     start below the disc: 68px at >=769vw, 76px at <=768. */
-  --c1-top: calc(var(--c1-disc-zone) + 20px);
-}
-
-.ps-c1b-board {
-  position: absolute;
-  inset: var(--c1-top) var(--c1-pad) var(--c1-bot);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--c1-gap);
-}
-
-.ps-c1b-lane {
-  justify-content: flex-start;
-  --p-pad-y: 9px;
-  --p-pad-x: 9px;
-  padding: var(--p-pad-y) var(--p-pad-x) 10px;
-  gap: 7px;
-}
-
-.ps-c1x-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1 1 auto;
-  min-height: 0;
-  align-items: stretch;
-}
-
-.ps-c1x-chip {
-  flex: 0 1 var(--h, 20%);
-  min-height: 7px;
-  max-width: 150px;
-  border-radius: 4px;
-  background: var(--p-bar);
-}
-
-.ps-c1x-stack--accent .ps-c1x-chip {
-  background: var(--p-accent);
-}
-
-/* ---------------------------------------------------------------------------
-   10. CONCEPT C — "the quadrant brief". REJECTED, live at ?c1=c.
-   --------------------------------------------------------------------------- */
-
-.ps-c1c-root {
-  /* A tile occupies the top-right corner, so the grid starts below the disc:
-     60px at >=769vw, 68px at <=768. */
-  --c1-top: calc(var(--c1-disc-zone) + 12px);
-}
-
-.ps-c1c-grid {
-  position: absolute;
-  inset: var(--c1-top) var(--c1-pad) var(--c1-bot);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: var(--c1-gap);
-}
-
-.ps-c1c-t4 { justify-content: center; }
-
-/* Concept C's trend tile keeps its label padded and runs the plot area out to
-   the tile's own border box, so the area fill has no floating edges inside the
-   panel. Same seam fix as concept A's zero-padded trend panel, expressed
-   through the padding vars because this panel still has a label in it. */
-.ps-c1c-t1 .ps-c1x-trend {
-  margin: 4px calc(-1 * var(--p-pad-x)) calc(-1 * var(--p-pad-y));
-}
-
-/* ---------------------------------------------------------------------------
    10b. THE SINGLE-COLUMN PHONE FACE — container width 321-399px, which is the
    327px face at 375vw and the 288-374px faces either side of it. This band is
    the shortest card in the set (320px tall) AND it is not caught by block 11,
@@ -740,23 +567,10 @@
   .ps-c1x-k { font-size: 8px; letter-spacing: 0.05em; }
   .ps-c1x-say { font-size: 11.5px; line-height: 1.22; }
 
-  .ps-c1x-ring { gap: 5px; }
-  .ps-c1x-ring__dial { width: 44px; height: 44px; }
-  .ps-c1x-ring__track,
-  .ps-c1x-ring__arc { stroke-width: 6.5; }
-  .ps-c1x-ring__label { font-size: 8px; }
-
   .ps-c1x-cols { gap: 3px; }
   .ps-c1x-col { flex-basis: 13px; }
-  .ps-c1x-rail { height: 8px; gap: 3px; }
   .ps-c1x-trend { margin: 1px 0 0; }
   .ps-c1x-trend__end { width: 6px; height: 6px; margin: -3px -3px 0 0; box-shadow: 0 0 0 2px var(--p-face); }
-
-
-  .ps-c1b-root { --c1-top: calc(var(--c1-disc-zone) + 14px); }
-  .ps-c1b-lane { --p-pad-y: 6px; --p-pad-x: 7px; padding: var(--p-pad-y) var(--p-pad-x) 7px; gap: 5px; }
-  .ps-c1x-stack { gap: 4px; }
-  .ps-c1c-root { --c1-top: calc(var(--c1-disc-zone) + 8px); }
 }
 
 /* THE BLOCK THAT USED TO LIVE HERE HID THE SECOND HEAD LABEL BELOW A 400px
@@ -793,7 +607,6 @@
   .ps-c1a-say   { grid-area: 2 / 3 / 3 / 4; }
 
   .ps-c1x-col { flex-basis: 22px; }
-  .ps-c1x-chip { max-width: 190px; }
   .ps-c1x-say { font-size: 15px; }
 }
 
@@ -840,14 +653,8 @@
 .ps-dialog-visual-art .ps-c1x-k { font-size: 10px; }
 .ps-dialog-visual-art .ps-c1x-say { font-size: 26px; line-height: 1.24; letter-spacing: -0.012em; }
 .ps-dialog-visual-art .ps-c1x-panel { --p-pad-y: 12px; --p-pad-x: 16px; }
-.ps-dialog-visual-art .ps-c1x-ring { gap: 10px; }
-.ps-dialog-visual-art .ps-c1x-ring__dial { width: 100px; height: 100px; }
-.ps-dialog-visual-art .ps-c1x-ring__label { font-size: 10px; }
-.ps-dialog-visual-art .ps-c1x-rail { height: 12px; }
 .ps-dialog-visual-art .ps-c1x-cols { gap: 9px; }
 .ps-dialog-visual-art .ps-c1x-col { flex-basis: 28px; }
-.ps-dialog-visual-art .ps-c1x-chip { max-width: 220px; }
-.ps-dialog-visual-art .ps-c1x-stack { gap: 9px; }
 .ps-dialog-visual-art .ps-c1x-trend { margin: 4px 0 0; }
 .ps-dialog-visual-art .ps-c1x-trend__end { width: 10px; height: 10px; margin: -5px -5px 0 0; box-shadow: 0 0 0 3px var(--p-face); }
 
@@ -872,9 +679,6 @@
 .ps-dialog-visual-art .ps-c1a-trend { grid-area: 2 / 1 / 3 / 2; }
 .ps-dialog-visual-art .ps-c1a-cols  { grid-area: 2 / 2 / 3 / 3; --p-pad-y: 14px; --p-pad-x: 18px; }
 .ps-dialog-visual-art .ps-c1a-say   { grid-area: 2 / 3 / 3 / 4; }
-
-.ps-dialog-visual-art .ps-c1b-root { --c1-top: 88px; }
-.ps-dialog-visual-art .ps-c1c-root { --c1-top: 76px; }
 
 /* ---------------------------------------------------------------------------
    13b. THE SHORT DIALOG. Measured, and it is NOT the 900x400 everyone assumes:
@@ -905,20 +709,10 @@
   .ps-dialog-visual-art .ps-c1x-panel { --p-pad-y: 8px; --p-pad-x: 10px; gap: 4px; }
   .ps-dialog-visual-art .ps-c1x-k { font-size: 8.5px; }
   .ps-dialog-visual-art .ps-c1x-say { font-size: 13px; line-height: 1.25; }
-  .ps-dialog-visual-art .ps-c1x-ring { gap: 6px; }
-  .ps-dialog-visual-art .ps-c1x-ring__dial { width: 46px; height: 46px; }
-  .ps-dialog-visual-art .ps-c1x-ring__track,
-  .ps-dialog-visual-art .ps-c1x-ring__arc { stroke-width: 6; }
-  .ps-dialog-visual-art .ps-c1x-ring__label { font-size: 8.5px; }
-  .ps-dialog-visual-art .ps-c1x-rail { height: 10px; }
   .ps-dialog-visual-art .ps-c1x-col { flex-basis: 16px; }
   .ps-dialog-visual-art .ps-c1x-cols { gap: 5px; }
-  .ps-dialog-visual-art .ps-c1x-stack { gap: 6px; }
   .ps-dialog-visual-art .ps-c1x-trend { margin: 2px 0 0; }
   .ps-dialog-visual-art .ps-c1x-trend__end { width: 7px; height: 7px; margin: -3.5px -3.5px 0 0; box-shadow: 0 0 0 2px var(--p-face); }
-
-  .ps-dialog-visual-art .ps-c1b-root { --c1-top: 62px; }
-  .ps-dialog-visual-art .ps-c1c-root { --c1-top: 62px; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1043,7 +837,6 @@
   --c1-rv-step:       60ms;  /* per-PANEL stagger                        */
   --c1-rv-lead:       80ms;  /* a panel's chart starts after its label    */
   --c1-rv-cols:      640ms;
-  --c1-rv-ring:      760ms;
   --c1-rv-trend:     820ms;
   --c1-rv-dot:       240ms;
   --c1-rv-dot-delay: 900ms;
@@ -1064,22 +857,14 @@
    panel, so it fades on the same beat the third panel always had. */
 .ps-c1x-armed .ps-c1x-k,
 .ps-c1x-armed .ps-c1x-say,
-.ps-c1x-armed .ps-c1x-ring__label,
 .ps-c1x-armed .ps-c1x-trend__end {
   opacity: 0;
   transition: none;
 }
 
 .ps-c1x-armed .ps-c1x-trend__svg,
-.ps-c1x-armed .ps-c1x-cols,
-.ps-c1x-armed .ps-c1x-stack,
-.ps-c1x-armed .ps-c1x-rail {
+.ps-c1x-armed .ps-c1x-cols {
   clip-path: inset(0 100% 0 0);
-  transition: none;
-}
-
-.ps-c1x-armed .ps-c1x-ring__arc {
-  stroke-dasharray: 0 var(--arc-total);
   transition: none;
 }
 
@@ -1101,15 +886,10 @@
    drawing, so the reveal reinforces the still card's hierarchy instead of
    reordering it: the label first, the line and its terminal dot second, the
    accent column third, and the claim last. Total 1140ms; the module disarms at
-   1300ms. Nothing loops, nothing repeats, nothing is scroll-scrubbed.
-
-   The third panel is 460ms shorter than it was, because the arc it used to
-   grow is deleted (see the module). The trend still owns the tail, so neither
-   the total nor the 1300ms disarm moves. */
+   1300ms. Nothing loops, nothing repeats, nothing is scroll-scrubbed. */
 
 .ps-c1x-armed.ps-c1x-go .ps-c1x-k,
-.ps-c1x-armed.ps-c1x-go .ps-c1x-say,
-.ps-c1x-armed.ps-c1x-go .ps-c1x-ring__label {
+.ps-c1x-armed.ps-c1x-go .ps-c1x-say {
   opacity: 1;
   transition: opacity var(--c1-rv-fade) var(--c1-rv-ease)
               calc(var(--i) * var(--c1-rv-step));
@@ -1126,21 +906,10 @@
    whose dominant cost is Layerize + Commit rather than scripting, and it
    distorts each bar's `border-radius: 3px 3px 2px 2px` (section 6) all the way
    up. One property on one element, the same mechanism as the line draw, and
-   the more literal reading of "animate from left to right".
-   `.ps-c1x-rail` and `.ps-c1x-stack` need no special case: their children are
-   sized by `--w` / `--h` and the sweep fills each container left to right as
-   one object. */
-.ps-c1x-armed.ps-c1x-go .ps-c1x-cols,
-.ps-c1x-armed.ps-c1x-go .ps-c1x-stack,
-.ps-c1x-armed.ps-c1x-go .ps-c1x-rail {
+   the more literal reading of "animate from left to right". */
+.ps-c1x-armed.ps-c1x-go .ps-c1x-cols {
   clip-path: inset(0 0 0 0);
   transition: clip-path var(--c1-rv-cols) var(--c1-rv-ease)
-              calc(var(--i) * var(--c1-rv-step) + var(--c1-rv-lead));
-}
-
-.ps-c1x-armed.ps-c1x-go .ps-c1x-ring__arc {
-  stroke-dasharray: var(--arc-dash) var(--arc-gap);
-  transition: stroke-dasharray var(--c1-rv-ring) var(--c1-rv-ease)
               calc(var(--i) * var(--c1-rv-step) + var(--c1-rv-lead));
 }
 
@@ -1149,28 +918,4 @@
 .ps-c1x-armed.ps-c1x-go .ps-c1x-trend__end {
   opacity: 1;
   transition: opacity var(--c1-rv-dot) linear var(--c1-rv-dot-delay);
-}
-
-/* ── ONE SUPPRESSION, AND IT IS TEMPORARY ───────────────────────
-   >> DELETE THIS RULE AND ITS GUARD ONCE THE 375-430px DIAL COLLAPSE IS FIXED.
-   It exists only so this reveal does not draw attention to a defect it did not
-   cause — pre-existing, out of scope, and owned by `responsive-mobile-adapter`.
-
-   `ps-c1x-no-arc` is added by `usePsC1xReveal` at arm time, and ONLY when the
-   dial's rendered diameter `min(width, height)` is under 24px. Read that
-   hook's comment for why the measurement is a diameter rather than a container
-   width or an aspect ratio: container width does not track the defect, and a
-   ratio rule would wrongly suppress a perfectly good letterboxed dial.
-
-   >> AS AT THIS PASS THE GUARD NO LONGER FIRES ANYWHERE MEASURED, because the
-   dial no longer shares a wide-short tile with a figure: it now sits in a
-   portrait tile and measures 44-58px at every viewport in the matrix. The rule
-   is kept because the guard is measured at run time and costs nothing when it
-   does not match, and because deleting a suppression on the strength of one
-   engine's measurements is how the defect comes back.
-
-   Four classes deep so it cannot lose to the `go` rule on source order. */
-.ps-c1x-root.ps-c1x-no-arc.ps-c1x-armed .ps-c1x-ring__arc {
-  stroke-dasharray: var(--arc-dash) var(--arc-gap);
-  transition: none;
 }
