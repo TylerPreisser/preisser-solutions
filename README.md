@@ -1,30 +1,30 @@
 # Preisser Solutions
 
-Canonical source for `preissersolutions.com`.
+Canonical source for `preissersolutions.com` (Next.js 15 static export on Cloudflare Pages).
 
-Work only from:
+## Workspace
+- Canonical checkout (Mac and WSL PC):
+  `~/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current`
+- Fresh worktree bootstrap: `bash scripts/worktree-init.sh`
 
-```text
-/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
-```
-
-Cloudflare Pages is not Git-connected. GitHub push alone does not deploy
-production. Build locally, validate, then deploy the local `out/` directory with
-Wrangler.
+## Gate and deploy
+Cloudflare Pages (`preisser-solutions`) is not Git-connected — a GitHub push alone does not deploy production. All testing, typechecking, and gating run in the cloud (never on the PC):
 
 ```bash
-cd "/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
-npm ci
-npm run build
-npm run lint
-npx tsc --noEmit
-npm run validate:seo
-npx wrangler pages deploy out --project-name preisser-solutions
+REPO="$HOME/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
+python3 -B scripts/test_guard.py .
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/ci-local/run.sh" --typecheck . --repo "$REPO" <pushed sha>
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/ci-local/run.sh" --detach --repo "$REPO" --status <pushed sha>
 ```
 
-See `WORKSPACE_SOURCE_OF_TRUTH.md` before changing source, committing, or
-deploying.
+Once `ci-local` is green on `origin/main`, deploy from a clean checkout (with `--branch main` and live chunk proof):
 
-Agent workflow lives in `docs/agent-operating-system.md`. It explains the
-current Preisser Solutions PM/orchestration model, mobile/debug/theme principles,
-documentation update loop, and Cloudflare deploy guardrails.
+```bash
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/deploy.sh" "$REPO" <sha> [--dry-run]
+```
+
+## Docs
+- `CLAUDE.md` — operating guide and repo conventions
+- `docs/gate.md` — cloud gate steps, four test kinds, guards, and quarantine rules
+- `docs/deploy.md` — deploy flow, rollback, and post-deploy verification
+- `DECISIONS/` — Architecture Decision Records (settled intent)

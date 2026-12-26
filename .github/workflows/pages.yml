@@ -1,7 +1,7 @@
 # Validation only. This workflow does not deploy production.
-# Production deploys must run from:
-# /Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
-# with: npx wrangler pages deploy out --project-name preisser-solutions
+# Production deploys run from a ci-local-green tip of origin/main via:
+# _workspace/tools/deploy.sh "~/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current" <sha>
+# (wraps scripts/deploy-from-clean-checkout.sh with --branch main)
 
 name: Validate Site
 

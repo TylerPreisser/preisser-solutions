@@ -13,22 +13,12 @@ paths:
 
 # SEO / AI-discoverability validation
 
-`scripts/validate-seo.mjs` (run via `npm run validate:seo`) enforces the
-Phase 4 AI-native SEO upgrade directive and exits non-zero on any failure.
-It checks, against the built `out/`:
+`scripts/validate-seo.mjs` (run by the `validate-seo` step in `scripts/ci-steps.sh`) enforces the AI-native SEO checks and exits non-zero on any failure. Against the built `out/`, it checks:
 
-- AI-discoverability root files exist in `public/` and are non-trivial:
-  `llms.txt`, `llms-full.txt`, `robots.txt`, `ai.txt` (each must be >100
-  chars).
-- The sitemap contains every required route (e.g. `/`, `/about`, `/contact`,
-  `/case-studies`, …).
-- Every page has title, meta description length, canonical URL, an `h1`,
-  JSON-LD, and an internal `/contact` link.
+- AI-discoverability root files exist in `public/` and are non-trivial: `llms.txt`, `llms-full.txt`, `robots.txt`, `ai.txt` (each >100 chars; note live `/robots.txt` is generated at the edge by `functions/_middleware.ts`).
+- The sitemap contains every required route (`/`, `/about`, `/contact`, `/case-studies`, ...).
+- Every page has title, meta description length, canonical URL, an `h1`, JSON-LD, zero em dashes (ADR-0009), and an internal `/contact` link.
 
-Use `src/lib/seo/metadata.ts`, `schema.ts`, and `site.ts` for page metadata
-and structured data instead of hand-rolling `<head>` tags per page — that is
-what keeps pages passing the validator without per-page bespoke logic.
+Use `src/lib/seo/metadata.ts`, `schema.ts`, and `site.ts` for page metadata and structured data instead of hand-rolling `<head>` tags per page so pages pass the validator without bespoke per-page logic.
 
-New routes under `src/app/` and new entries in `src/data/locations/` must
-satisfy the validator before merge; run `npm run build && npm run
-validate:seo` locally rather than discovering a failure at deploy time.
+New routes under `src/app/` and new entries in `src/data/locations/` must pass `validate-seo` in the cloud `ci-local` gate (`_workspace/tools/ci-local/run.sh --detach --repo "$REPO" --status <sha>`) before merge — never run full test or typecheck suites on the PC.

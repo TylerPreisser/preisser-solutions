@@ -1,94 +1,76 @@
 # Deploy
 
-Production deploys use Cloudflare Pages through Wrangler, and only from the
-canonical local workspace:
+Production (`https://preissersolutions.com`) deploys to Cloudflare Pages (`preisser-solutions`). Cloudflare Pages is **not Git-connected** — pushing to GitHub never deploys production.
 
-```text
-/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
-```
+Read `CLAUDE.md` and `.claude/rules/cloudflare-deploy-gate.md` alongside this guide.
 
-Cloudflare Pages is not Git-connected. GitHub push alone does not deploy
-production. Wrangler uploads the local `out/` directory.
+## Workspace
+- Canonical checkout (Mac and WSL PC):
+  `~/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current`
+- Git worktrees are supported for development and review; the deploy script always builds from a fresh detached worktree of the exact target SHA on `origin/main`.
 
-Read `WORKSPACE_SOURCE_OF_TRUTH.md` and `docs/agent-operating-system.md` before
-deploying. Do not use any other deploy checklist.
-
-## Required Working Directory
+## Gate first (cloud only)
+Never run full test suites or `tsc` on the PC. Push your branch, run the pre-merge static check, and gate the tip in the cloud:
 
 ```bash
-cd "/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
-pwd
+REPO="$HOME/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
+python3 -B scripts/test_guard.py .
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/ci-local/run.sh" --detach --repo "$REPO" --status <sha>
 ```
 
-Do not deploy unless `pwd` prints exactly:
-
-```text
-/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
-```
-
-## Validate
-
-```bash
-npm ci
-npm run build
-npm run lint
-npx tsc --noEmit
-npm run validate:seo
-```
+Fast-forward merge the gated SHA to `origin/main` so the merged SHA is the gated SHA.
 
 ## Deploy
-
-Preferred (clean checkout, ci-local-green tip of main, live proof): `_workspace/tools/deploy.sh <repo dir> <sha> [--dry-run]`, which runs `scripts/deploy-from-clean-checkout.sh`. Manual form:
+Run `_workspace/tools/deploy.sh`, which exports `CLOUDFLARE_API_TOKEN` from the vault and calls `scripts/deploy-from-clean-checkout.sh`:
 
 ```bash
-npx wrangler pages deploy out --project-name preisser-solutions
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/deploy.sh" "$REPO" <sha> [--dry-run]
+```
+
+What `scripts/deploy-from-clean-checkout.sh` does:
+1. Acquires a per-repo `flock` lock (one deployer at a time).
+2. Verifies `<sha>` is the tip of `origin/main` and carries a green `ci-local` commit status.
+3. Checks out `<sha>` into a clean detached worktree, builds `out/`, runs release checks, and asserts a clean tree.
+4. Prints the current production deployment ID and exact rollback command **before** uploading.
+5. Uploads with pinned Wrangler (`wrangler@4.53.0`) and required `--branch main --commit-hash <sha> --commit-dirty=false`.
+6. Polls `https://preissersolutions.com/` until HTTP 200 serves the exact built `app/page-*.js` chunk.
+
+Per Accepted ADR-0001, deploy autonomously once `ci-local` is green on `origin/main`.
+
+Manual emergency reference (if bypassing `deploy.sh` — `--branch main` is mandatory so Cloudflare does not file a Preview deployment):
+
+```bash
+npx --yes wrangler@4.53.0 pages deploy out --project-name preisser-solutions --branch main --commit-hash <sha> --commit-dirty=false
 ```
 
 ## Post-Deploy Verify
-
 ```bash
-npx wrangler pages deployment list --project-name preisser-solutions
+npx --yes wrangler@4.53.0 pages deployment list --project-name preisser-solutions | head -5
 curl -I https://preissersolutions.com
 curl -I https://www.preissersolutions.com
 curl -I https://preisser-solutions.pages.dev
 ```
 
-After a successful replacement deployment, delete any superseded production or
-preview deployments and leave only the current production deployment listed.
+## Important Cloudflare Files
+- `wrangler.toml` — Cloudflare Pages output directory (`./out`) and public `[vars]` (`CONTACT_FROM`, `CONTACT_TO`).
+- `public/_redirects` — legacy URL redirects.
+- `public/_headers` — cache, security, crawler, and discovery headers.
+- `functions/_middleware.ts` — host canonicalization, `/robots.txt`, and AI-agent response handling.
+- `functions/mcp.ts` — MCP JSON-RPC endpoint.
+- `functions/api/contact.ts` — contact form handler (`RESEND_API_KEY` lives as an encrypted Pages secret only).
+- `public/.well-known/*` — agent discovery and metadata files.
 
-## Important Files
+## GitHub Actions
+GitHub Actions workflows (`.github/workflows/*.yml`) are manual fallbacks only (`workflow_dispatch`, billing disabled). All gating runs through `ci-local` and all deploys run through `_workspace/tools/deploy.sh`.
 
-- `wrangler.toml` - Cloudflare Pages output directory.
-- `public/_redirects` - legacy URL consolidation.
-- `public/_headers` - cache, crawler, discovery, and content-type headers.
-- `functions/_middleware.ts` - host canonicalization and AI-agent response handling.
-- `functions/mcp.ts` - MCP JSON-RPC endpoint.
-- `public/.well-known/*` - agent discovery and metadata files.
+## Rollback and Deployment Cleanup
+`scripts/deploy-from-clean-checkout.sh` prints the exact Cloudflare API rollback command before every rollout.
 
-## GitHub
-
-The GitHub workflow validates the Cloudflare build. It does not deploy to GitHub
-Pages, does not deploy to Cloudflare, and does not set a GitHub Pages `basePath`.
-
-## Cloudflare Deployment Cleanup
-
-As of 2026-05-22, old Cloudflare Pages deployments for `preisser-solutions` were
-deleted. The expected state is one production deployment and zero preview
-deployments.
-
-Current live deployment:
-
-```text
-The single production deployment returned by:
-npx wrangler@latest pages deployment list --project-name preisser-solutions --json
-```
-
-If stale deployments appear again, delete only non-current deployments:
+If stale Preview or old Production deployments accumulate, inspect first and delete only non-current deployments:
 
 ```bash
-npx wrangler@latest pages deployment delete DEPLOYMENT_ID --project-name preisser-solutions --force
+npx --yes wrangler@4.53.0 pages deployment list --project-name preisser-solutions --json
+npx --yes wrangler@4.53.0 pages deployment delete DEPLOYMENT_ID --project-name preisser-solutions --force
 ```
 
-Do not delete the current live deployment. Do not delete or recreate the
-`preisser-solutions` Pages project unless Tyler explicitly asks for full project
-deletion.
+Never delete the active live deployment or recreate the `preisser-solutions` Pages project.

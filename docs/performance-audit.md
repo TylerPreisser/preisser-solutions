@@ -7,7 +7,7 @@ Last updated: 2026-05-22.
 All performance work and cleanup must happen only in:
 
 ```text
-/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
+~/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current
 ```
 
 Do not use any folder outside the canonical workspace as a performance baseline
@@ -90,11 +90,9 @@ locations and case studies.
 
 ## Required Validation
 
+Gate changes in the cloud via `ci-local` (`docs/gate.md`), then deploy from a green tip of `origin/main` via `_workspace/tools/deploy.sh` (`docs/deploy.md`):
+
 ```bash
-cd "/Users/tylerpreisser/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
-npm ci
-npm run build
-npm run lint
-npx tsc --noEmit
-npm run validate:seo
+REPO="$HOME/Desktop/Preisser Solutions/Preisser Solutions Website/Website - Current"
+"$HOME/Desktop/Preisser Solutions/_workspace/tools/ci-local/run.sh" --detach --repo "$REPO" --status <sha>
 ```
