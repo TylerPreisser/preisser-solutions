@@ -1,5 +1,28 @@
 import type { ReactNode } from "react";
-import type { AcordData } from "@/data/showcase/scenes/hg-coi";
+
+export interface AcordPolicy {
+  ltr: string;
+  addl: string;
+  subr: string;
+  number: string;
+  eff: string;
+  exp: string;
+}
+
+export interface AcordData {
+  /** Issue date, MM/DD/YYYY. */
+  date: string;
+  producer: { lines: readonly string[]; contact: string; phone: string; fax: string; email: string };
+  insured: readonly string[];
+  insurers: readonly { letter: string; name: string; naic: string }[];
+  certificateNumber: string;
+  gl: AcordPolicy & { eachOcc: string; rented: string; med: string; pai: string; genAgg: string; prodAgg: string };
+  auto: AcordPolicy & { csl: string };
+  umbrella: AcordPolicy & { eachOcc: string; agg: string; retention: string };
+  wc: AcordPolicy & { excluded: "Y" | "N"; each: string; disEmp: string; disPol: string };
+  description: string;
+  holder: readonly string[];
+}
 
 /**
  * An ACORD 25 (2016/03) Certificate of Liability Insurance, recreated in HTML
@@ -7,7 +30,7 @@ import type { AcordData } from "@/data/showcase/scenes/hg-coi";
  * crisp at any scale: the scene scales it as ONE transform. The grid, labels
  * and fine print follow the printed form; the fill is set in a typewriter
  * face, as agency systems print it. Filled with invented data only
- * (src/data/showcase/scenes/hg-coi.ts).
+ * (src/data/showcase/scenes/hg-vendor.ts).
  *
  * `read` tints the regions already read. Every field the reader records is
  * marked `data-k` (head, producer, insured, insurers, gl, auto, umbrella, wc,

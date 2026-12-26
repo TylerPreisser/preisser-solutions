@@ -10,8 +10,7 @@
  * An <img> at display size is the same in every engine by construction.
  *
  * Source of truth stays the real component (src/components/showcase/scenes/
- * Acord25.tsx) and its CSS (the ".ac" section of scenes/hg-coi.css, or
- * scenes/acord25.css once that section moves). This script:
+ * Acord25.tsx) and its CSS (src/components/showcase/scenes/acord25.css). This script:
  *   1. renders Acord25 with VENDOR_CERT (src/data/showcase/scenes/hg-vendor.ts)
  *      to static HTML (react-dom/server; jiti loads the TSX),
  *   2. lays it out in Playwright Chromium at 816 x 1056, deviceScaleFactor 1.5,
@@ -68,12 +67,7 @@ const markup = renderToStaticMarkup(React.createElement(Acord25, { c: VENDOR_CER
 
 /* ── The form's CSS, with every face mapped to a shipped font ─────────────── */
 function acordCss() {
-  const own = path.join(ROOT, "src/components/showcase/scenes/acord25.css");
-  if (fs.existsSync(own)) return fs.readFileSync(own, "utf8");
-  const src = fs.readFileSync(path.join(ROOT, "src/components/showcase/scenes/hg-coi.css"), "utf8");
-  const at = src.indexOf("The ACORD 25 (2016/03) page");
-  if (at < 0) throw new Error("[render-acord] the ACORD section of hg-coi.css was not found (moved? put it in scenes/acord25.css)");
-  return src.slice(src.lastIndexOf("/*", at));
+  return fs.readFileSync(path.join(ROOT, "src/components/showcase/scenes/acord25.css"), "utf8");
 }
 let css = acordCss();
 const families = [];

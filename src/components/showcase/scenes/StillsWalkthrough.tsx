@@ -25,7 +25,7 @@ import type { CursorTarget, Still } from "@/data/showcase/types";
 import { decodeStill } from "@/data/showcase/still-decode";
 import { WALK_POSTERS } from "@/data/showcase/scenes/walk-posters";
 import type { Rect, WalkCue, WalkData } from "@/data/showcase/scenes/duffer-cc";
-import type { FluidSceneProps } from "./HgCoiScene";
+import type { FluidSceneProps } from "./index";
 import { closeOpts, frameClose, frameView, viewPlan, wantsClose, withLines, CARD, ART, type Box, type Frame, type PlanView } from "./walkFrame";
 import "./stills.css";
 
