@@ -41,7 +41,7 @@ const FRESHNESS_SOURCES = [
   "next.config.ts",
   "package.json",
 ];
-const FRESHNESS_IGNORE = new Set(["node_modules", ".next", "out", ".git"]);
+const FRESHNESS_IGNORE = new Set(["node_modules", ".next", "out", ".git", "__pycache__"]);
 
 // ---------------------------------------------------------------------------
 // ONE named exclusion. Do not widen this to `scripts/**`, and do not delete it.
@@ -172,11 +172,12 @@ function fail(msg) {
 
 // ---------------------------------------------------------------------------
 // 1. AI-discoverability root files (public/)
+//    Note: /robots.txt is generated at the edge by functions/_middleware.ts
+//    (OPEN_ROBOTS_TXT / LEGACY_ROBOTS_TXT); there is no static public/robots.txt.
 // ---------------------------------------------------------------------------
 const ROOT_FILES = [
   "llms.txt",
   "llms-full.txt",
-  "robots.txt",
   "ai.txt",
 ];
 

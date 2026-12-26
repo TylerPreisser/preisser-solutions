@@ -26,7 +26,7 @@
  * (That pointer deliberately carries NO line number any more. It said `:542`
  * while the title actually sat at `:547`, which is how a prose invariant rots:
  * it drifts, nobody notices, and by the time it matters it is pointing at the
- * wrong thing. The gate below is now the thing that holds the pair together.)
+ * wrong thing.)
  *
  * That file is NOT imported here on purpose: it is a client component full of
  * JSX visuals, and pulling it into the metadata/schema layer would drag the
@@ -39,10 +39,10 @@
  * (developers.google.com/search/docs/appearance/ai-features, updated
  * 2025-12-10), so these must be renamed in the SAME commit — never one alone.
  *
- * ENFORCED, no longer merely requested: `scripts/validate-seo.mjs` compares all
- * five `name` values here against the five `title` values there (trailing period
- * aside) and exits non-zero if any pair disagrees. `npm run validate:seo` will
- * fail the moment one is renamed without the other.
+ * Note: `scripts/validate-seo.mjs` no longer performs a source-text comparison
+ * between this file and `service-pillars.tsx` (removed in the 2026-12-25 test
+ * purge). Keep the two lists in sync manually when renaming a pillar until
+ * `service-pillars.tsx` imports `SERVICE_PILLARS` directly.
  *
  * `type` mirrors the `ServicePillar.type` discriminator used by
  * service-pillars.tsx so the two lists can be zipped when that wiring happens.

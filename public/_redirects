@@ -81,14 +81,14 @@
 
 # Phase 4.5 (2026-05-15) service-page consolidation. The new canonical paths
 # all live under /services/*; legacy short-URL slugs 301 to them so AEO/SEO
-# signals consolidate. Page files still exist at the legacy paths for safety
-# (Cloudflare _redirects fires before the static file is served).
+# signals consolidate. The legacy page routes have been removed; both bare and
+# trailing-slash requests redirect in one hop to the canonical non-trailing URL.
 /services/custom-crm /services/crm-systems 301
-/services/custom-crm/ /services/crm-systems/ 301
+/services/custom-crm/ /services/crm-systems 301
 /dashboards-and-analytics /services/dashboards-and-analytics 301
-/dashboards-and-analytics/ /services/dashboards-and-analytics/ 301
+/dashboards-and-analytics/ /services/dashboards-and-analytics 301
 /custom-websites /services/custom-websites 301
-/custom-websites/ /services/custom-websites/ 301
+/custom-websites/ /services/custom-websites 301
 
 # Legacy .html URL rules — handles Google-indexed pre-Next.js paths from the old domain
 # Must be specific rules because Cloudflare Pages _redirects cannot strip .html via splat pattern
@@ -232,7 +232,7 @@
 /locations/smith-center-kansas /locations/hays-kansas 301
 /locations/smith-center-kansas/ /locations/hays-kansas 301
 
-# Wildcards — do not count toward Cloudflare Pages 100-rule static limit
+# Wildcards (dynamic rules; Cloudflare Pages allows up to 2,000 static and 100 dynamic rules).
 # Host-level canonicalization is handled in Cloudflare Pages middleware.
 # Pages _redirects only supports path-based rules.
 /agents/* /products/:splat 301

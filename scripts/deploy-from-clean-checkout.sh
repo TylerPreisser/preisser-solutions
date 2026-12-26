@@ -80,6 +80,7 @@ npm run lint
 npx tsc --noEmit
 npm run validate:seo
 [ -f out/index.html ] || { echo "FATAL: build produced no out/index.html; not deploying" >&2; exit 1; }
+[ -s out/404.html ] || { echo "FATAL: build produced no out/404.html (required to keep Cloudflare Pages out of SPA fallback mode); not deploying" >&2; exit 1; }
 CHUNK="$(grep -o '_next/static/chunks/app/page-[a-f0-9]*\.js' out/index.html | head -n1 || true)"
 [ -n "$CHUNK" ] || { echo "FATAL: no app/page chunk found in out/index.html; not deploying" >&2; exit 1; }
 DIRTY="$(git -C "$WT" status --porcelain)"
@@ -114,7 +115,7 @@ echo "ROLLBACK command: $ROLLBACK"
 
 if [ "$DRY" = 1 ]; then
   echo "== DRY RUN: would run: $WRANGLER pages deploy out --project-name $PROJECT --branch main --commit-hash $BUILD_SHA --commit-dirty=false"
-  echo "== DRY RUN: would then fetch $HOST/?cb=<n> until HTTP 200 and the body contains $CHUNK"
+  echo "== DRY RUN: would then fetch $HOST/?cb=<n> until HTTP 200 with $CHUNK, verify live chunk returns HTTP 200 javascript, and verify $HOST/_next/static/chunks/does-not-exist-deploy-probe.js returns HTTP 404 no-store"
   echo "DRY-RUN COMPLETE for $BUILD_SHA: $REFUSALS gate(s) would refuse; nothing was deployed. Rollback: $ROLLBACK"
   exit 0
 fi
@@ -125,15 +126,44 @@ wr pages deploy out --project-name "$PROJECT" --branch main --commit-hash "$BUIL
 
 # ---- prove the LIVE apex serves this build (exit 0 from wrangler proves nothing) -------------------------------------------
 fail() { echo "FAILED: $1" >&2; echo "ROLLBACK: $ROLLBACK" >&2; exit 1; }
+LIVE_READY=0
 for attempt in $(seq 1 12); do
   CODE="$(curl -sS -o "$SCRATCH/live.html" -w '%{http_code}' -H 'Cache-Control: no-cache' "$HOST/?cb=$TS-$attempt" || echo 000)"
   echo "attempt $attempt: HTTP $CODE"
   if [ "$CODE" = "200" ] && grep -qF "$CHUNK" "$SCRATCH/live.html"; then
-    echo "live apex serves $CHUNK"
-    echo "DEPLOYED $BUILD_SHA ($VERSION_TAG) to $HOST; previous deployment $PREV_ID ($PREV_SRC)"
-    echo "ROLLBACK: $ROLLBACK"
-    exit 0
+    LIVE_READY=1
+    break
   fi
   sleep 10
 done
-fail "$HOST did not return 200 with $CHUNK"
+[ "$LIVE_READY" = 1 ] || fail "$HOST did not return 200 with $CHUNK"
+echo "live apex serves $CHUNK"
+
+# Extract a live JS chunk path from the fetched homepage HTML and verify:
+#   (a) the live chunk returns HTTP 200 with a JavaScript content-type, and
+#   (b) a missing chunk returns HTTP 404 with cache-control containing no-store (never cached 200 HTML).
+LIVE_CHUNK="$(grep -o '/_next/static/chunks/[^"'\'' <>]*\.js' "$SCRATCH/live.html" | grep -F "$CHUNK" | head -n1 || true)"
+[ -n "$LIVE_CHUNK" ] || LIVE_CHUNK="$(grep -o '/_next/static/chunks/[^"'\'' <>]*\.js' "$SCRATCH/live.html" | head -n1 || true)"
+[ -n "$LIVE_CHUNK" ] || fail "could not extract a live /_next/static/chunks/*.js path from $HOST HTML"
+LIVE_CHUNK_PATH="${LIVE_CHUNK#/}"
+
+: > "$SCRATCH/chunk.hdr"
+CHUNK_CODE="$(curl -sS -D "$SCRATCH/chunk.hdr" -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "$HOST/$LIVE_CHUNK_PATH" || echo 000)"
+CHUNK_CT="$(tr -d '\r' < "$SCRATCH/chunk.hdr" | grep -i '^content-type:' | head -n1 || true)"
+if [ "$CHUNK_CODE" != "200" ] || ! printf '%s\n' "$CHUNK_CT" | grep -qi 'javascript'; then
+  fail "$HOST/$LIVE_CHUNK_PATH returned HTTP $CHUNK_CODE (${CHUNK_CT:-no content-type}); expected HTTP 200 with javascript content-type"
+fi
+echo "live chunk ok: $HOST/$LIVE_CHUNK_PATH -> HTTP $CHUNK_CODE ($CHUNK_CT)"
+
+PROBE_URL="$HOST/_next/static/chunks/does-not-exist-deploy-probe.js"
+: > "$SCRATCH/probe404.hdr"
+PROBE_CODE="$(curl -sS -D "$SCRATCH/probe404.hdr" -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "$PROBE_URL" || echo 000)"
+PROBE_CC="$(tr -d '\r' < "$SCRATCH/probe404.hdr" | grep -i '^cache-control:' | tr '\n' ' ' | sed 's/ *$//' || true)"
+if [ "$PROBE_CODE" != "404" ] || ! printf '%s\n' "$PROBE_CC" | grep -qi 'no-store'; then
+  fail "$PROBE_URL returned HTTP $PROBE_CODE (${PROBE_CC:-no cache-control}); expected HTTP 404 with cache-control containing no-store"
+fi
+echo "missing-chunk 404 guard ok: $PROBE_URL -> HTTP $PROBE_CODE ($PROBE_CC)"
+
+echo "DEPLOYED $BUILD_SHA ($VERSION_TAG) to $HOST; previous deployment $PREV_ID ($PREV_SRC)"
+echo "ROLLBACK: $ROLLBACK"
+exit 0

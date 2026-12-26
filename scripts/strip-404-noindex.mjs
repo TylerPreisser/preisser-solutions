@@ -44,8 +44,10 @@ async function main() {
     html = await readFile(FILE, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") {
-      console.log("[strip-404-noindex] out/404.html not found (build skipped or different output dir) — nothing to do.");
-      return;
+      console.error(
+        `[strip-404-noindex] ERROR: ${FILE} not found. Without out/404.html, Cloudflare Pages falls back to serving index.html (HTTP 200) for missing assets/chunks.`,
+      );
+      process.exit(1);
     }
     throw err;
   }
