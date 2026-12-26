@@ -69,3 +69,7 @@ graphify-out/
 # Proof Stage gate — Playwright test artifacts and reports (ADR-0016)
 /test-results/
 /playwright-report/
+
+# Python bytecode (guards run with python3 -B, ignore any stray cache)
+__pycache__/
+*.pyc

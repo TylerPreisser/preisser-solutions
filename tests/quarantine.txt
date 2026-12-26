@@ -1,0 +1,10 @@
+# Quarantined tests — checked on every gate by `python3 -B scripts/quarantine.py . check`.
+#
+# Format (one entry per line):
+#   <repo-relative test path> | <YYYY-MM-DD, at most 14 days away> | <why it is parked, and what ends it>
+#
+# Rules:
+# - Maximum 10 files at a time; expiry date at most 14 days out.
+# - Never extend a date: git history is checked and a second date for the same file fails the gate.
+# - Tests of money, access, auth, consent, or privacy (e.g. demo-privacy.probe.mjs) may NEVER be parked.
+# - Parked files are skipped in blocking affected gates and run non-blocking in full/nightly runs.
