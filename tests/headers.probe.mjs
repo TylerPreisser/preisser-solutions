@@ -25,7 +25,10 @@ function check(name, fn) {
   }
 }
 
-check("HSTS present", () => assert.match(get("Strict-Transport-Security") ?? "", /max-age=\d{7,}/));
+check("HSTS matches live apex policy (max-age=31536000)", () => {
+  const h = get("Strict-Transport-Security") ?? "";
+  assert.match(h, /^Strict-Transport-Security:\s*max-age=31536000$/i);
+});
 check("nosniff present", () => assert.match(get("X-Content-Type-Options") ?? "", /nosniff/));
 check("Referrer-Policy present", () => assert.ok(get("Referrer-Policy")));
 check("framing denied to other origins", () =>
@@ -43,6 +46,14 @@ check("CSP allows Cloudflare's injected analytics beacon", () => {
   const dir = (name) => (h.split(";").map((d) => d.trim()).find((d) => d.startsWith(name + " ")) ?? "");
   assert.match(dir("script-src"), /https:\/\/static\.cloudflareinsights\.com(\s|$)/);
   assert.match(dir("connect-src"), /https:\/\/cloudflareinsights\.com(\s|$)/);
+});
+// keeps: bug 2026-12-25 MarCommand must use custom domain, never *.workers.dev in CSP
+check("CSP uses MarCommand custom domain and forbids workers.dev", () => {
+  const h = get("Content-Security-Policy-Report-Only") ?? "";
+  const dir = (name) => (h.split(";").map((d) => d.trim()).find((d) => d.startsWith(name + " ")) ?? "");
+  assert.match(dir("script-src"), /https:\/\/marcommand\.preissersolutions\.com(\s|$)/);
+  assert.match(dir("connect-src"), /https:\/\/marcommand\.preissersolutions\.com(\s|$)/);
+  assert.doesNotMatch(h, /(?:^|[\s/.])workers\.dev\b/i);
 });
 // The home showcase frames five client sites (ADR-0022/0023). Once this CSP is enforced,
 // a missing host blanks that client's Website tab; www and apex both, where a site redirects.

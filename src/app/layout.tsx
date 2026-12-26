@@ -315,7 +315,7 @@ export default function RootLayout({
             it with no code change.
             Contract: docs/phases/INSTALL-CONTRACT-telemetry.md */}
         <Script
-          src="https://marcommand.tylerpreisser.workers.dev/mc.js"
+          src="https://marcommand.preissersolutions.com/mc.js"
           strategy="afterInteractive"
           data-mc-key={process.env.NEXT_PUBLIC_MC_WRITE_KEY ?? "mcw_jHsUyqYDp3pcH4z5d9MdnX_CQYAwTW5V"}
         />
