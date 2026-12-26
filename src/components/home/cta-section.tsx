@@ -23,28 +23,40 @@ export function CtaSection() {
       return;
     }
 
-    import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
-      if (!contentRef.current) return;
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-      gsap.fromTo(
-        children,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
+    import("@/lib/gsap")
+      .then(({ gsap }) => {
+        if (cancelled || !contentRef.current) return;
 
-      return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-    });
+        ctx = gsap.context(() => {
+          if (!contentRef.current) return;
+          const targets = Array.from(contentRef.current.children) as HTMLElement[];
+          gsap.fromTo(
+            targets,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: contentRef.current,
+                start: "top 85%",
+                once: true,
+              },
+            }
+          );
+        }, contentRef);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   return (

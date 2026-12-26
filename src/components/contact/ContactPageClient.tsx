@@ -43,7 +43,54 @@ const NEED_OPTIONS = [
   "New website or redesign",
   "Local SEO / AI search visibility",
   "Something else, or not sure yet",
+] as const;
+
+type NeedOption = (typeof NEED_OPTIONS)[number];
+
+const FALLBACK_NEED: NeedOption = "Something else, or not sure yet";
+
+const NEED_KEYWORD_RULES: ReadonlyArray<{ pattern: RegExp; option: NeedOption }> = [
+  {
+    pattern: /\b(seo|search|visibility|ads)\b/i,
+    option: "Local SEO / AI search visibility",
+  },
+  {
+    pattern: /\b(software|dashboards?|databases?|portals?|web\s+apps?|web\s+applications?)\b/i,
+    option: "Custom business software (dashboard, database, portal)",
+  },
+  {
+    pattern: /\b(automation|workflows?|pipelines?)\b/i,
+    option: "Business automation",
+  },
+  {
+    pattern: /\b(ai|agents?|llms?)\b/i,
+    option: "AI integration",
+  },
+  {
+    pattern: /\bintegrations?\b/i,
+    option: "Business automation",
+  },
+  {
+    pattern: /\b(websites?|redesigns?|sites?)\b/i,
+    option: "New website or redesign",
+  },
 ];
+
+function resolveInterestNeed(raw: string): NeedOption | "" {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+
+  const normalized = trimmed.toLowerCase();
+  const exact = NEED_OPTIONS.find((option) => option.toLowerCase() === normalized);
+  if (exact) return exact;
+
+  const searchable = trimmed.replace(/[_-]+/g, " ");
+  for (const rule of NEED_KEYWORD_RULES) {
+    if (rule.pattern.test(searchable)) return rule.option;
+  }
+
+  return FALLBACK_NEED;
+}
 
 const TIMELINE_OPTIONS = [
   "Just exploring",
@@ -76,6 +123,13 @@ const initialForm: FormState = {
 // earns "required" if we cannot write a useful reply without it.
 type RequiredField = "name" | "email" | "need" | "details";
 
+const REQUIRED_FIELDS: readonly RequiredField[] = [
+  "name",
+  "email",
+  "need",
+  "details",
+];
+
 type Errors = Partial<Record<RequiredField, string>>;
 
 /** How the enquiry actually left — or "idle", meaning it has not. */
@@ -83,6 +137,34 @@ type Delivery = "idle" | "sent" | "mailto";
 
 /** Minimum plausible human fill time, measured from FIRST INTERACTION. */
 const MIN_FILL_MS = 3000;
+
+/** Client-side cap on waiting for POST /api/contact before falling back to mailto. */
+const CONTACT_TIMEOUT_MS = 12_000;
+
+/** Cap query-prefilled details to match the server's field limit. */
+const MAX_PREFILL_DETAILS = 5000;
+
+function isRequiredField(value: unknown): value is RequiredField {
+  return (
+    typeof value === "string" &&
+    (REQUIRED_FIELDS as readonly string[]).includes(value)
+  );
+}
+
+function serverFieldError(field: RequiredField, form: FormState): string {
+  switch (field) {
+    case "name":
+      return "Please enter your name.";
+    case "email":
+      return !form.email.trim()
+        ? "Please enter your email so we can reply."
+        : "That doesn't look like a valid email address.";
+    case "need":
+      return "Please pick the closest option.";
+    case "details":
+      return "Please tell us a little about the project.";
+  }
+}
 
 // Deliberately permissive: something@something.something. Strict RFC-5322
 // matching rejects addresses that are actually valid and deliverable, which
@@ -147,6 +229,26 @@ export function ContactPageClient() {
   const formRef = useRef<HTMLDivElement>(null);
   const faqRef = useRef<HTMLDivElement>(null);
 
+  // Prefill area of interest and project details from ?interest= and ?message=
+  // query parameters (e.g. public/agent-tools.js handoff links). Runs in an
+  // effect so static-export SSR HTML matches initial hydration cleanly.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const prefillNeed = resolveInterestNeed(params.get("interest") ?? "");
+    const rawMessage = params.get("message")?.trim() ?? "";
+    const prefillDetails = rawMessage
+      ? rawMessage.slice(0, MAX_PREFILL_DETAILS)
+      : "";
+
+    if (!prefillNeed && !prefillDetails) return;
+
+    setForm((prev) => ({
+      ...prev,
+      need: prev.need || prefillNeed,
+      details: prev.details || prefillDetails,
+    }));
+  }, []);
+
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -154,66 +256,80 @@ export function ContactPageClient() {
 
     if (prefersReduced) return;
 
-    import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
-      // Hero — stagger children in on mount
-      if (heroRef.current) {
-        const children = Array.from(heroRef.current.children) as HTMLElement[];
-        gsap.fromTo(
-          children,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            stagger: 0.1,
-            ease: "power2.out",
-            delay: 0.15,
-          }
-        );
-      }
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-      // Form area
-      if (formRef.current) {
-        gsap.fromTo(
-          formRef.current,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: formRef.current,
-              start: "top 86%",
-              once: true,
-            },
-          }
-        );
-      }
+    import("@/lib/gsap")
+      .then(({ gsap }) => {
+        if (cancelled) return;
 
-      // FAQ items
-      if (faqRef.current) {
-        const items = Array.from(faqRef.current.querySelectorAll(".ps-contact-faq__item")) as HTMLElement[];
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            stagger: 0.07,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: faqRef.current,
-              start: "top 88%",
-              once: true,
-            },
+        ctx = gsap.context(() => {
+          // Hero - stagger children in on mount
+          if (heroRef.current) {
+            const children = Array.from(heroRef.current.children) as HTMLElement[];
+            gsap.fromTo(
+              children,
+              { opacity: 0, y: 24 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                stagger: 0.1,
+                ease: "power2.out",
+                delay: 0.15,
+              }
+            );
           }
-        );
-      }
 
-      return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-    });
+          // Form area
+          if (formRef.current) {
+            gsap.fromTo(
+              formRef.current,
+              { opacity: 0, y: 28 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: formRef.current,
+                  start: "top 86%",
+                  once: true,
+                },
+              }
+            );
+          }
+
+          // FAQ items
+          if (faqRef.current) {
+            const items = Array.from(
+              faqRef.current.querySelectorAll(".ps-contact-faq__item")
+            ) as HTMLElement[];
+            gsap.fromTo(
+              items,
+              { opacity: 0, y: 14 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                stagger: 0.07,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: faqRef.current,
+                  start: "top 88%",
+                  once: true,
+                },
+              }
+            );
+          }
+        });
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   const handleChange = (
@@ -251,8 +367,7 @@ export function ContactPageClient() {
     const found = validate(form);
     if (Object.keys(found).length > 0) {
       setErrors(found);
-      const order: RequiredField[] = ["name", "email", "need", "details"];
-      const first = order.find((field) => field in found);
+      const first = REQUIRED_FIELDS.find((field) => field in found);
       if (first) {
         document.getElementById(`contact-${first}`)?.focus();
       }
@@ -284,6 +399,7 @@ export function ContactPageClient() {
       return;
     }
 
+    setErrors({});
     setFormError(null);
     setSubmitting(true);
 
@@ -292,30 +408,80 @@ export function ContactPageClient() {
     // fails for anyone reading webmail in a browser with no registered mail
     // handler — they see nothing happen and we never learn they tried.
     //
-    // It survives as the fallback: if the endpoint is unreachable or misbehaves
-    // we hand off to the mail client rather than lose the enquiry, and the
-    // success screen tells the visitor which of the two just happened.
+    // It survives strictly for 5xx/network/timeout outages: HTTP 400 and 413
+    // are input problems the visitor can fix right on the form, so those stay
+    // inline without hiding the form or launching `mailto:`.
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      CONTACT_TIMEOUT_MS
+    );
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...form, website: honeypot }),
+        signal: controller.signal,
       });
 
-      if (!response.ok) throw new Error(`contact endpoint returned ${response.status}`);
+      if (response.status === 400 || response.status === 413) {
+        let payload: { error?: unknown; fields?: unknown } | null = null;
+        try {
+          const parsed: unknown = await response.json();
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            payload = parsed as { error?: unknown; fields?: unknown };
+          }
+        } catch {
+          payload = null;
+        }
+
+        const serverErrors: Errors = {};
+        const rawFields = payload?.fields;
+        if (Array.isArray(rawFields)) {
+          for (const rawField of rawFields) {
+            if (isRequiredField(rawField)) {
+              serverErrors[rawField] = serverFieldError(rawField, form);
+            }
+          }
+        }
+
+        setErrors(serverErrors);
+        const first = REQUIRED_FIELDS.find((field) => field in serverErrors);
+        if (first) {
+          document.getElementById(`contact-${first}`)?.focus();
+        }
+
+        const rawError = payload?.error;
+        const serverMessage =
+          typeof rawError === "string" ? rawError.trim() : "";
+        const message =
+          serverMessage ||
+          (response.status === 413
+            ? "Your message is too large to send through the form. Please shorten it and try again."
+            : "Please check the highlighted fields and try again.");
+        setFormError(message);
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`contact endpoint returned ${response.status}`);
+      }
 
       setDelivery("sent");
       setSubmitted(true);
     } catch (error) {
-      // The endpoint is unreachable or errored. Hand off to the mail client so
-      // the enquiry is not lost, and say so honestly — the success screen shows
-      // the "Ready to send" copy, never "Message sent", because at this point
-      // nothing has reached us and the visitor still has to press send.
+      // The endpoint is unreachable, timed out, or returned a server error.
+      // Hand off to the mail client so the enquiry is not lost, and say so
+      // honestly: the success screen shows the "Ready to send" copy, never
+      // "Message sent", because at this point nothing has reached us and the
+      // visitor still has to press send.
       console.error("[contact] falling back to mailto", error);
       setDelivery("mailto");
       setSubmitted(true);
       window.location.href = buildMailto();
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };

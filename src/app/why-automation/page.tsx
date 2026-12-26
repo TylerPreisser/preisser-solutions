@@ -30,54 +30,67 @@ const iconColors = [
 const benefitNumbers = ["01", "02", "03", "04", "05", "06", "07", "08", "09"];
 
 export default function WhyAutomationPage() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.children,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "power2.out",
-            delay: 0.2,
-          }
-        );
-      }
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-      if (gridRef.current) {
-        const cards = gridRef.current.querySelectorAll<HTMLElement>(".ps-why-card");
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 85%",
-              once: true,
-            },
-          }
-        );
-      }
+    import("@/lib/gsap")
+      .then(({ gsap }) => {
+        if (cancelled) return;
 
-      return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-    });
+        ctx = gsap.context(() => {
+          if (heroRef.current) {
+            gsap.fromTo(
+              heroRef.current.children,
+              { opacity: 0, y: 28 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: "power2.out",
+                delay: 0.2,
+              }
+            );
+          }
+
+          if (gridRef.current) {
+            const cards = gridRef.current.querySelectorAll<HTMLElement>(".ps-why-card");
+            gsap.fromTo(
+              cards,
+              { opacity: 0, y: 28 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: gridRef.current,
+                  start: "top 85%",
+                  once: true,
+                },
+              }
+            );
+          }
+        }, rootRef);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   return (
-    <div className="ps-page-wrapper">
+    <div className="ps-page-wrapper" ref={rootRef}>
       {/* Home > Why Automate Your Business? — name matches the H1 below. */}
       <JsonLd data={breadcrumbSchema} />
       {/* Page hero */}
