@@ -13,7 +13,12 @@ export const product: ProductData = {
     "Reads every email and phone call, remembers everything, answers anything.",
   category: "Sales & Customer Service",
   status: "deployable",
-  industries: ["B2B services", "Professional services", "Consulting", "Executive productivity"],
+  industries: [
+    "B2B services",
+    "Professional services",
+    "Consulting",
+    "Executive productivity",
+  ],
 
   h1: "Every email and phone call read, remembered, and ready to answer.",
   subheadline:
@@ -120,6 +125,12 @@ export const product: ProductData = {
     "Chat interface for memory retrieval",
   ],
   linkedCaseStudySlug: "ai-email-digest",
+  linkedCaseStudy: {
+    slug: "ai-email-digest",
+    title: "AI Email Digest: One Morning Briefing, Every Decision Ready",
+    oneLine: "Daily briefing of every important email, summarized and prioritized",
+    metric: "1",
+  },
   relatedSlugs: [
     "business-triage-agent",
     "business-forecast-agent",
@@ -130,6 +141,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions configures the AI Digital Receptionist for your inbox, your call stack, and your auto-response rules. The first conversation covers your current volume and what's slipping through.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=ai-digital-receptionist",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+AI+Digital+Receptionist",
   },
 };

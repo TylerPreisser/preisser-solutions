@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/omaha-nebraska-web-design
- * Omaha, NE — Douglas County. Border-state market.
+ * Omaha, NE: Douglas County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "omaha-nebraska-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Custom web design, web applications, and AI automation for Omaha's finance, insurance, agriculture, and technology markets: delivered remotely by a Kansas-based firm.",
     answerParagraph:
-      "Preisser Solutions is a Kansas-based custom software firm serving Omaha, Nebraska businesses remotely, with on-site travel for material engagements. Omaha is a Douglas County metro of approximately 480,000, anchored by finance and insurance (Berkshire Hathaway, Union Pacific headquarters), telecommunications, agriculture, and healthcare. A written proposal with your monthly price, full code ownership at launch.",
+      "Preisser Solutions is a Kansas-based custom software firm serving Omaha, Nebraska businesses remotely, with on-site travel for material engagements. Omaha is a Douglas County metro of approximately 480,000, anchored by finance, insurance, rail and logistics, telecommunications, agriculture, and healthcare. A written proposal with your monthly price, full code ownership at launch.",
   },
 
   nearbyAreas: [

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/garden-city-kansas-seo
- * Garden City, KS — Finney County. SEO intent variant.
+ * Garden City, KS: Finney County. SEO intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "garden-city-kansas-seo",

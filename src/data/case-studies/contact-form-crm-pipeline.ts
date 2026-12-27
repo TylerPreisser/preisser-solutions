@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #20 — Contact Form → CRM → AI Pipeline.
+// Canonical project #20 -- Contact Form → CRM → AI Pipeline.
 // Internal lead pipeline automation pattern. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "contact-form-crm-pipeline",

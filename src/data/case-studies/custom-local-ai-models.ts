@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #18 — Custom Local AI Models.
+// Canonical project #18 -- Custom Local AI Models.
 // Capability demonstration. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "custom-local-ai-models",

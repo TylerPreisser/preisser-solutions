@@ -2,48 +2,31 @@
   "name": "preisser-solutions",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.18.0"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/build-next.mjs && node scripts/strip-404-noindex.mjs && node scripts/generate-sitemap.mjs",
-    "start": "next start",
-    "lint": "eslint . --max-warnings=0",
-    "test": "npm run test:unit",
-    "test:unit": "node tests/middleware.probe.mjs && node tests/contact.probe.mjs && node tests/headers.probe.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/how-we-work-motion.probe.mjs",
-    "test:e2e": "node tests/how-we-work.probe.mjs && node tests/marcommand-card.probe.mjs && node tests/cta-blend.probe.mjs",
-    "preview": "npx serve out",
-    "indexnow": "node scripts/indexnow-ping.mjs",
-    "strip-404-noindex": "node scripts/strip-404-noindex.mjs",
-    "validate:seo": "node scripts/validate-seo.mjs",
-    "test:privacy": "node tests/demo-privacy.probe.mjs",
-    "test:privacy:self": "node tests/demo-privacy.probe.mjs --self-test",
-    "test:stage": "playwright test --config playwright.config.ts"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/generate-artifacts.mjs",
+    "preview": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "regression": "node regression/run.mjs",
+    "test:privacy": "node tests/demo-privacy.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.0.0",
+    "@astrojs/react": "^4.3.0",
+    "astro": "^5.12.0",
     "gsap": "^3.12.7",
-    "next": "^15.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@cloudflare/workers-types": "^4.20250927.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "playwright": "^1.62.1",
-    "@tailwindcss/postcss": "^4.0.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^15.3.0",
-    "postcss": "^8.5.0",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.0"
-  },
-  "overrides": {
-    "next": {
-      "postcss": "^8.5.23"
-    }
+    "typescript": "^5.8.3",
+    "wrangler": "^4.53.0"
   }
 }

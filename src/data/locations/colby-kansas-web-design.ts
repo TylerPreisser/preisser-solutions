@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/colby-kansas-web-design
- * Colby, KS — Thomas County. Far western Kansas.
+ * Colby, KS: Thomas County. Far western Kansas.
  */
 export const locationData: LocationPageData = {
   slug: "colby-kansas-web-design",

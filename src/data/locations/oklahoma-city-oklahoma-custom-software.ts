@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/oklahoma-city-oklahoma-custom-software
- * Oklahoma City, OK — Oklahoma County. Border-state market.
+ * Oklahoma City, OK: Oklahoma County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "oklahoma-city-oklahoma-custom-software",

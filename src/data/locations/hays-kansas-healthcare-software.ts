@@ -4,7 +4,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-healthcare-software
- * Hays, KS — Ellis County. Healthcare software industry × city combination.
+ * Hays, KS: Ellis County. Healthcare software industry × city combination.
  */
 
 const HEALTHCARE_SERVICE_CARDS: LocationServiceCard[] = [
@@ -70,7 +70,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Operations dashboards, workflow automation, patient communication tools, and websites for healthcare providers in Hays and the surrounding western Kansas region.",
     answerParagraph:
-      "Preisser Solutions builds custom software for healthcare providers in Hays, Kansas: HaysMed (Hays Medical Center) is the regional hospital, and a significant number of specialist clinics, dental practices, mental health providers, and home health agencies serve Ellis County and the surrounding region. Services include operations dashboards, workflow automation, patient intake tools, and local SEO for patient acquisition. All builds follow HIPAA-conscious development practices.",
+      "Preisser Solutions builds custom software for healthcare providers in Hays, Kansas, where the regional hospital corridor alongside specialist clinics, dental practices, mental health providers, and home health agencies serves Ellis County and western Kansas. Services include operations dashboards, workflow automation, patient intake tools, and local SEO for patient acquisition. All builds follow HIPAA-conscious development practices.",
   },
 
   nearbyAreas: [
@@ -88,7 +88,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Hays is the healthcare hub for western Kansas: HaysMed serves a 25-county regional catchment. We are local to this market.",
+    "Hays is the healthcare hub for western Kansas, serving a 25-county regional catchment. We are local to this market.",
     "HIPAA-conscious development practices are built into every patient-facing deliverable, not added as an afterthought.",
     "Custom code with full ownership at launch. No recurring SaaS platform fees for patient-facing tools.",
   ],

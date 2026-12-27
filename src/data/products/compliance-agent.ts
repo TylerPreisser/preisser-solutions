@@ -122,6 +122,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds compliance agents trained on your regulatory framework and internal policy. The first conversation covers your industry, your jurisdiction, and what currently passes through without a review layer.",
     buttonLabel: "Scope this for my operation",
-    buttonHref: "/contact?product=compliance-agent",
+    buttonHref:
+      "/contact?interest=Business+automation&message=Interested+in+Compliance+Agent",
   },
 };

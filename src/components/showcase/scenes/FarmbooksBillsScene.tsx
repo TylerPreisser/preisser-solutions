@@ -1,7 +1,5 @@
-"use client";
-/* eslint-disable @next/next/no-img-element -- static export: the bill is one pre-rendered raster drawn at display size (spec §6.1); next/image has no optimizer here. */
-
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import type { FluidSceneProps } from "@/types/showcase";
 import {
   BILL,
   BILL_IMG,
@@ -18,33 +16,6 @@ import {
   type BillRegion,
   type BillsStepId,
 } from "@/data/showcase/scenes/farmbooks-bills";
-import "./farmbooks-bills.css";
-
-/**
- * FarmBooks "Bills" (design-spec-r2 §6.1, ADR-0028): a coded recreation of one supplier bill going
- * through the real app, in six steps: Snaps, Reads, Sorts, Splits, Books, Sums up. Same shape as HG's
- * vendor scene: the document is a raster (rendered once by scripts/farmbooks-bill/render.mjs with
- * shipped fonts, so every engine draws it the same), the meaning is real text beside it, and a step
- * bar with pause sits under it.
- *
- * A fluid scene: it lays itself out for the window's stage from its measured size (desk: bill left,
- * the app's panel right; phone: bill on top, panel under it) and is never scaled as a picture. Motion
- * is on small elements only (scan line, region boxes, chips, bars, one thumbnail); the bill is one
- * <img> at display size with no transform or filter.
- *
- * Every element is in the DOM in every step (the privacy probe reads all of it); a cue switches it on
- * and CSS moves it. Jumping to a step shows that step's end state. Reduced motion, and the frame before
- * the tab is active, is the Splits end state; the step buttons still show every other step's end state.
- */
-export interface FarmbooksBillsSceneProps {
-  variant: "desk" | "phone";
-  /** The beat's tab is on screen: the story restarts from the top each time this turns true. */
-  active: boolean;
-  reduced: boolean;
-  onCaption?: (line: string) => void;
-  /** The visitor took the controls: the window stops moving to the next tab. */
-  onHold?: () => void;
-}
 
 const N = BILLS_STEPS.length;
 const IDX = Object.fromEntries(BILLS_STEPS.map((s, k) => [s.id, k])) as Record<BillsStepId, number>;
@@ -52,13 +23,10 @@ const endOf = (k: number) => BILLS_STEPS[k].ms;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const ASPECT = BILL_IMG.w / BILL_IMG.h;
 
-/* ── The clock ─────────────────────────────────────────────────────────── */
-
 interface Clock {
   i: number;
   t: number;
   playing: boolean;
-  /** Bumped by every jump, so the clock restarts from the new place. */
   seq: number;
 }
 const STILL = { i: BILLS_STILL_STEP, t: endOf(BILLS_STILL_STEP), playing: false };
@@ -117,13 +85,13 @@ function useClock(active: boolean, reduced: boolean) {
   return { ...s, go, toggle };
 }
 
-/** Measured content box of an element (0 until mounted). */
 function useBox(ref: RefObject<HTMLElement | null>) {
   const [box, setBox] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const read = () => setBox((b) => (b.w === el.clientWidth && b.h === el.clientHeight ? b : { w: el.clientWidth, h: el.clientHeight }));
+    const read = () =>
+      setBox((b) => (b.w === el.clientWidth && b.h === el.clientHeight ? b : { w: el.clientWidth, h: el.clientHeight }));
     read();
     const ro = new ResizeObserver(read);
     ro.observe(el);
@@ -132,30 +100,22 @@ function useBox(ref: RefObject<HTMLElement | null>) {
   return box;
 }
 
-/* ── Layout (px from the measured stage; spec §2.2 numbers, adapted) ───── */
-
 interface Geo {
   phone: boolean;
-  /** Bill box. */
   bx: number;
   by: number;
   bw: number;
   bh: number;
-  /** Right column (desk) or the panel under the bill (phone). */
   sx: number;
   sy: number;
   sw: number;
-  /** Panel top once the bill has folded to a strip (phone, Sorts onward). */
   sy2: number;
-  /** Drawn phone over the bill (desk, Snaps). */
   px: number;
   py: number;
   pw: number;
   ph: number;
   tight: boolean;
-  /** Phone stage under 360 wide (a 320 or 360 phone): KPIs stack, the read card tightens. */
   narrow: boolean;
-  /** Phone stage under 460 tall (320x568 to 393x659): the summary goes compact. */
   short: boolean;
 }
 
@@ -193,7 +153,6 @@ function layout(phone: boolean, W: number, H: number): Geo {
       short: false,
     };
   }
-  // Phone: the bill on top, centred, leaving the panel under it ~370 px for the read card and four lines.
   const bh = clamp(Math.round(h - 380), 150, 300);
   const bw = Math.min(w - 64, Math.round(bh * ASPECT));
   const realH = Math.round(bw / ASPECT);
@@ -224,9 +183,7 @@ const pct = (r: BillRegion) => ({
   height: `${(r[3] / BILL_IMG.h) * 100}%`,
 });
 
-/* ── The scene ─────────────────────────────────────────────────────────── */
-
-export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHold }: FarmbooksBillsSceneProps) {
+export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHold }: FluidSceneProps) {
   const clock = useClock(active, reduced);
   const { i, t, playing } = clock;
   const step = BILLS_STEPS[i];
@@ -243,9 +200,7 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
   const box = useBox(stageRef);
   const g = layout(phone, box.w, box.h);
 
-  /** Has the story reached `ms` into step `id`? (Sticky: every later step counts as past it.) */
   const at = (id: BillsStepId, ms = 0) => i > IDX[id] || (i === IDX[id] && t >= ms);
-  /** A cue that is "current": reached, and less than `hold` ms ago, in this very step. */
   const fresh = (id: BillsStepId, ms: number, hold = 900) => i === IDX[id] && t >= ms && t < ms + hold && !reduced;
 
   const hold = () => onHold?.();
@@ -254,11 +209,14 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
   const docOn = !filed && !sums;
   const folded = phone && at("sorts");
 
-  // The region box on the bill: only the current one is ever drawn (the latest cue wins).
   const RD = CUES.reads;
   const matched = LINES.map((l, k) => ({ l, k })).filter(({ l }) => !l.split);
   const candidates: { on: boolean; r: BillRegion; tone: "read" | "ok" | "warn" }[] = [
-    ...READ_FIELDS.map((f, k) => ({ on: fresh("reads", [RD.vendor, RD.invoice, RD.date, RD.total][k], 520), r: BILL_REGIONS[f.region], tone: "read" as const })),
+    ...READ_FIELDS.map((f, k) => ({
+      on: fresh("reads", [RD.vendor, RD.invoice, RD.date, RD.total][k], 520),
+      r: BILL_REGIONS[f.region],
+      tone: "read" as const,
+    })),
     ...LINES.map((l, k) => ({ on: fresh("reads", RD.line0 + k * RD.lineEvery, 520), r: BILL_REGIONS[l.region], tone: "read" as const })),
     ...LINES.map((l, k) => ({ on: fresh("sorts", CUES.sorts.first + k * CUES.sorts.every, 640), r: BILL_REGIONS[l.region], tone: "ok" as const })),
     ...matched.map(({ l }, j) => ({
@@ -271,8 +229,6 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
   ];
   const region = candidates.filter((c) => c.on).pop() ?? null;
 
-  // What just changed, so a short stage can bring it into view (critic r2 B1: on a 320x568 phone the Split
-  // panel fell below the step bar). Only the panel scrolls, never the page.
   const linesOn = LINES.filter((_, k) => at("reads", RD.line0 + k * RD.lineEvery)).length;
   const sortedOn = LINES.filter((_, k) => at("sorts", CUES.sorts.first + k * CUES.sorts.every)).length;
   const fieldsOn = matched.filter((_, j) => at("splits", CUES.splits.field0 + j * CUES.splits.fieldEvery)).length;
@@ -281,9 +237,8 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
   else if (i === IDX.sorts) sideFocus = `line${Math.max(0, sortedOn - 1)}`;
   else if (i === IDX.splits) sideFocus = at("splits", CUES.splits.flag) ? "split" : `line${matched[Math.max(0, fieldsOn - 1)].k}`;
   else if (i === IDX.books && !filed) sideFocus = "verdict";
+
   const C2 = CUES.sums;
-  // A short phone cannot show the whole summary: it walks the cards as they fill, then rests on the top
-  // (Total spent), which is also the frame a step jump or reduced motion shows.
   const glanceFocus = !sums ? null : t >= C2.rest ? "top" : t >= C2.acres ? "acres" : t >= C2.cats ? "cats" : "kpis";
   const smooth = playing && !reduced;
   const sideRef = useRef<HTMLElement>(null);
@@ -305,12 +260,21 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
     "--fbb-ph": `${g.ph}px`,
   } as CSSProperties;
 
-  const cls = ["fbb", `fbb--${variant}`, reduced ? "is-still" : "", g.tight ? "is-tight" : "", g.narrow ? "is-narrow" : "", g.short ? "is-short" : "", playing ? "is-playing" : ""].filter(Boolean).join(" ");
+  const cls = [
+    "fbb",
+    `fbb--${variant}`,
+    reduced ? "is-still" : "",
+    g.tight ? "is-tight" : "",
+    g.narrow ? "is-narrow" : "",
+    g.short ? "is-short" : "",
+    playing ? "is-playing" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={cls} data-scene="farmbooks-bills" data-step={step.id} style={vars}>
       <div className="fbb-stage" ref={stageRef}>
-        {/* The bill: one raster at display size. Behind the drawn phone in Snaps (desk), dimmed. */}
         <div className={`fbb-doc${docOn && !folded ? " is-on" : ""}${i === 0 && !phone ? " is-behind" : ""}${phone && i === 0 ? " is-cam" : ""}`}>
           <img
             className="fbb-doc__img"
@@ -325,7 +289,6 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
           {phone ? <Viewfinder on={i === 0} at={at} phone /> : null}
         </div>
 
-        {/* Desk, Snaps: a drawn phone over the paper, its camera framing the whole bill. */}
         {!phone ? (
           <div className={`fbb-phone${i === 0 ? " is-on" : ""}`} aria-hidden={i !== 0 || undefined}>
             <div className="fbb-phone__screen">
@@ -334,7 +297,6 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
           </div>
         ) : null}
 
-        {/* Snaps, the app's side: where a bill comes in. */}
         <section className={`fbb-add${i === 0 ? " is-on" : ""}`} aria-hidden={i !== 0 || undefined}>
           <p className="fbb-kicker">Add a bill</p>
           <p className="fbb-title">Snap it, or drop it in</p>
@@ -348,20 +310,18 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
           </div>
         </section>
 
-        {/* Phone, Sorts onward: the bill folds to a strip so the lines get the room. */}
         {phone ? (
           <div className={`fbb-strip${folded && docOn ? " is-on" : ""}`} aria-hidden="true">
             <img src={BILL_IMG.thumb} alt="" width={30} height={34} />
             <span>
               <b>{BILL.vendor}</b>
               <span>
-                #{BILL.invoice} · {BILL.date} · {money(BILL.totalCents)}
+                #{BILL.invoice} {"\u00b7"} {BILL.date} {"\u00b7"} {money(BILL.totalCents)}
               </span>
             </span>
           </div>
         ) : null}
 
-        {/* Reads, Sorts, Splits, Books: the app's panel for this bill. */}
         <section
           ref={sideRef}
           className={`fbb-side${at("reads") && docOn ? " is-on" : ""}${i === IDX.reads ? " is-reading" : ""}`}
@@ -372,7 +332,7 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
             <>
               <p className={`fbb-title fbb-pop${at("reads", RD.vendor) ? " is-on" : ""}`}>{BILL.vendor}</p>
               <p className={`fbb-sub fbb-pop${at("sorts") ? " is-on" : ""}`}>
-                Invoice {BILL.invoice} · {BILL.date} · {money(BILL.totalCents)}
+                Invoice {BILL.invoice} {"\u00b7"} {BILL.date} {"\u00b7"} {money(BILL.totalCents)}
               </p>
             </>
           )}
@@ -392,16 +352,22 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
               const fieldAt = CUES.splits.field0 + j * CUES.splits.fieldEvery;
               const S = CUES.splits;
               return (
-                <li key={l.region} data-fbb-focus={l.split && at("splits", S.flag) ? "split" : `line${k}`} className={`fbb-line fbb-pop${at("reads", RD.line0 + k * RD.lineEvery) ? " is-on" : ""}`}>
+                <li
+                  key={l.region}
+                  data-fbb-focus={l.split && at("splits", S.flag) ? "split" : `line${k}`}
+                  className={`fbb-line fbb-pop${at("reads", RD.line0 + k * RD.lineEvery) ? " is-on" : ""}`}
+                >
                   <span className="fbb-line__printed">{l.printed}</span>
                   <span className="fbb-line__plain">{l.plain}</span>
                   <span className="fbb-line__amt">{l.amount}</span>
                   <span className="fbb-line__chips">
-                    <span className={`fbb-chip fbb-chip--cat fbb-pop${at("sorts", CUES.sorts.first + k * CUES.sorts.every) ? " is-on" : ""}`}>{l.category}</span>
+                    <span className={`fbb-chip fbb-chip--cat fbb-pop${at("sorts", CUES.sorts.first + k * CUES.sorts.every) ? " is-on" : ""}`}>
+                      {l.category}
+                    </span>
                     {l.split ? (
                       <span className={`fbb-chip fbb-pop${at("splits", S.flag) ? " is-on" : ""} ${at("splits", S.tie) ? "fbb-chip--ok" : "fbb-chip--warn"}`}>
                         <Icon name={at("splits", S.tie) ? "split" : "flag"} />
-                        {at("splits", S.tie) ? `Split · ${SPLIT.rows.length} fields` : "No field on the bill"}
+                        {at("splits", S.tie) ? `Split \u00b7 ${SPLIT.rows.length} fields` : "No field on the bill"}
                       </span>
                     ) : (
                       <span className={`fbb-chip fbb-chip--field fbb-pop${at("splits", fieldAt) ? " is-on" : ""}`}>
@@ -443,7 +409,6 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
           </p>
         </section>
 
-        {/* Books: filed into the bills list. */}
         <section className={`fbb-booked${filed && !sums ? " is-on" : ""}`} aria-hidden={!(filed && !sums) || undefined}>
           <p className="fbb-kicker">Bills</p>
           <p className="fbb-title">In the books</p>
@@ -456,21 +421,18 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
               first
               thumbOn={at("books", CUES.books.booked) || reduced || phone}
               vendor={BILL.vendor}
-              sub={`Invoice ${BILL.invoice} · ${BILL.date.replace(/, \d{4}$/, "")} · ${LINES.length} lines`}
+              sub={`Invoice ${BILL.invoice} \u00b7 ${BILL.date.replace(/, \d{4}$/, "")} \u00b7 ${LINES.length} lines`}
               amount={money(BILL.totalCents)}
               pulse={fresh("books", CUES.books.booked, 900)}
             />
             {RECENT_BILLS.map((b) => (
-              <BillRow key={b.vendor + b.date} vendor={b.vendor} sub={`${b.date} · ${b.category}`} amount={money(b.cents)} />
+              <BillRow key={b.vendor + b.date} vendor={b.vendor} sub={`${b.date} \u00b7 ${b.category}`} amount={money(b.cents)} />
             ))}
           </ul>
         </section>
 
-        {/* Sums up: the Exports "At a Glance". */}
         <Glance ref={glanceRef} on={sums} counting={i === IDX.sums && playing && !reduced} t={i === IDX.sums ? t : endOf(IDX.sums)} phone={phone} />
 
-        {/* Desk only: on a phone the bill has already folded away, so the thumbnail would fly from nowhere
-            across the list's heading (critic r2 B3); there the row's own thumbnail fades in with the list. */}
         {phone ? null : <Flight stage={stageRef} go={i === IDX.books && t >= CUES.books.fly && t < CUES.books.booked + 200 && !reduced} />}
       </div>
 
@@ -522,11 +484,6 @@ export function FarmbooksBillsScene({ variant, active, reduced, onCaption, onHol
   );
 }
 
-/**
- * Keeps `key`'s element (`[data-fbb-focus=key]`) in view inside a panel that is shorter than its content
- * (short phones, short windows): scrolls the PANEL only, by the least amount, never the page. "top" resets it.
- * Re-measures once after the Split panel's 280 ms opening.
- */
 function useFollow(ref: RefObject<HTMLElement | null>, key: string | null, smooth: boolean, h: number, w: number) {
   useLayoutEffect(() => {
     const box = ref.current;
@@ -543,12 +500,7 @@ function useFollow(ref: RefObject<HTMLElement | null>, key: string | null, smoot
         next = box.scrollTop;
         if (bottom > next + box.clientHeight - 6) next = bottom - box.clientHeight + 6;
         if (top < next + 4) next = Math.max(0, top - 4);
-        // Rest on a row boundary so no line is sliced by the panel's top edge: the first row top at or
-        // past the needed offset that still shows the whole target.
-        // Only boundaries the panel can actually reach count, or the clamp below would undo the snap.
         const max = box.scrollHeight - box.clientHeight;
-        // A boundary sits a little above a row, but never above the end of whatever comes before it, so the
-        // previous element (the kicker over the read card) is never left as a sliver at the top edge.
         const edgeOf = (e: Element) => {
           const at = e.getBoundingClientRect().top - b.top + box.scrollTop;
           const prev = e.previousElementSibling;
@@ -569,24 +521,18 @@ function useFollow(ref: RefObject<HTMLElement | null>, key: string | null, smoot
     const more = () => box.classList.toggle("is-more", box.scrollTop + box.clientHeight < box.scrollHeight - 2);
     run(smooth);
     more();
-    const t = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
       run(smooth);
       more();
     }, 340);
     box.addEventListener("scroll", more, { passive: true });
     return () => {
-      window.clearTimeout(t);
+      window.clearTimeout(timer);
       box.removeEventListener("scroll", more);
     };
   }, [ref, key, smooth, h, w]);
 }
 
-/* ── Pieces ────────────────────────────────────────────────────────────── */
-
-/**
- * The phone camera's capture gate (FarmBooks web/components/add-bill.tsx): the shutter waits until
- * lighting, framing and focus pass, then auto-captures; the shot tucks into the tray; "Upload 1 invoice?".
- */
 function Viewfinder({ on, at, phone }: { on: boolean; at: (id: BillsStepId, ms?: number) => boolean; phone?: boolean }) {
   const C = CUES.snaps;
   const checks = [
@@ -629,7 +575,21 @@ function Viewfinder({ on, at, phone }: { on: boolean; at: (id: BillsStepId, ms?:
   );
 }
 
-function BillRow({ first, thumbOn, vendor, sub, amount, pulse }: { first?: boolean; thumbOn?: boolean; vendor: string; sub: string; amount: string; pulse?: boolean }) {
+function BillRow({
+  first,
+  thumbOn,
+  vendor,
+  sub,
+  amount,
+  pulse,
+}: {
+  first?: boolean;
+  thumbOn?: boolean;
+  vendor: string;
+  sub: string;
+  amount: string;
+  pulse?: boolean;
+}) {
   return (
     <li className={`fbb-bill${first ? " is-new" : ""}`}>
       <span className="fbb-bill__thumb" data-fbb-slot={first ? "" : undefined}>
@@ -645,7 +605,6 @@ function BillRow({ first, thumbOn, vendor, sub, amount, pulse }: { first?: boole
   );
 }
 
-/** The bill's thumbnail flies from the page into its row in the bills list (700 ms), as HG's filing does. */
 function Flight({ stage, go }: { stage: RefObject<HTMLDivElement | null>; go: boolean }) {
   const [f, setF] = useState<{ x: number; y: number; w: number; h: number; dx: number; dy: number; s: number; run: boolean } | null>(null);
   useLayoutEffect(() => {
@@ -692,7 +651,6 @@ function Flight({ stage, go }: { stage: RefObject<HTMLDivElement | null>; go: bo
   );
 }
 
-/** The Exports screen's "At a Glance" (FarmBooks workbook_template.py, the Excel tab and the PDF). */
 function Glance({ ref, on, counting, t, phone }: { ref: RefObject<HTMLElement | null>; on: boolean; counting: boolean; t: number; phone: boolean }) {
   const C = CUES.sums;
   const reached = (ms: number) => on && t >= ms;
@@ -702,69 +660,69 @@ function Glance({ ref, on, counting, t, phone }: { ref: RefObject<HTMLElement | 
   return (
     <section ref={ref} className={`fbb-glance${on ? " is-on" : ""}`} aria-hidden={!on || undefined}>
       <div className="fbb-glance__in">
-      <header className="fbb-glance__head">
-        <span>
-          <p className="fbb-kicker">Exports</p>
-          <p className="fbb-title">At a Glance</p>
-          <p className="fbb-sub">
-            {GLANCE.farm} · {GLANCE.period}
-          </p>
-        </span>
-        <span className="fbb-glance__files">
-          <span className="fbb-file">
-            <Icon name="sheet" />
-            Excel
+        <header className="fbb-glance__head">
+          <span>
+            <p className="fbb-kicker">Exports</p>
+            <p className="fbb-title">At a Glance</p>
+            <p className="fbb-sub">
+              {GLANCE.farm} {"\u00b7"} {GLANCE.period}
+            </p>
           </span>
-          <span className="fbb-file">
-            <Icon name="pdf" />
-            PDF
+          <span className="fbb-glance__files">
+            <span className="fbb-file">
+              <Icon name="sheet" />
+              Excel
+            </span>
+            <span className="fbb-file">
+              <Icon name="pdf" />
+              PDF
+            </span>
           </span>
-        </span>
-      </header>
-      <div className="fbb-kpis" data-fbb-focus="kpis">
-        <div className={`fbb-kpi fbb-pop${reached(C.kpi) ? " is-on" : ""}`}>
-          <span className="fbb-kpi__k">Total spent</span>
-          <span className="fbb-kpi__v">
-            <CountUp cents={GLANCE.totalCents} run={counting && reached(C.kpi)} />
-          </span>
-          <span className="fbb-kpi__note">
-            Includes invoice {BILL.invoice}, {money(BILL.totalCents)}
-          </span>
+        </header>
+        <div className="fbb-kpis" data-fbb-focus="kpis">
+          <div className={`fbb-kpi fbb-pop${reached(C.kpi) ? " is-on" : ""}`}>
+            <span className="fbb-kpi__k">Total spent</span>
+            <span className="fbb-kpi__v">
+              <CountUp cents={GLANCE.totalCents} run={counting && reached(C.kpi)} />
+            </span>
+            <span className="fbb-kpi__note">
+              Includes invoice {BILL.invoice}, {money(BILL.totalCents)}
+            </span>
+          </div>
+          <div className={`fbb-kpi fbb-pop${reached(C.kpi + 120) ? " is-on" : ""}`}>
+            <span className="fbb-kpi__k">Line items</span>
+            <span className="fbb-kpi__v">{GLANCE.lineItems}</span>
+            <span className="fbb-kpi__note">Every one in a category</span>
+          </div>
         </div>
-        <div className={`fbb-kpi fbb-pop${reached(C.kpi + 120) ? " is-on" : ""}`}>
-          <span className="fbb-kpi__k">Line items</span>
-          <span className="fbb-kpi__v">{GLANCE.lineItems}</span>
-          <span className="fbb-kpi__note">Every one in a category</span>
-        </div>
-      </div>
-      <div className="fbb-cards">
-        <Card focus="cats" title="Where the money went">
-          {GLANCE.categories.map((c, k) => (
-            <Bar key={c.name} label={c.name} value={money(c.cents)} frac={c.cents / maxCat} on={reached(C.cats + k * C.catEvery)} delay={0} />
-          ))}
-        </Card>
-        {phone ? null : (
-          <Card title="By vendor">
-            {GLANCE.vendors.map((v, k) => (
-              <Bar key={v.name} label={v.name} value={money(v.cents)} frac={v.cents / maxVen} on={reached(C.vendors + k * C.catEvery)} delay={0} quiet />
+        <div className="fbb-cards">
+          <Card focus="cats" title="Where the money went">
+            {GLANCE.categories.map((c, k) => (
+              <Bar key={c.name} label={c.name} value={money(c.cents)} frac={c.cents / maxCat} on={reached(C.cats + k * C.catEvery)} delay={0} />
             ))}
           </Card>
-        )}
-        <Card focus="acres" title="Cost per acre, highest first">
-          {GLANCE.fields.map((f, k) => (
-            <Bar
-              key={f.name}
-              label={f.name}
-              hint={`${f.acres} ac`}
-              value={`${money(f.perAcreCents)}/ac`}
-              frac={f.perAcreCents / maxAcre}
-              on={reached(C.acres + k * C.acreEvery)}
-              delay={0}
-              accent
-            />
-          ))}
-        </Card>
-      </div>
+          {phone ? null : (
+            <Card title="By vendor">
+              {GLANCE.vendors.map((v, k) => (
+                <Bar key={v.name} label={v.name} value={money(v.cents)} frac={v.cents / maxVen} on={reached(C.vendors + k * C.catEvery)} delay={0} quiet />
+              ))}
+            </Card>
+          )}
+          <Card focus="acres" title="Cost per acre, highest first">
+            {GLANCE.fields.map((f, k) => (
+              <Bar
+                key={f.name}
+                label={f.name}
+                hint={`${f.acres} ac`}
+                value={`${money(f.perAcreCents)}/ac`}
+                frac={f.perAcreCents / maxAcre}
+                on={reached(C.acres + k * C.acreEvery)}
+                delay={0}
+                accent
+              />
+            ))}
+          </Card>
+        </div>
       </div>
     </section>
   );
@@ -779,12 +737,30 @@ function Card({ title, focus, children }: { title: string; focus?: string; child
   );
 }
 
-function Bar({ label, hint, value, frac, on, delay, quiet, accent }: { label: string; hint?: string; value: string; frac: number; on: boolean; delay: number; quiet?: boolean; accent?: boolean }) {
+function Bar({
+  label,
+  hint,
+  value,
+  frac,
+  on,
+  delay,
+  quiet,
+  accent,
+}: {
+  label: string;
+  hint?: string;
+  value: string;
+  frac: number;
+  on: boolean;
+  delay: number;
+  quiet?: boolean;
+  accent?: boolean;
+}) {
   return (
     <p className={`fbb-bar${quiet ? " is-quiet" : ""}${accent ? " is-accent" : ""}`}>
       <span className="fbb-bar__k">
         {label}
-        {hint ? <span> · {hint}</span> : null}
+        {hint ? <span> {"\u00b7"} {hint}</span> : null}
       </span>
       <span className="fbb-bar__v">{value}</span>
       <span className="fbb-bar__track">
@@ -794,7 +770,6 @@ function Bar({ label, hint, value, frac, on, delay, quiet, accent }: { label: st
   );
 }
 
-/** Rolls the total up once (900 ms) when `run` turns true; otherwise shows the final figure. */
 function CountUp({ cents, run }: { cents: number; run: boolean }) {
   const [v, setV] = useState(cents);
   useEffect(() => {
@@ -840,3 +815,5 @@ function Icon({ name }: { name: "upload" | "field" | "flag" | "split" | "sheet" 
     </svg>
   );
 }
+
+export default FarmbooksBillsScene;

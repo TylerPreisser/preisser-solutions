@@ -8,15 +8,9 @@
  *
  * Order is reverse-chronological by datePublished (newest first).
  */
-export interface BlogManifestEntry {
-  slug: string;
-  title: string;
-  excerpt: string;
-  datePublished: string;
-  category: string;
-}
+import type { BlogManifestEntry } from "@/types/aeo";
 
-export const blogManifest: BlogManifestEntry[] = [
+export const blogManifest: readonly BlogManifestEntry[] = [
   {
     slug: "what-is-ai-search-optimization",
     title: "What Is AI Search Optimization? (AEO / GEO Explained)",

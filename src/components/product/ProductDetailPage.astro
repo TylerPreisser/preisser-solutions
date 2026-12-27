@@ -1,0 +1,287 @@
+---
+import ProductCard from "@/components/product/ProductCard.astro";
+import ProductFlowAnimation from "@/components/product/ProductFlowAnimation.astro";
+import type { ProductData, ProductStatus } from "@/types/product";
+
+export interface Props {
+  product: ProductData;
+  relatedProducts: readonly ProductData[];
+}
+
+const { product, relatedProducts } = Astro.props;
+
+const STATUS_CONFIG: Readonly<
+  Record<ProductStatus, { label: string; color: string; dot: string }>
+> = {
+  production: { label: "LIVE", color: "#00D4AA", dot: "#00D4AA" },
+  deployable: { label: "READY", color: "#1590FF", dot: "#1590FF" },
+  "proof-of-concept": { label: "LAB", color: "#80E9FF", dot: "#80E9FF" },
+  service: { label: "SVC", color: "#94A3B8", dot: "#94A3B8" },
+};
+
+const status = STATUS_CONFIG[product.status];
+const linkedCaseStudy = product.linkedCaseStudy ?? null;
+---
+
+<div class="ps-prod-detail">
+  <section class="ps-prod-detail-hero">
+    <div class="ps-prod-detail-hero__glows" aria-hidden="true">
+      <div class="ps-prod-detail-hero__glow ps-prod-detail-hero__glow--one"></div>
+      <div class="ps-prod-detail-hero__glow ps-prod-detail-hero__glow--two"></div>
+    </div>
+
+    <div class="ps-container ps-prod-detail-hero__inner">
+      <div class="ps-prod-detail-hero__grid">
+        <div class="ps-prod-detail-hero__left">
+          <div class="ps-prod-detail-badges">
+            <span class="ps-prod-detail-category">{product.category}</span>
+            <span
+              class="ps-prod-detail-status"
+              style={`border-color: ${status.dot}40; color: ${status.color};`}
+            >
+              <span
+                class="ps-prod-detail-status__dot"
+                style={`background: ${status.dot};`}
+              ></span>
+              {status.label}
+            </span>
+          </div>
+
+          <h1 class="ps-prod-detail-h1">
+            <span class="ps-prod-detail-h1__gradient">{product.h1}</span>
+          </h1>
+
+          <p class="ps-prod-detail-subhead">{product.subheadline}</p>
+
+          {product.headlineMetric && (
+            <div class="ps-prod-detail-metric">
+              <span class="ps-prod-detail-metric__value">{product.headlineMetric.value}</span>
+              <span class="ps-prod-detail-metric__label">{product.headlineMetric.label}</span>
+            </div>
+          )}
+        </div>
+
+        <div class="ps-prod-detail-hero__right">
+          <ProductFlowAnimation product={product} />
+
+          <div class="ps-prod-detail-panel">
+            <h2 class="ps-prod-detail-panel__title">{product.cta.heading}</h2>
+            <p class="ps-prod-detail-panel__copy">{product.cta.subcopy}</p>
+            <a href={product.cta.buttonHref} class="ps-btn ps-btn-primary ps-prod-detail-panel__cta">
+              {product.cta.buttonLabel}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="ps-btn-arrow"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          {linkedCaseStudy && (
+            <a
+              href={`/case-studies/${linkedCaseStudy.slug}`}
+              class="ps-prod-detail-panel ps-prod-detail-case"
+            >
+              <div class="ps-prod-detail-panel__eyebrow">Case Study</div>
+              {linkedCaseStudy.metric && (
+                <div class="ps-prod-detail-case__metric">{linkedCaseStudy.metric}</div>
+              )}
+              <div class="ps-prod-detail-case__title">{linkedCaseStudy.title}</div>
+              {linkedCaseStudy.oneLine && (
+                <p class="ps-prod-detail-case__copy">{linkedCaseStudy.oneLine}</p>
+              )}
+              <div class="ps-prod-detail-case__link">
+                Read the full case study
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="ps-prod-detail-case__arrow"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </div>
+            </a>
+          )}
+
+          {product.industries.length > 0 && (
+            <div class="ps-prod-detail-panel">
+              <div class="ps-prod-detail-panel__eyebrow">Industries</div>
+              <div class="ps-prod-detail-tags">
+                {product.industries.map((industry) => (
+                  <span class="ps-prod-detail-tag">{industry}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-prod-detail-body">
+    <div class="ps-container">
+      <div class="ps-prod-detail-column">
+        <div class="ps-prod-detail-block">
+          <h2 class="ps-prod-detail-section-title">What it does</h2>
+          <div class="ps-prod-detail-prose">
+            {product.whatItDoes.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        </div>
+
+        <div class="ps-prod-detail-block">
+          <h2 class="ps-prod-detail-section-title">Capabilities</h2>
+          <div class="ps-prod-detail-caps">
+            {product.capabilities.map((cap) => (
+              <div class="ps-prod-detail-cap">
+                <h3 class="ps-prod-detail-cap__title">{cap.title}</h3>
+                <p class="ps-prod-detail-cap__desc">{cap.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="ps-prod-detail-block">
+          <h2 class="ps-prod-detail-section-title">How it works</h2>
+          <ol class="ps-prod-detail-steps">
+            {product.howItWorks.map((step, idx) => (
+              <li class="ps-prod-detail-step">
+                <div class="ps-prod-detail-step__num" aria-hidden="true">{idx + 1}</div>
+                <div>
+                  <h3 class="ps-prod-detail-step__title">{step.step}</h3>
+                  <p class="ps-prod-detail-step__desc">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="ps-prod-detail-block">
+          <h2 class="ps-prod-detail-section-title">Inputs &amp; Outputs</h2>
+          <div class="ps-prod-detail-io-grid">
+            <div class="ps-prod-detail-io-card">
+              <div class="ps-prod-detail-panel__eyebrow">Inputs</div>
+              <ul class="ps-prod-detail-io-list">
+                {product.inputs.map((inp) => (
+                  <li class="ps-prod-detail-io-item">
+                    <span class="ps-prod-detail-io-label">{inp.label}</span>
+                    {inp.format && <span class="ps-prod-detail-io-format">{inp.format}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="ps-prod-detail-io-card">
+              <div class="ps-prod-detail-panel__eyebrow">Outputs</div>
+              <ul class="ps-prod-detail-io-list">
+                {product.outputs.map((out) => (
+                  <li class="ps-prod-detail-io-item">
+                    <span class="ps-prod-detail-io-label">{out.label}</span>
+                    {out.format && <span class="ps-prod-detail-io-format">{out.format}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ps-prod-detail-block">
+          <h2 class="ps-prod-detail-section-title">Use cases</h2>
+          <ul class="ps-prod-detail-usecases">
+            {product.useCases.map((uc) => (
+              <li class="ps-prod-detail-usecase">
+                <span class="ps-prod-detail-usecase__dot" aria-hidden="true"></span>
+                <span>{uc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="ps-prod-detail-block ps-prod-detail-block--last">
+          <h2 class="ps-prod-detail-section-title">Tech stack</h2>
+          <div class="ps-prod-detail-tags">
+            {product.techStack.map((tech) => (
+              <span class="ps-prod-detail-tech">{tech}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relatedProducts.length > 0 && (
+    <section class="ps-prod-related">
+      <div class="ps-container">
+        <div class="ps-prod-related__header">
+          <h2 class="ps-prod-related__eyebrow">Related Products</h2>
+          <div class="ps-prod-related__rule" aria-hidden="true"></div>
+        </div>
+        <div class="ps-prod-related__grid">
+          {relatedProducts.slice(0, 3).map((rp, idx) => (
+            <ProductCard product={rp} index={idx} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="product-open-call product-open-call--alt">
+    <div class="ps-container">
+      <div class="product-open-call__card">
+        <div class="product-open-call__glow" aria-hidden="true"></div>
+        <div class="product-open-call__content">
+          <div>
+            <div class="product-open-call__eyebrow">Custom Builds</div>
+            <h2 class="product-open-call__heading">Don&rsquo;t see what you need?</h2>
+            <p class="product-open-call__copy">
+              Every listed product started as a custom engagement. If your problem
+              isn&rsquo;t covered, describe it; Preisser Solutions scopes and builds to spec.
+            </p>
+          </div>
+          <div class="product-open-call__action">
+            <a
+              href="/contact?interest=AI+integration&message=Custom+product+inquiry"
+              class="ps-btn ps-btn-primary"
+            >
+              Send us the brief
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="ps-btn-arrow"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

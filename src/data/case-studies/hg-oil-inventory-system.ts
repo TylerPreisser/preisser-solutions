@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #3 — HG Oil Holdings Automated Inventory Management System.
+// Canonical project #3 -- HG Oil Holdings Automated Inventory Management System.
 // Real. Built while Tyler was VP of Operations at HG Oil Holdings.
 export const caseStudy: CaseStudyData = {
   slug: "hg-oil-inventory-system",

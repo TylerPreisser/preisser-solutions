@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/hvac
+ * INDUSTRY PAGE: /industries/hvac
  *
  * Anchored to the Cassidy HVAC case study (5x organic reach, 60%+ reactivation).
  * Targets queries like "custom software for HVAC company Kansas",

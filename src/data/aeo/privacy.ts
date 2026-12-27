@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * R-167 (Phase 4.15) — /privacy page.
+ * R-167 (Phase 4.15): /privacy page.
  *
  * Privacy policy boilerplate tailored to Preisser Solutions's actual data
  * collection (contact form, newsletter signup, sales inbox). No third-party

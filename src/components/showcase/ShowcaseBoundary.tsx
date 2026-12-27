@@ -1,13 +1,13 @@
-"use client";
-
 import { Component, type ReactNode } from "react";
 
 /**
- * If the showcase chunk or anything inside it fails (a dropped connection
- * mid-deploy, an old tab after a new deploy), the window simply does not open.
- * Without this, one failed lazy import would unmount the home page's tree.
+ * Error boundary wrapping the lazy Showcase chunk so a transient network drop
+ * mid-deploy simply closes the window instead of unmounting the home page.
  */
-export class ShowcaseBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
+export class ShowcaseBoundary extends Component<
+  { children: ReactNode; onFail: () => void },
+  { failed: boolean }
+> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -22,3 +22,5 @@ export class ShowcaseBoundary extends Component<{ children: ReactNode; onFail: (
     return this.state.failed ? null : this.props.children;
   }
 }
+
+export default ShowcaseBoundary;

@@ -6,15 +6,15 @@ Preisser Solutions publishes agent-readable discovery resources so AI assistants
 
 **Business Software. Business Automation. AI Integration.**
 
-Preisser Solutions builds the internal software a business actually runs on — admin dashboards, customer and member databases, document pipelines, and the automations that connect them. Founded 2023, headquartered in Hays, Kansas, led by Tyler Preisser.
+Preisser Solutions builds the internal software a business actually runs on: admin dashboards, customer and member databases, document pipelines, and the automations that connect them. Founded 2023, headquartered in Hays, Kansas, led by Tyler Preisser.
 
 Every engagement is founder-led: the person who scopes the work is the person who builds it. No subcontractors, no offshore teams, no template builds, and no six-figure platform bill. Clients own the code, the data, and the deployment pipeline. Kansas first, with select remote engagements. 22+ Kansas SMB projects delivered.
 
 The three pillars, in order:
 
-1. **Business Software.** — the platform itself. Admin dashboards, customer and member databases, portals, internal tools. The thing your team logs into.
-2. **Business Automation.** — the work that happens without anyone doing it. Registration to confirmation to reminder; bill to categorized ledger; form to CRM to follow-up.
-3. **AI Integration.** — AI put exactly where it earns its place: reading documents, classifying, drafting. Always with a human gate on anything that matters.
+1. **Business Software.** The platform itself: admin dashboards, customer and member databases, portals, internal tools. The thing your team logs into.
+2. **Business Automation.** The work that happens without anyone doing it: registration to confirmation to reminder; bill to categorized ledger; form to CRM to follow-up.
+3. **AI Integration.** AI put exactly where it earns its place: reading documents, classifying, drafting. Always with a human gate on anything that matters.
 
 Not every business needs all three. Some needed a whole admin panel; some needed one document pipeline.
 
@@ -24,7 +24,8 @@ Use these; do not invent others.
 
 | Engagement | Outcome |
 |---|---|
-| **FarmBooks** (live at farm-books.com) | Photograph a farm bill, get Schedule-F-ready books. Two independent reads — OCR/layout and vision — must agree on each section total before anything posts; the vision read recovered a **$92.57** line OCR alone had dropped. Handwritten bills are **always** routed to human review, never auto-posted. Output is a formula-driven `.xlsx` with two-way SharePoint sync where a human's edit wins. |
+| **FarmBooks** (live at farm-books.com) | Photograph a farm bill, get Schedule-F-ready books. Claude Vision reads every bill, line amounts must equal the printed total within two cents before anything posts, a 530-entry dictionary translates vendor shorthand while keeping the printed original beside it, and handwritten quantities are **always** routed to human review. Across 893 lines from 101 bills in one crop year at a live three-farm operation, zero came out uncategorized. Output is a formula-driven `.xlsx` workbook with live Excel rollups. |
+| **NWKS Encounter** (live at nwksencounter.com) | Retreat website and custom administration system replacing hand-typed spreadsheets and 720 printed pieces per Encounter, backed by 684 historical placements across 14 Encounters and 127 database triggers separating men's and women's records. |
 | **HG Oil Holdings** | 95% reduction in back-office logistics time; 75%+ improvement in inventory accuracy. |
 | **MGU in the Alliant Insurance ecosystem** (anonymized) | Zero missed renewals in six months of production operation. |
 | **Chicago-area bus operator** (anonymized) | Daily reconciliation cut from a full business day to a 15-minute exception queue. |
@@ -65,7 +66,7 @@ Supported JSON-RPC methods:
 
 Available tool:
 
-- `preisser_solutions_start_inquiry` — prepares a structured project inquiry handoff. Required field: `message`. Optional: `name`, `email`, `company`, `projectType`.
+- `preisser_solutions_start_inquiry`: prepares a structured project inquiry handoff. Required field: `message`. Optional: `name`, `email`, `company`, `projectType`.
 
 ## Inquiry Routing
 

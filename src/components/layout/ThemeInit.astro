@@ -1,0 +1,23 @@
+---
+// Runs synchronously before first paint to prevent dark/light theme flash (CAP-005).
+---
+<script is:inline>
+  (function () {
+    try {
+      var stored = sessionStorage.getItem("ps-theme");
+      var theme;
+      if (stored === "light" || stored === "dark") {
+        theme = stored;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        theme = "light";
+      } else {
+        theme = "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.backgroundColor = theme === "light" ? "#F6F9FC" : "#0A1628";
+    } catch (_err) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.style.backgroundColor = "#0A1628";
+    }
+  })();
+</script>

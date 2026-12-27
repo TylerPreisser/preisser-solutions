@@ -1,0 +1,128 @@
+---
+import type { LocationRegion, LocationSummary } from "@/types/location";
+
+interface Props {
+  locationsBySlug: Readonly<Record<string, LocationSummary>>;
+  regions: readonly LocationRegion[];
+}
+
+const { locationsBySlug, regions } = Astro.props;
+const totalLocations = Object.keys(locationsBySlug).length;
+---
+
+<div>
+  <!-- Hero -->
+  <section class="ps-loc-hero" aria-labelledby="locations-hub-heading">
+    <div class="ps-loc-hero__mesh" aria-hidden="true">
+      <div class="ps-loc-hero__orb ps-loc-hero__orb--primary"></div>
+      <div class="ps-loc-hero__orb ps-loc-hero__orb--cyan"></div>
+    </div>
+    <div class="ps-loc-hero__grid" aria-hidden="true"></div>
+
+    <div class="ps-container ps-loc-hero__inner">
+      <div class="ps-loc-pill ps-loc-pill--hero">
+        <span class="ps-loc-dot" aria-hidden="true"></span>
+        <span>Locations</span>
+      </div>
+
+      <h1 id="locations-hub-heading" class="ps-loc-h1">Locations We Serve</h1>
+
+      <p class="ps-loc-subheadline">
+        Preisser Solutions is based in Hays, Kansas. We deliver in person across
+        western and central Kansas, and remotely nationwide.
+      </p>
+
+      <div class="ps-loc-stats" aria-label="Service coverage summary">
+        <div class="ps-loc-stat">
+          <div class="ps-loc-stat__value">{totalLocations}</div>
+          <div class="ps-loc-stat__label">Location pages</div>
+        </div>
+
+        <div class="ps-loc-stat__divider" aria-hidden="true"></div>
+
+        <div class="ps-loc-stat">
+          <div class="ps-loc-stat__value">{regions.length}</div>
+          <div class="ps-loc-stat__label">Regions of Kansas</div>
+        </div>
+
+        <div class="ps-loc-stat__divider" aria-hidden="true"></div>
+
+        <div class="ps-loc-stat">
+          <div class="ps-loc-stat__value">Hays</div>
+          <div class="ps-loc-stat__label">Headquarters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regional Directory -->
+  <section
+    class="ps-loc-band ps-loc-band--alt"
+    aria-label="Service areas by region"
+  >
+    <div class="ps-container">
+      <div class="ps-loc-regions-stack">
+        {regions.map((region) => {
+          const items = region.slugs
+            .map((slug) => locationsBySlug[slug])
+            .filter((item): item is LocationSummary => Boolean(item));
+          if (items.length === 0) return null;
+
+          const regionId = `region-${region.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")}`;
+
+          return (
+            <div aria-labelledby={regionId}>
+              <div class="ps-loc-region__head">
+                <div>
+                  <h2 id={regionId} class="ps-loc-pill ps-loc-pill--section">
+                    <span
+                      class="ps-loc-dot ps-loc-dot--sm"
+                      aria-hidden="true"
+                    ></span>
+                    <span>{region.name}</span>
+                  </h2>
+                  <p class="ps-loc-region__blurb">{region.blurb}</p>
+                </div>
+
+                <div class="ps-loc-region__count">
+                  {items.length} {items.length === 1 ? "page" : "pages"}
+                </div>
+              </div>
+
+              <div class="ps-loc-hub-grid">
+                {items.map((loc) => (
+                  <a href={`/locations/${loc.slug}`} class="ps-loc-hub-card">
+                    <div class="ps-loc-hub-card__kicker">{loc.title}</div>
+                    <h3 class="ps-loc-hub-card__city">
+                      {loc.city}, {loc.state}
+                    </h3>
+                    <p class="ps-loc-hub-card__desc">{loc.subheadline}</p>
+                    <span class="ps-loc-hub-card__action">
+                      <span>Visit page</span>
+                      <svg
+                        class="ps-loc-arrow"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</div>

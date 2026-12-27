@@ -5,7 +5,7 @@
 //
 // Every business below is fiction, invented for spec-BO.md §3.1 and cleared
 // by a web search before being registered here (WebSearch, exact phrase, run
-// by the lead 2026-09-28 — see each entry's `checked`). None appears in any
+// by the lead 2026-09-28 -- see each entry's `checked`). None appears in any
 // ps-admin fixture, config value, or asset; none is drawn from any other
 // repo's seed data.
 import type { InventedSet } from "../_invented";
@@ -52,7 +52,7 @@ export const invented: InventedSet = {
   // Stage-specific UI words not in tests/demo-privacy/common-words.txt
   // (which is generic, not per-stage): the bank's own generic descriptor for
   // an unidentified depositor, "Mobile Check Deposit" (agent/reconcile.py,
-  // panel/src/screens/money/bills/vm.ts doc comments — the bank's phrase, not
+  // panel/src/screens/money/bills/vm.ts doc comments -- the bank's phrase, not
   // an invented name, and not privacy-sensitive).
   vocabulary: ["Mobile", "Check", "Pick"],
   approved: [],

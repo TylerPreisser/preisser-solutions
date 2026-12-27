@@ -125,6 +125,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds outbound sequences tuned to your offer, your buyer profile, and your voice. The first conversation covers your target prospect profile and your current outbound capacity.",
     buttonLabel: "Scope this for my team",
-    buttonHref: "/contact?product=outbound-sales-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Intelligent+Outbound+Sales",
   },
 };

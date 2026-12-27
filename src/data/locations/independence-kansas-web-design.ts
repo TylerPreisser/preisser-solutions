@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/independence-kansas-web-design
- * Independence, KS — Montgomery County. Southeast Kansas. US-75 / US-160 junction.
+ * Independence, KS: Montgomery County. Southeast Kansas. US-75 / US-160 junction.
  */
 export const locationData: LocationPageData = {
   slug: "independence-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Montgomery County businesses along US-75 and US-160 in southeast Kansas.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Independence, Kansas, the county seat of Montgomery County in southeast Kansas, approximately 100 miles east of Wichita. Independence Community College and manufacturing anchor the local economy. Remote delivery with on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Independence, Kansas, the county seat of Montgomery County in southeast Kansas, approximately 100 miles east of Wichita. Higher education and manufacturing anchor the local economy. Remote delivery with on-site travel available.",
   },
 
   nearbyAreas: [

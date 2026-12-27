@@ -1,0 +1,170 @@
+---
+import ProductCard from "@/components/product/ProductCard.astro";
+import {
+  CATEGORY_TO_SLUG,
+  PRODUCT_CATEGORIES,
+  PRODUCT_CATEGORY_META,
+} from "@/data/products/constants";
+import type { ProductSummary } from "@/types/product";
+
+export interface Props {
+  products: readonly ProductSummary[];
+}
+
+const { products } = Astro.props;
+
+const allFilterLabels = ["All", ...PRODUCT_CATEGORIES] as const;
+const availableCategories = allFilterLabels.filter((label) => {
+  if (label === "All") return true;
+  return products.some((p) => p.category === label);
+});
+---
+
+<div class="products-grid">
+  {availableCategories.map((category) => {
+    const slug = CATEGORY_TO_SLUG[category] ?? "all";
+    return (
+      <input
+        class="product-filter-radio"
+        type="radio"
+        name="product-category"
+        id={`product-filter-${slug}`}
+        checked={category === "All"}
+      />
+    );
+  })}
+
+  <section class="product-catalog-hero">
+    <div class="product-catalog-hero__glows" aria-hidden="true">
+      <div class="product-catalog-glow product-catalog-glow--one"></div>
+      <div class="product-catalog-glow product-catalog-glow--two"></div>
+      <div class="product-catalog-glow product-catalog-glow--three"></div>
+    </div>
+    <div class="product-catalog-grid-bg" aria-hidden="true"></div>
+
+    <div class="ps-container product-catalog-hero__inner">
+      <h1 class="product-catalog-hero__title">
+        <span class="product-catalog-hero__gradient">Systems we&rsquo;ve built</span>
+      </h1>
+
+      <p class="product-catalog-hero__lead">
+        Sixteen builds drawn from real client work: document pipelines, admin
+        dashboards, and the automations between them. Pick one, scope it for your
+        business, and ship it.
+      </p>
+
+      <div class="product-catalog-stats">
+        <div class="product-catalog-stat">
+          <div class="product-catalog-stat__value">{products.length}</div>
+          <div class="product-catalog-stat__label">Agents</div>
+        </div>
+        <div class="product-catalog-stats__divider" aria-hidden="true"></div>
+        <div class="product-catalog-stat">
+          <div class="product-catalog-stat__value">100%</div>
+          <div class="product-catalog-stat__label">From real builds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent-catalog" class="product-catalog-section">
+    <div class="ps-container">
+      <div class="product-catalog-filters" role="group" aria-label="Filter products by category">
+        <div class="ps-chips-wrapper">
+          <div class="ps-chips-scroll">
+            {availableCategories.map((category) => {
+              const slug = CATEGORY_TO_SLUG[category] ?? "all";
+              return (
+                <label for={`product-filter-${slug}`} class="ps-chip">
+                  {category}
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="product-category-groups">
+        {PRODUCT_CATEGORIES.map((category) => {
+          const catProducts = products.filter((p) => p.category === category);
+          if (catProducts.length === 0) return null;
+          const meta = PRODUCT_CATEGORY_META[category];
+          const categorySlug = CATEGORY_TO_SLUG[category];
+
+          return (
+            <div
+              class="product-category-group"
+              data-category-group={categorySlug}
+            >
+              <div class="product-category-heading">
+                <div class="product-category-heading__row">
+                  <div
+                    class="product-category-heading__bar"
+                    style={`background: ${meta.accentColor};`}
+                    aria-hidden="true"
+                  ></div>
+                  <div>
+                    <div class="product-category-heading__title-row">
+                      <h2 class="product-category-heading__title">{category}</h2>
+                      <span class="product-category-heading__count">
+                        {catProducts.length} {catProducts.length === 1 ? "product" : "products"}
+                      </span>
+                    </div>
+                    <p class="product-category-heading__desc">{meta.description}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-cards-grid">
+                {catProducts.map((product, idx) => (
+                  <ProductCard product={product} index={idx} />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="product-open-call">
+    <div class="ps-container">
+      <div class="product-open-call__card">
+        <div class="product-open-call__glow" aria-hidden="true"></div>
+        <div class="product-open-call__content">
+          <div>
+            <div class="product-open-call__eyebrow">Custom Builds</div>
+            <h2 class="product-open-call__heading">Don&rsquo;t see what you need?</h2>
+            <p class="product-open-call__copy">
+              Every listed product started as a custom engagement. If your problem
+              isn&rsquo;t covered, describe it; Preisser Solutions scopes and builds to spec.
+            </p>
+          </div>
+          <div class="product-open-call__action">
+            <a
+              href="/contact?interest=AI+integration&message=Custom+product+inquiry"
+              class="ps-btn ps-btn-primary"
+            >
+              Send us the brief
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="ps-btn-arrow"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

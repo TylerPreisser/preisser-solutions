@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/tulsa-oklahoma-web-design
- * Tulsa, OK — Tulsa County. Border-state market.
+ * Tulsa, OK: Tulsa County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "tulsa-oklahoma-web-design",

@@ -12,4 +12,4 @@ Real inputs captured from live production traffic or live proofs, replayed on ev
 
 - `regression/run.mjs` — discovers and replays every suite (`regression/<suite>/run.mjs`) and prints a single pass/fail summary line. Exits `0` cleanly when no suites exist yet.
 - `regression/PROVENANCE.md` — capture log and oracle table for every committed fixture.
-- `regression/mcp/` — *(populated in Landing 3)* live-captured production `/mcp` requests and expected edge responses.
+- `regression/worker/`: boots the Worker on the built site and replays the captured `/mcp` requests plus the contact, redirect and 404 cases. Needs `npm run build` first.

@@ -3,18 +3,18 @@
 // tests/demo-privacy.probe.mjs imports this file directly. No runtime imports.
 //
 // This is a Preisser Solutions page about FarmBooks, a real, named client (approved
-// below, not invented). Everything ELSE a reader sees inside the stage — the farm,
-// every vendor name, every field name — is invented and searched before being
+// below, not invented). Everything ELSE a reader sees inside the stage -- the farm,
+// every vendor name, every field name -- is invented and searched before being
 // registered, per the process at src/data/demos/_invented.ts.
 //
 // The nine vendor renames and the farm name were checked by the lead 2026-09-28
-// (WebSearch, exact-phrase queries) and are FINAL — see
+// (WebSearch, exact-phrase queries) and are FINAL -- see
 // ~/.claude/agent-reports/ps-showcase-initiative/spec-FB.md §5a for the full
 // candidate history (rejected names, why). Field/place names below are not
 // businesses or towns; they are generic land-parcel names in the style the
 // product's own workbook uses ("Home Quarter", "Creek Bottom", …), registered
 // here under `towns` only because that is the closest shape this registry has
-// for a short, capitalised place-like phrase — the probe treats every category
+// for a short, capitalised place-like phrase -- the probe treats every category
 // identically as a phrase to allow, so the mis-fit label costs nothing.
 import type { InventedSet } from "../_invented";
 
@@ -140,7 +140,7 @@ export const invented: InventedSet = {
   domains: [],
   vocabulary: [
     // Canonical Schedule-F category words this scene's copy uses that are not already in
-    // tests/demo-privacy/common-words.txt. Real, generic accounting/agriculture vocabulary —
+    // tests/demo-privacy/common-words.txt. Real, generic accounting/agriculture vocabulary --
     // never a client identifier.
     "Oil",
     "Lime",
@@ -164,7 +164,7 @@ export const invented: InventedSet = {
     "Tractor",
     "Grange",
     // "Prairie", "General", "Farm" and "Supply" were removed here (review-FB MEDIUM 5): with all
-    // four allowed standalone, the token rule let "Prairie Farm Supply" pass — a real Minnesota
+    // four allowed standalone, the token rule let "Prairie Farm Supply" pass -- a real Minnesota
     // business the lead's own check found (spec-FB §5a). None of the four appears standalone in
     // the built stage once "Prairie General Farm Supply" itself is removed by the phrase match;
     // "Farm" survives only in "farm-books-2026.xlsx", which the domain/file-TLD rule strips first.

@@ -9,11 +9,15 @@ export const product: ProductData = {
   dateModified: "2026-05-21",
 
   name: "AI Bookkeeper",
-  tagline:
-    "Analyzes financial data and posts it to your system.",
+  tagline: "Analyzes financial data and posts it to your system.",
   category: "Operations & Back-Office",
   status: "production",
-  industries: ["Professional services", "B2B services", "Field services", "Small and mid-sized business"],
+  industries: [
+    "Professional services",
+    "B2B services",
+    "Field services",
+    "Small and mid-sized business",
+  ],
 
   h1: "Your books updated automatically: categorized, reconciled, and ready to close.",
   subheadline:
@@ -123,6 +127,6 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds AI bookkeeping engines trained on your chart of accounts, vendor history, and accounting system. The first conversation covers your current transaction volume and your accounting stack.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=ai-bookkeeper",
+    buttonHref: "/contact?interest=Business+automation&message=Interested+in+AI+Bookkeeper",
   },
 };

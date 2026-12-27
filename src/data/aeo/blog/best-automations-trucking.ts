@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "blog/best-automations-trucking",
@@ -36,7 +36,7 @@ export const pageData: AeoPageData = {
         "Inbound rate confirmations and bills of lading arrive as PDFs, scans, fax-quality images. Manual data entry is error-prone and slow. AI parsing:",
       ],
       bullets: [
-        "Reads the document, extracts shipper/consignee/pickup/delivery/rate/weight/commodity/reference numbers.",
+        "Reads the document, extracts shipper / consignee / pickup / delivery / rate / weight / commodity / reference numbers.",
         "Drops the structured data into the TMS automatically.",
         "Flags ambiguous fields for human review (~5-10% of documents).",
         "Chicago-area bus operator result: BOL/rate-con processing went from a multi-hour daily task to an exception queue handled in minutes.",
@@ -102,7 +102,7 @@ export const pageData: AeoPageData = {
     {
       question: "What's the typical scope?",
       answer:
-        "Standalone automations (just BOL parsing, just driver communication) are smaller scopes that ship in 4-6 weeks. Full ops automation suites covering dispatch, document parsing, reconciliation, and profitability dashboards (Sunrise scope) are larger multi-phase projects. A written proposal with your monthly price follows a free scoping call.",
+        "Standalone automations (just BOL parsing, just driver communication) are smaller scopes that ship in 4-6 weeks. Full ops automation suites covering dispatch, document parsing, reconciliation, and profitability dashboards (regional bus transportation operator scope) are larger multi-phase projects. A written proposal with your monthly price follows a free scoping call.",
     },
   ],
   schemaType: "BlogPosting",

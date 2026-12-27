@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/google-ads-local-seo-service-business
+ * SERVICE PAGE: /services/google-ads-local-seo-service-business
  *
  * Target query: "Google Ads and local SEO for service business" and variants.
  * Bundle page positioning paid + organic as one connected system for Kansas

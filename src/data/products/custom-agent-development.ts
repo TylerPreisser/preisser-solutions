@@ -109,9 +109,9 @@ export const product: ProductData = {
     "Claude API",
     "Anthropic SDK",
     "Custom orchestration architecture",
-    "TypeScript / Next.js (frontend, if applicable)",
+    "TypeScript / React (frontend, if applicable)",
     "Target system APIs (engagement-specific)",
-    "Deployment pipeline (Cloudflare Pages / Vercel / custom)",
+    "Deployment pipeline (Cloudflare Workers / custom)",
   ],
   relatedSlugs: [
     "marcommand-engine",
@@ -123,6 +123,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions scopes and builds custom agents from scratch. The first conversation is about your problem, what it costs you today and what solved looks like.",
     buttonLabel: "Start a custom engagement",
-    buttonHref: "/contact?inquiry=custom-product",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Custom+Agent+Development",
   },
 };

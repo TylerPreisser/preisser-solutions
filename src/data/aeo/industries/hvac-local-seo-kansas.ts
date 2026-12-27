@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/hvac-local-seo-kansas
+ * INDUSTRY PAGE: /industries/hvac-local-seo-kansas
  *
  * Target query: "local SEO for HVAC company Kansas" and variants.
  * Sibling to /industries/hvac-ai-receptionist (AI receptionist) and

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/small-business-website-not-generating-leads
+ * INSIGHT ARTICLE: /insights/small-business-website-not-generating-leads
  *
  * Diagnostic for the "I have traffic but no calls" problem.
  */

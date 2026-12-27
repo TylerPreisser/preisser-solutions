@@ -4,7 +4,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-trucking-software
- * Hays, KS — Ellis County. Trucking software industry × city combination.
+ * Hays, KS: Ellis County. Trucking software industry × city combination.
  */
 
 const TRUCKING_SERVICE_CARDS: LocationServiceCard[] = [

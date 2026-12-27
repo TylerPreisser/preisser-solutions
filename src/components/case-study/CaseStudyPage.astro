@@ -1,0 +1,402 @@
+---
+import "@/styles/pages/case-study.css";
+import type { CaseStudyData } from "@/types/case-study";
+import { caseStudyBySlug } from "@/data/case-studies/index";
+
+interface Props {
+  data: CaseStudyData;
+}
+
+const { data } = Astro.props;
+const stageIds = data.demo?.map((s) => s.id) ?? [];
+const hasDemoSlot = Astro.slots.has("demo");
+
+// ADR-0016 §7: script rides on data.demo, drawing arrives as slot="demo".
+if ((stageIds.length > 0) !== hasDemoSlot) {
+  throw new Error(
+    `[CaseStudyPage] ${data.slug}: data.demo has ${stageIds.length} stage(s) but the route passed ${
+      hasDemoSlot ? "a" : "no"
+    } demo slot (ADR-0016 §7)`,
+  );
+}
+
+const relatedCards = data.relatedSlugs
+  .map((slug) => caseStudyBySlug[slug])
+  .filter((cs): cs is CaseStudyData => Boolean(cs));
+---
+
+<article>
+  {/* 1. Hero */}
+  <section class="cs-detail-hero">
+    <div aria-hidden="true" class="cs-hero-glow">
+      <div class="cs-orb cs-orb--blue"></div>
+      <div class="cs-orb cs-orb--cyan"></div>
+      <div class="cs-orb cs-orb--green"></div>
+    </div>
+    <div aria-hidden="true" class="cs-grid-bg"></div>
+
+    <div class="ps-container cs-detail-hero__inner">
+      <nav aria-label="Breadcrumb" class="cs-breadcrumb">
+        <a href="/case-studies" class="cs-breadcrumb__link">Case Studies</a>
+        <span aria-hidden="true">/</span>
+        <span class="cs-breadcrumb__current">{data.clientNameDisplay}</span>
+      </nav>
+
+      <div class="cs-pill-badge">
+        <span class="cs-pill-dot" aria-hidden="true"></span>
+        {data.category}
+      </div>
+
+      <h1 class="cs-detail-hero__title">{data.h1}</h1>
+
+      <p class="cs-detail-hero__sub">{data.subheadline}</p>
+
+      {data.liveLink && (
+        <div class="cs-live-link-wrap">
+          <a
+            href={data.liveLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cs-live-link"
+          >
+            <span>{data.liveLink.label}</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="cs-live-link__arrow"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      )}
+
+      {data.headlineResults.length > 0 && (
+        <div class="cs-hero-results">
+          {data.headlineResults.map((r) => (
+            <div class="cs-hero-chip">
+              <div class="cs-hero-chip__val">{r.value}</div>
+              <div class="cs-hero-chip__label">{r.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {data.statusNote && (
+        <div class="cs-status-note">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="cs-status-note__icon"
+            aria-hidden="true"
+          >
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path>
+          </svg>
+          <span>{data.statusNote}</span>
+        </div>
+      )}
+    </div>
+
+    <div class="cs-detail-hero__edge" aria-hidden="true"></div>
+  </section>
+
+  {/* 2. At-a-glance metrics strip */}
+  {data.headlineResults.length > 0 && (
+    <section class="cs-metrics">
+      <div class="ps-container">
+        <div class="cs-metrics__grid">
+          {data.headlineResults.map((r, idx) => (
+            <div class="cs-metric">
+              <div class="cs-metric__idx">{String(idx + 1).padStart(2, "0")}</div>
+              <div class="cs-metric__val">{r.value}</div>
+              <div class="cs-metric__label">{r.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 3. What existed before */}
+  <section class="cs-narrative cs-narrative--alt">
+    <div class="ps-container">
+      <div class="cs-split">
+        <div class="cs-split__lead">
+          <div class="cs-pill-badge cs-pill-badge--muted cs-pill-badge--card">
+            <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+            Before
+          </div>
+          <h2 class="cs-section-h2">{data.before.heading}</h2>
+        </div>
+        <div class="cs-split__body">
+          <div class="cs-prose">
+            {data.before.body.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. What we built */}
+  <section class="cs-narrative cs-narrative--surface">
+    <div aria-hidden="true" class="cs-narrative__glow"></div>
+    <div class="ps-container">
+      <div class="cs-split">
+        <div class="cs-split__lead">
+          <div class="cs-pill-badge cs-pill-badge--muted">
+            <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+            What we built
+          </div>
+          <h2 class="cs-section-h2">{data.built.heading}</h2>
+        </div>
+        <div class="cs-split__body">
+          <div class="cs-prose cs-prose--secondary">
+            {data.built.body.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Optional Proof Stage section (ONLY mounted on the 3 stage routes) */}
+  {hasDemoSlot && (
+    <section
+      id="see-it-work"
+      class="demo-section"
+      data-demo-section
+      data-demo-expected={stageIds.join(" ")}
+      aria-labelledby="demo-section-heading"
+    >
+      <div class="ps-container">
+        <div class="cs-pill-badge cs-pill-badge--muted">
+          <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+          See it work
+        </div>
+        <h2 id="demo-section-heading" class="cs-section-h2">
+          Watch it work on demonstration data.
+        </h2>
+        <div class="demo-section__stages">
+          <slot name="demo" />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 6. Specifications */}
+  <section class="cs-specs">
+    <div class="ps-container">
+      <div class="cs-specs__head">
+        <div class="cs-pill-badge cs-pill-badge--muted">
+          <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+          Specifications
+        </div>
+        <h2 class="cs-section-h2">{data.specifications.heading}</h2>
+      </div>
+
+      {data.specifications.bullets.length > 0 && (
+        <div class="cs-specs__bullets">
+          {data.specifications.bullets.map((bullet) => (
+            <div class="cs-specs__bullet">
+              <div class="cs-specs__bullet-dot" aria-hidden="true"></div>
+              <p>{bullet}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {data.specifications.subsections && data.specifications.subsections.length > 0 && (
+        <div class="cs-specs__subs">
+          {data.specifications.subsections.map((sub) => (
+            <div class="cs-specs__subcard">
+              <h3>{sub.title}</h3>
+              <ul class="cs-specs__sublist">
+                {sub.items.map((item) => (
+                  <li>
+                    <span class="cs-specs__subdot" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {/* 7. Results */}
+  {data.results.length > 0 && (
+    <section class="cs-results">
+      <div aria-hidden="true" class="cs-results__glow-l"></div>
+      <div aria-hidden="true" class="cs-results__glow-r"></div>
+      <div class="ps-container">
+        <div class="cs-results__head">
+          <div class="cs-pill-badge cs-pill-badge--muted">
+            <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+            Results
+          </div>
+          <h2 class="cs-section-h2 cs-section-h2--lg">
+            Outcomes the engagement actually produced.
+          </h2>
+        </div>
+
+        <div class="cs-results__grid">
+          {data.results.map((r, idx) => (
+            <div class="cs-result-card" data-result-card>
+              <div aria-hidden="true" class="cs-result-card__corner"></div>
+              <div class="cs-result-card__idx">
+                Result {String(idx + 1).padStart(2, "0")}
+              </div>
+              <div class="cs-result-card__val">{r.value}</div>
+              <div class="cs-result-card__label">{r.label}</div>
+              <p class="cs-result-card__ctx">{r.context}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 8. Optional FAQ accordion (used by marcommand-engine) */}
+  {data.faq && data.faq.length > 0 && (
+    <section class="cs-faq" aria-labelledby="cs-faq-heading">
+      <div class="ps-container">
+        <div class="cs-pill-badge cs-pill-badge--muted cs-pill-badge--card">
+          <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+          Questions
+        </div>
+        <h2 id="cs-faq-heading" class="cs-section-h2">Common questions</h2>
+        <div class="cs-faq__list">
+          {data.faq.map((entry) => (
+            <div class="cs-faq__item">
+              <details class="cs-faq__details">
+                <summary class="cs-faq__summary">{entry.question}</summary>
+                <p class="cs-faq__answer">{entry.answer}</p>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 9. Tech stack */}
+  {data.techStack.length > 0 && (
+    <section class="cs-tech">
+      <div class="ps-container cs-tech__inner">
+        <div class="cs-tech__label">Tech stack</div>
+        <div class="cs-tech__chips">
+          {data.techStack.map((tech) => (
+            <span class="cs-tech__chip">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 10. Related case studies + optional extra links */}
+  {(relatedCards.length > 0 || (data.relatedLinks && data.relatedLinks.length > 0)) && (
+    <section class="cs-related">
+      <div class="ps-container">
+        <div class="cs-related__head">
+          <div>
+            <div class="cs-pill-badge cs-pill-badge--muted cs-pill-badge--card">
+              <span class="cs-pill-dot cs-pill-dot--sm" aria-hidden="true"></span>
+              More work
+            </div>
+            <h2 class="cs-section-h2">Related case studies</h2>
+          </div>
+          <a href="/case-studies" class="cs-related__all">
+            <span>All case studies</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="cs-hub-card__arrow"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        {relatedCards.length > 0 && (
+          <div class="cs-related__grid">
+            {relatedCards.map((rel) => (
+              <a href={`/case-studies/${rel.slug}`} class="cs-related-card">
+                <div class="cs-related-card__cat">{rel.category}</div>
+                <h3 class="cs-related-card__title">{rel.h1}</h3>
+                <p class="cs-related-card__desc">{rel.oneLine}</p>
+                <div class="cs-related-card__cta">
+                  <span>Read case study</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="cs-related-card__arrow"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {data.relatedLinks && data.relatedLinks.length > 0 && (
+          <div class="cs-extra-links">
+            <h3 class="cs-extra-links__heading">Related pages</h3>
+            <ul class="cs-extra-links__list">
+              {data.relatedLinks.map((link) => (
+                <li class="cs-extra-links__item">
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* 11. Closing CTA */}
+  <section class="cs-cta">
+    <div aria-hidden="true" class="cs-cta__glow"></div>
+    <div class="ps-container">
+      <h2 class="cs-cta__heading">{data.cta.heading}</h2>
+      <p class="cs-cta__subcopy">{data.cta.subcopy}</p>
+      <div class="cs-cta__actions">
+        <a href={data.cta.buttonHref} class="ps-btn-primary">
+          <span>{data.cta.buttonLabel}</span>
+          <span class="ps-btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/case-studies" class="ps-btn-secondary">
+          See all case studies
+        </a>
+      </div>
+    </div>
+  </section>
+</article>

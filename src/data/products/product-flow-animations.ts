@@ -1,19 +1,19 @@
 export interface ProductFlowItem {
-  label: string;
-  detail: string;
+  readonly label: string;
+  readonly detail: string;
 }
 
-export interface ProductFlowAnimation {
-  badge: string;
-  centerLabel: string;
-  centerSubcopy: string;
-  proof: string;
-  inputs: ProductFlowItem[];
-  steps: ProductFlowItem[];
-  outputs: ProductFlowItem[];
+export interface ProductFlowAnimationData {
+  readonly badge: string;
+  readonly centerLabel: string;
+  readonly centerSubcopy: string;
+  readonly proof: string;
+  readonly inputs: readonly ProductFlowItem[];
+  readonly steps: readonly ProductFlowItem[];
+  readonly outputs: readonly ProductFlowItem[];
 }
 
-export const productFlowAnimations: Record<string, ProductFlowAnimation> = {
+export const productFlowAnimations: Readonly<Record<string, ProductFlowAnimationData>> = {
   "customer-reactivation-agent": {
     badge: "Revenue recovery flow",
     centerLabel: "Reactivation Agent",
@@ -383,4 +383,3 @@ export const productFlowAnimations: Record<string, ProductFlowAnimation> = {
     ],
   },
 };
-

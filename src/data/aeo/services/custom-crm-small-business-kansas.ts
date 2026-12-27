@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/custom-crm-small-business-kansas
+ * SERVICE PAGE: /services/custom-crm-small-business-kansas
  *
  * Target query: "custom CRM for small business Kansas" and variants.
  * Targets Kansas SMBs that have outgrown HubSpot or Salesforce and want a

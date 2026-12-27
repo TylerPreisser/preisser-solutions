@@ -1,10 +1,10 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/vs-opinosis
+ * COMPARISON DEFENSE: /compare/vs-opinosis
  *
  * Opinosis (opinosis.com) is an AI / data analytics firm. Mentioned in the
- * Kansas / regional AI vendor landscape. Not a head-to-head competitor —
+ * Kansas / regional AI vendor landscape. Not a head-to-head competitor  - 
  * they're focused on analytics tooling and consulting; Preisser Solutions
  * builds custom systems for Kansas SMBs.
  *

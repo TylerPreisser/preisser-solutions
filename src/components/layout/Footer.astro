@@ -1,0 +1,83 @@
+---
+import { siteConfig } from "@/data/site-config";
+import SecurityBadge from "./SecurityBadge.astro";
+
+const year = new Date().getFullYear();
+const taglineParts = siteConfig.tagline
+  .split(".")
+  .map((part) => part.trim())
+  .filter(Boolean);
+
+const [firstLink, ...restLinks] = siteConfig.footerLinks;
+---
+<footer id="footer" class="ps-footer" aria-label="Site footer">
+  <div class="ps-container">
+    <div class="ps-footer-main">
+      <div class="ps-footer-brand">
+        <img
+          src="/images/ps-logo.webp"
+          alt="Preisser Solutions"
+          class="ps-footer-logo-img"
+          width="336"
+          height="336"
+          loading="lazy"
+        />
+        <p class="ps-footer-tagline">
+          {taglineParts.map((part, index) => (
+            <span
+              class:list={[
+                "ps-footer-tagline-line",
+                index === taglineParts.length - 1 && "ps-footer-tagline-line--accent",
+              ]}
+            >
+              {part}.{index < taglineParts.length - 1 ? " " : ""}
+            </span>
+          ))}
+        </p>
+        <address class="ps-footer-nap">
+          <span class="ps-footer-location">{siteConfig.contact.location}</span>
+          <br />
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            class="ps-footer-contact-link"
+            aria-label={`Email Preisser Solutions at ${siteConfig.contact.email}`}
+          >
+            {siteConfig.contact.email}
+          </a>
+        </address>
+        <SecurityBadge />
+      </div>
+    </div>
+
+    <hr class="ps-footer-divider" />
+
+    <div class="ps-footer-bottom">
+      <p class="ps-footer-copy">
+        &copy; {year} {siteConfig.name}. All Rights Reserved.
+      </p>
+
+      <div class="ps-footer-legal" aria-label="Footer links">
+        <a href={firstLink.href}>{firstLink.label}</a>
+        {restLinks.map((link) => (
+          <span class="ps-footer-legal__item">
+            <span aria-hidden="true">&middot;</span>
+            <a href={link.href}>{link.label}</a>
+          </span>
+        ))}
+      </div>
+
+      <div class="ps-footer-social" aria-label="Social links">
+        {siteConfig.social.linkedin && (
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Preisser Solutions on LinkedIn"
+          >
+            LinkedIn
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</footer>

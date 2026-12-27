@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #14 — AI Email Digest System.
+// Canonical project #14 -- AI Email Digest System.
 // Internal, operational. Used daily by Preisser Solutions leadership.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

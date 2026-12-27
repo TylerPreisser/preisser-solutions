@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/manufacturing
+ * INDUSTRY PAGE: /industries/manufacturing
  *
- * No named case study yet — frame as "positioned to serve" with
+ * No named case study yet: frame as "positioned to serve" with
  * cross-industry capability. Targets queries like "OEE dashboard
  * Kansas manufacturer", "shop floor data collection custom",
  * "NetSuite integration Kansas", "custom inventory system small manufacturer".

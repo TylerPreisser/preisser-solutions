@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #23 — tylerpreisser.com (Tyler's personal/professional site).
+// Canonical project #23 -- tylerpreisser.com (Tyler's personal/professional site).
 // Tyler's own build. Founder presence layer. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "tyler-preisser-site",

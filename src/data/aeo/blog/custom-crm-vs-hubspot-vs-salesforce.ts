@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "blog/custom-crm-vs-hubspot-vs-salesforce",

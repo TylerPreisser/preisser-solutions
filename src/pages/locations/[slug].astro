@@ -1,0 +1,163 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LocationPage from "@/components/location/LocationPage.astro";
+import { ALL_LOCATIONS, ALL_LOCATION_SLUGS } from "@/data/locations";
+import { siteConfig } from "@/data/site-config";
+import { ORG_ID, WEBSITE_ID } from "@/lib/seo/schema";
+import type { LocationPageData } from "@/types/location";
+import "@/styles/pages/locations.css";
+
+export const getStaticPaths = (() => {
+  return ALL_LOCATIONS.map((location) => ({
+    params: { slug: location.slug },
+    props: { location },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  location: LocationPageData;
+}
+
+const { location } = Astro.props;
+const url = `${siteConfig.url}/locations/${location.slug}`;
+const datePublished = location.datePublished ?? "2026-05-20";
+const dateModified = location.dateModified ?? datePublished;
+const cityState = `${location.city}, ${location.state}`;
+
+const geoBlock = location.coordinates
+  ? {
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: location.coordinates.lat,
+        longitude: location.coordinates.lng,
+      },
+    }
+  : {};
+
+const webPageSchema: Record<string, unknown> = {
+  "@type": "WebPage",
+  "@id": `${url}#webpage`,
+  url,
+  name: location.metaTitle,
+  description: location.metaDescription,
+  inLanguage: "en-US",
+  datePublished,
+  dateModified,
+  isPartOf: { "@id": WEBSITE_ID },
+  breadcrumb: { "@id": `${url}#breadcrumb` },
+  about: { "@id": `${url}#localbusiness` },
+  mainEntity: { "@id": `${url}#localbusiness` },
+};
+
+const breadcrumbListSchema: Record<string, unknown> = {
+  "@type": "BreadcrumbList",
+  "@id": `${url}#breadcrumb`,
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: siteConfig.url,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Locations",
+      item: `${siteConfig.url}/locations`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: cityState,
+      item: url,
+    },
+  ],
+};
+
+const cityLocalBusinessSchema: Record<string, unknown> = {
+  "@type": "LocalBusiness",
+  "@id": `${url}#localbusiness`,
+  name: siteConfig.name,
+  url,
+  description: location.hero.answerParagraph,
+  image: `${siteConfig.url}${siteConfig.meta.ogImage}`,
+  telephone: siteConfig.contact.phone,
+  email: siteConfig.contact.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: siteConfig.contact.city,
+    addressRegion: siteConfig.contact.regionCode,
+    addressCountry: siteConfig.contact.country,
+  },
+  areaServed: {
+    "@type": "City",
+    name: cityState,
+    ...geoBlock,
+  },
+  parentOrganization: { "@id": ORG_ID },
+};
+
+const cityServiceSchema: Record<string, unknown> = {
+  "@type": "Service",
+  "@id": `${url}#service`,
+  name: `Web Development, AI Automation & Local SEO in ${cityState}`,
+  provider: { "@id": ORG_ID },
+  serviceType: "Web development, AI automation, local SEO",
+  areaServed: {
+    "@type": "City",
+    name: cityState,
+    ...geoBlock,
+  },
+  description: location.hero.answerParagraph,
+  url,
+};
+
+const cityPlaceSchema: Record<string, unknown> = {
+  "@type": "Place",
+  "@id": `${url}#place`,
+  name: cityState,
+  ...geoBlock,
+  ...(location.region
+    ? {
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: `${location.region}, ${location.state}`,
+        },
+      }
+    : {}),
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  webPageSchema,
+  breadcrumbListSchema,
+  cityLocalBusinessSchema,
+  cityServiceSchema,
+  cityPlaceSchema,
+];
+
+if (location.faq.length > 0) {
+  jsonLd.push({
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: location.faq.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: entry.answer,
+      },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={location.metaTitle}
+  description={location.metaDescription}
+  canonicalPath={`/locations/${location.slug}`}
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <LocationPage data={location} allLocationSlugs={ALL_LOCATION_SLUGS} />
+</BaseLayout>

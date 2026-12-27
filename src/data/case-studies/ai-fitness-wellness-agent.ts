@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #13 — Custom AI Fitness & Wellness Agent.
+// Canonical project #13 -- Custom AI Fitness & Wellness Agent.
 // Internal proof of concept. No client outcomes claimed.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

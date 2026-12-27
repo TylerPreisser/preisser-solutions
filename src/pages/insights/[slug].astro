@@ -1,0 +1,19 @@
+---
+import AeoPage from "@/components/aeo/AeoPage.astro";
+import { insightAeoEntries } from "@/data/aeo";
+import type { AeoRouteEntry } from "@/types/aeo";
+
+export function getStaticPaths() {
+  return insightAeoEntries.map((entry) => ({
+    params: { slug: entry.routeSlug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: AeoRouteEntry;
+}
+
+const { entry } = Astro.props;
+---
+<AeoPage entry={entry} />

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/hvac-ai-receptionist
+ * INDUSTRY PAGE: /industries/hvac-ai-receptionist
  *
  * Target query: "AI receptionist for HVAC business" and variants.
  * Sibling to /industries/hvac (broader HVAC service page).

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/business-automation-hays-ks
+ * SERVICE PAGE: /services/business-automation-hays-ks
  *
  * Target query: "business automation Hays KS" and variants.
  * Local twin of the /business-automation umbrella page, scoped for Hays and

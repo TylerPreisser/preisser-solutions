@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #19 — AI Trend & Behavioral Analysis.
+// Canonical project #19 -- AI Trend & Behavioral Analysis.
 // Capability. The analytical backbone behind Alpha Matrix and MarCommand.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

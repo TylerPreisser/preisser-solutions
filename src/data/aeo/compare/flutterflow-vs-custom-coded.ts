@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/flutterflow-vs-custom-coded",
@@ -53,6 +53,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom-Coded Mobile App",
   comparisonTable: {
     competitorName: "FlutterFlow",
     headerNote:

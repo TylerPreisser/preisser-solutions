@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * PREMIUM POSITIONING PAGE — /premium-web-development-kansas
+ * PREMIUM POSITIONING PAGE: /premium-web-development-kansas
  *
  * Per the v2 searcher loop finding: "premium / high-end" vocabulary is
  * COMPLETELY UNCLAIMED in Western Kansas. Every "premium tech company near me",

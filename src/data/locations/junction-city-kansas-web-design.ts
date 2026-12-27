@@ -10,7 +10,7 @@ export const locationData: LocationPageData = {
 
   metaTitle: "Junction City, KS Web Design & Software",
   metaDescription:
-    "Custom websites, web apps, and AI automation for Junction City, Kansas: built by a Hays-based firm for the Fort Riley market.",
+    "Custom websites, web apps, and AI automation for Junction City, Kansas: built by a Hays-based firm for the Geary County market.",
 
   datePublished: "2026-05-21",
   dateModified: "2026-05-21",
@@ -19,9 +19,9 @@ export const locationData: LocationPageData = {
     eyebrow: "Serving Junction City, Kansas",
     h1: "Custom Software and Websites for Junction City Businesses",
     subheadline:
-      "Custom web apps, AI automation, and websites for Geary County's Fort Riley-adjacent economy: a dense, underserved B2B market.",
+      "Custom web apps, AI automation, and websites for Geary County's defense, trades, and service economy: a dense, underserved B2B market.",
     answerParagraph:
-      "Preisser Solutions serves Junction City, Kansas businesses with custom software, AI automation, custom websites, dashboards, and local SEO and AI-search optimization. Junction City's economy is anchored by Fort Riley (one of the largest Army installations in the country): which drives a high-density mix of defense contractors, trades, retail, and professional services that consistently need custom operational tooling. Based in Hays, roughly 130 miles west, we deliver remotely and travel for projects of meaningful scope.",
+      "Preisser Solutions serves Junction City, Kansas businesses with custom software, AI automation, custom websites, dashboards, and local SEO and AI-search optimization. Junction City's economy is anchored by regional defense and government-contracting activity, driving a high-density mix of contractors, trades, retail, and professional services that consistently need custom operational tooling. Based in Hays, roughly 130 miles west, we deliver remotely and travel for projects of meaningful scope.",
   },
 
   nearbyAreas: [
@@ -31,7 +31,7 @@ export const locationData: LocationPageData = {
     { name: "Salina, KS", href: "/locations/salina-kansas", distanceLabel: "70 mi W" },
     { name: "Milford, KS", distanceLabel: "5 mi N" },
     { name: "Herington, KS", distanceLabel: "30 mi SE" },
-    { name: "Fort Riley, KS", distanceLabel: "5 mi N" },
+    { name: "Ogden, KS", distanceLabel: "10 mi E" },
     { name: "Hays, KS", href: "/locations/hays-kansas", distanceLabel: "130 mi W" },
   ],
 
@@ -39,7 +39,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Fort Riley adjacency creates a unique B2B environment: defense contractors, military-family services, and trades operators all have distinct operational software needs that standard templates don't address.",
+    "Geary County's defense-adjacent economy creates a unique B2B environment: government contractors, military-family services, and trades operators all have distinct operational software needs that standard templates don't address.",
     "Junction City is frequently overlooked by larger metro agencies. A Kansas-based firm that serves the full I-70 corridor fills a real gap in the local digital-services market.",
     "Custom code with full ownership. Defense-contractor and trades operators benefit from software that reflects their specific workflow rather than generalized SaaS assumptions.",
   ],
@@ -66,7 +66,7 @@ export const locationData: LocationPageData = {
     {
       question: "What does Preisser Solutions build for Junction City businesses?",
       answer:
-        "Custom web applications, internal tools, dashboards, AI automation, custom websites, and local search optimization. Fort Riley-adjacent businesses often need custom operational tools that standard platforms don't support.",
+        "Custom web applications, internal tools, dashboards, AI automation, custom websites, and local search optimization. Geary County businesses and defense-adjacent contractors often need custom operational tools that standard platforms don't support.",
     },
     {
       question: "Can Preisser Solutions build software for a Junction City defense contractor or government services firm?",
@@ -76,7 +76,7 @@ export const locationData: LocationPageData = {
     {
       question: "Do you offer local SEO for Junction City trades and service businesses?",
       answer:
-        "Yes. Trades operators and service businesses near Fort Riley benefit significantly from local SEO and AI-search optimization. The military-community market searches actively for local service providers.",
+        "Yes. Trades operators and service businesses across Junction City and Geary County benefit significantly from local SEO and AI-search optimization. The local and military-family market searches actively for trusted service providers.",
     },
     {
       question: "What makes Preisser Solutions a better choice than a Topeka or Manhattan agency for Junction City?",

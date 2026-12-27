@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #8 — Wife Supply Co.
+// Canonical project #8 -- Wife Supply Co.
 // Tyler's own build. STATUS FLAG: do not claim paying customers / revenue / live
 // commerce without confirming with Tyler. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

@@ -7,7 +7,7 @@ import {
 
 /**
  * /locations/wakeeney-kansas-web-design
- * WaKeeney, KS — Trego County. I-70 corridor.
+ * WaKeeney, KS: Trego County. I-70 corridor.
  */
 export const locationData: LocationPageData = {
   slug: "wakeeney-kansas-web-design",

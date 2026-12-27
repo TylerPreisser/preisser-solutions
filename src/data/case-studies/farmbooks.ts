@@ -1,13 +1,13 @@
 import type { CaseStudyData } from "@/types/case-study";
 import { stages } from "@/data/demos/farmbooks";
 
-// FarmBooks — flagship AI Integration + Business Automation platform.
+// FarmBooks -- flagship AI Integration + Business Automation platform.
 // Photograph a farm bill, get Schedule-F-ready books. Live at farm-books.com
 // (Next.js 15 PWA on Cloudflare Workers) backed by a Python FastAPI extraction
 // engine on Azure Container Apps with Cosmos DB.
 //
 // SOURCE OF CLAIMS: the FarmBooks value brief,
-// docs/deliverables/farmbooks-value-brief-SOURCE.md in the FarmBooks repo —
+// docs/deliverables/farmbooks-value-brief-SOURCE.md in the FarmBooks repo --
 // an evidence-cited capability inventory with a 13-item do-not-claim list.
 // Every sentence below traces to a SHIPPED entry in it. Do not add a claim
 // from anywhere else, and specifically never: an extraction accuracy
@@ -15,7 +15,7 @@ import { stages } from "@/data/demos/farmbooks";
 // PDF export, a live-synced workbook in the customer's own tenant, a
 // one-click bulk document export, a printed Schedule F line number, or
 // auto-emailed landowner invoices. The reference client is only ever "a live
-// three-farm operation" — never a name. Per src/types/case-study.ts, no
+// three-farm operation" -- never a name. Per src/types/case-study.ts, no
 // dollar amounts appear here, so the measured error figures stay on the
 // FarmBooks site and out of this file.
 export const caseStudy: CaseStudyData = {
@@ -25,6 +25,7 @@ export const caseStudy: CaseStudyData = {
     "Photograph a farm bill and get Schedule-F-ready books. The line amounts have to equal the printed total within two cents, or a person looks at it first.",
   datePublished: "2026-07-20",
   dateModified: "2026-08-27",
+  ogImage: "/images/case-studies/farmbooks-og.jpg",
 
   category: "AI Integration • Business Automation",
   clientName: "FarmBooks",

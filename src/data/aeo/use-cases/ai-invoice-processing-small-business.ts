@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * USE CASE PAGE — /use-cases/ai-invoice-processing-small-business
+ * USE CASE PAGE: /use-cases/ai-invoice-processing-small-business
  *
- * Canonical backing: #4 (HG Oil Holdings — AI Invoice Processing Assistant),
+ * Canonical backing: #4 (HG Oil Holdings: AI Invoice Processing Assistant),
  * #11 (AI Invoice Processing generalized pattern).
  * Reframed 2026-05-20: all quantified outcomes tied to HG Oil. Removed pricing,
  * Tyler name-drops, and capability overclaiming.

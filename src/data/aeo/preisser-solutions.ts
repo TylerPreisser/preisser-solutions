@@ -1,8 +1,8 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 import { siteConfig, missionStatement } from "@/data/site-config";
 
 /**
- * MASTER BRAND DEFENSE PAGE — /preisser-solutions
+ * MASTER BRAND DEFENSE PAGE: /preisser-solutions
  *
  * Owns every variant of the brand search:
  * - "Preisser Solutions"
@@ -19,7 +19,7 @@ import { siteConfig, missionStatement } from "@/data/site-config";
 export const pageData: AeoPageData = {
   slug: "preisser-solutions",
   tier: "brand_defense",
-  metaTitle: "About Preisser Solutions | Hays, KS",
+  metaTitle: "About the Firm: Hays, Kansas",
   metaDescription:
     "Preisser Solutions is a Hays, Kansas custom software firm. Premium custom websites, web apps, business automation, AI agents, and dashboards.",
   eyebrow: "About Preisser Solutions",

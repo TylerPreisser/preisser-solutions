@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/akeratos
+ * COMPARISON DEFENSE: /compare/akeratos
  *
- * Akeratos LLC (akeratos.net) — Wichita-based industrial robotics /
+ * Akeratos LLC (akeratos.net): Wichita-based industrial robotics /
  * physical automation firm.
  *
  * NOT a head-to-head competitor. They do industrial/physical automation;

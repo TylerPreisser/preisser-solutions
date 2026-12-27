@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/squarespace-vs-custom",
@@ -53,6 +53,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom Website",
   comparisonTable: {
     competitorName: "Squarespace",
     headerNote:

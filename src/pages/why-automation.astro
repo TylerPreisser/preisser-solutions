@@ -1,0 +1,111 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { automationBenefits } from "@/data/services";
+import { siteConfig } from "@/data/site-config";
+import { ORG_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/seo/schema";
+import "@/styles/pages/why-automation.css";
+
+const WHY_DESCRIPTION =
+  "Why Kansas businesses automate repetitive work: fewer errors, freed-up staff, and growth without new headcount. The case for business automation.";
+
+const url = `${siteConfig.url}/why-automation`;
+
+const badgeThemes = [
+  "blue",
+  "green",
+  "indigo",
+  "orange",
+  "amber",
+  "rose",
+  "blue",
+  "green",
+  "indigo",
+] as const;
+
+const webPageSchema: Record<string, unknown> = {
+  "@type": "WebPage",
+  "@id": `${url}#webpage`,
+  url,
+  name: "Why Automate Your Business?",
+  description: WHY_DESCRIPTION,
+  inLanguage: "en-US",
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": ORG_ID },
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  webPageSchema,
+  breadcrumbSchema([{ name: "Why Automate Your Business?", url }]),
+];
+---
+
+<BaseLayout
+  title="Why Automate Your Business"
+  description={WHY_DESCRIPTION}
+  canonicalPath="/why-automation"
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <div class="ps-page-wrapper">
+    <div class="ps-page-hero">
+      <div class="ps-container">
+        <div class="ps-page-hero-content">
+          <span class="ps-eyebrow">The Case for Automation</span>
+          <h1>Why Automate Your Business?</h1>
+          <p>
+            Automation isn&rsquo;t just about efficiency; it&rsquo;s about freeing your
+            team to do the work that actually moves the needle.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section ps-section-light">
+      <div class="ps-container">
+        <div class="ps-why-grid">
+          {automationBenefits.map((benefit, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            const theme = badgeThemes[idx % badgeThemes.length];
+            return (
+              <article class="ps-why-card ps-card">
+                <div class="ps-why-card__head">
+                  <div
+                    class={`ps-why-card__num ps-why-card__num--${theme}`}
+                    aria-hidden="true"
+                  >
+                    {num}
+                  </div>
+                  <h2 class="ps-why-card__title">{benefit.title}</h2>
+                </div>
+                <p class="ps-why-card__desc">{benefit.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <section class="ps-why-cta" aria-labelledby="why-cta-heading">
+      <div class="ps-why-cta__glow" aria-hidden="true"></div>
+      <div class="ps-why-cta__content">
+        <span class="ps-eyebrow">Ready to Automate?</span>
+        <h2 id="why-cta-heading" class="ps-why-cta__heading">
+          Most Businesses Have Tasks That Could Run Without Manual Chasing
+        </h2>
+        <p class="ps-why-cta__body">
+          Let&rsquo;s identify yours and build a system that handles the routine work so
+          your team can focus on what actually needs their judgment.
+        </p>
+        <div class="ps-why-cta__buttons">
+          <a href="/contact" class="ps-btn ps-btn-primary">
+            Reach out
+            <span class="ps-btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/roi-calculator" class="ps-btn ps-btn-secondary">
+            Calculate My Automation ROI
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

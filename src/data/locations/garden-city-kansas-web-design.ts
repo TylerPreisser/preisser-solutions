@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/garden-city-kansas-web-design
- * Garden City, KS — Finney County. Southwest Kansas. Web design intent variant.
+ * Garden City, KS: Finney County. Southwest Kansas. Web design intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "garden-city-kansas-web-design",

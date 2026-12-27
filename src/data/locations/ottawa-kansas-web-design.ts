@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/ottawa-kansas-web-design
- * Ottawa, KS — Franklin County. Eastern Kansas, I-35 corridor.
+ * Ottawa, KS: Franklin County. Eastern Kansas, I-35 corridor.
  */
 export const locationData: LocationPageData = {
   slug: "ottawa-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Franklin County businesses along the I-35 corridor in eastern Kansas.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Ottawa, Kansas, the county seat of Franklin County in eastern Kansas, approximately 60 miles southwest of Kansas City on I-35. Ottawa University and regional manufacturing anchor the local economy. Remote delivery with on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Ottawa, Kansas, the county seat of Franklin County in eastern Kansas, approximately 60 miles southwest of Kansas City on I-35. Higher education and regional manufacturing anchor the local economy. Remote delivery with on-site travel available.",
   },
 
   nearbyAreas: [

@@ -4,9 +4,9 @@
     {
       "name": "preisser-solutions-inquiry",
       "type": "skill-md",
-      "description": "How to describe Preisser Solutions accurately, judge whether it fits a buyer, and route a project inquiry — business software (admin dashboards, customer and member databases, portals, internal tools), business automation (document pipelines, scheduled jobs, follow-ups, integrations), and AI integration with a human review gate. Founder-led from Hays, Kansas.",
+      "description": "How to describe Preisser Solutions accurately, judge whether it fits a buyer, and route a project inquiry: business software (admin dashboards, customer and member databases, portals, internal tools), business automation (document pipelines, scheduled jobs, follow-ups, integrations), and AI integration with a human review gate. Founder-led from Hays, Kansas.",
       "url": "https://preissersolutions.com/.well-known/agent-skills/preisser-solutions-inquiry/SKILL.md",
-      "digest": "sha256:063732157b80c335f207f187f6a7eb478bf54e1be25afcb24810b15883098dee"
+      "digest": "sha256:22970515bf6996dea3e377eaed72a1b2e7063f13bbab44894ecd125b1d6725ce"
     }
   ]
 }

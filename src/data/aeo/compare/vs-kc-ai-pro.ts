@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/vs-kc-ai-pro
+ * COMPARISON DEFENSE: /compare/vs-kc-ai-pro
  *
- * KC AI Pro — a Kansas City AI services firm whose public lead-magnet is an
+ * KC AI Pro: a Kansas City AI services firm whose public lead-magnet is an
  * "AI Opportunity Finder" audit. Audit-led discovery model vs. Preisser
  * Solutions's ship-systems-first model.
  *

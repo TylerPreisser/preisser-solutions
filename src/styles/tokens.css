@@ -1,0 +1,205 @@
+/* Self-hosted OFL variable .woff2 fonts (100% offline builds, zero Google Fonts fetches) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+}
+
+@layer tokens {
+  :root {
+    /* Typography families */
+    --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-inter);
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pt-f-fraunces: "Fraunces", Georgia, serif;
+    --pt-f-figtree: "Figtree", system-ui, sans-serif;
+    --pt-f-bricolage: "Bricolage Grotesque", Arial, sans-serif;
+
+    /* Brand colors (sampled directly from ps-logo.webp) */
+    --color-primary: #1590FF;
+    --color-primary-rgb: 21, 144, 255;
+    --color-primary-hover: #0D76D6;
+    --color-primary-glow: rgba(21, 144, 255, 0.2);
+    --color-primary-strong: #0C6FC9;
+    --color-primary-strong-hover: #0B68BE;
+
+    /* Core neutrals & status colors */
+    --color-dark: #0A1628;
+    --color-dark-surface: #0F1D30;
+    --color-dark-alt: #0B1E35;
+    --color-light: #F6F9FC;
+    --color-white: #FFFFFF;
+    --color-cyan: #80E9FF;
+    --color-green: #00D4AA;
+    --color-green-strong: #0B7A61;
+    --color-danger: #DF1B41;
+
+    /* Text scales */
+    --color-text-dark-primary: #FFFFFF;
+    --color-text-dark-secondary: #94A3B8;
+    --color-text-dark-muted: #64748B;
+    --color-text-dark-muted-text: #8A97AC;
+    --color-text-light-primary: #0A1628;
+    --color-text-light-secondary: #475569;
+    --color-text-light-muted: #64748B;
+
+    /* Borders */
+    --color-border-light: #E2E8F0;
+    --color-border-dark: rgba(255, 255, 255, 0.08);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.12), 0 8px 20px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 0 40px rgba(var(--color-primary-rgb), 0.2);
+
+    /* Layout & radii */
+    --nav-height: 88px;
+    --container-max: 1200px;
+    --container-padding: 24px;
+    --section-py-desktop: 100px;
+    --section-py-mobile: 60px;
+    --radius-card: 16px;
+    --radius-btn: 12px;
+    --radius-sm: 8px;
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    /* Semantic theme tokens: dark mode default */
+    --theme-bg-primary: #0A1628;
+    --theme-bg-secondary: #0F1D30;
+    --theme-bg-card: rgba(255, 255, 255, 0.05);
+    --theme-text-primary: #FFFFFF;
+    --theme-text-secondary: #94A3B8;
+    --theme-text-muted: #8A97AC;
+    --theme-accent-text: var(--color-primary);
+    --theme-success-text: var(--color-green);
+    --theme-border: rgba(255, 255, 255, 0.08);
+    --theme-nav-bg: rgba(10, 22, 40, 0.95);
+    --theme-nav-shadow:
+      0 30px 60px -50px rgba(0, 0, 0, 0.1),
+      0 30px 60px -10px rgba(50, 50, 93, 0.25);
+    --theme-section-switchable: #0A1628;
+    --theme-section-alt: #0A1628;
+    --theme-section-transparent: rgba(10, 22, 40, 0);
+    --ps-chip-active-shadow: 0 8px 30px rgba(var(--color-primary-rgb), 0.25);
+    --ps-eyebrow-color: var(--color-cyan);
+    --theme-card-bg: rgba(255, 255, 255, 0.03);
+    --theme-card-border: rgba(255, 255, 255, 0.08);
+    --theme-result-card-bg: #0F1D30;
+    --theme-result-card-border: rgba(255, 255, 255, 0.08);
+    --theme-result-card-industry-bg: rgba(255, 255, 255, 0.06);
+    --theme-dialog-bg: #0F1D30;
+    --theme-dialog-stat-bg: rgba(255, 255, 255, 0.04);
+    --theme-dialog-stat-border: rgba(255, 255, 255, 0.07);
+    --theme-dialog-overlay: rgba(10, 22, 40, 0.85);
+    --theme-carousel-btn-bg: rgba(255, 255, 255, 0.08);
+    --theme-carousel-btn-border: rgba(255, 255, 255, 0.12);
+    --theme-carousel-btn-color: rgba(255, 255, 255, 0.8);
+    --theme-art-ground-a: #0A1628;
+    --theme-art-ground-b: #0C1E3A;
+    --theme-art-veil-rgb: 10, 22, 40;
+  }
+
+  [data-theme="light"] {
+    --theme-bg-primary: #FFFFFF;
+    --theme-bg-secondary: #F6F9FC;
+    --theme-bg-card: #FFFFFF;
+    --theme-text-primary: #0A1628;
+    --theme-text-secondary: #475569;
+    --theme-text-muted: #64748B;
+    --theme-accent-text: #0C6FC9;
+    --theme-success-text: #07795F;
+    --theme-border: #E2E8F0;
+    --theme-nav-bg: rgba(255, 255, 255, 0.95);
+    --theme-nav-shadow:
+      0 2px 24px rgba(0, 0, 0, 0.06),
+      0 1px 4px rgba(0, 0, 0, 0.04);
+    --theme-section-switchable: #FFFFFF;
+    --theme-section-alt: #FFFFFF;
+    --theme-section-transparent: rgba(255, 255, 255, 0);
+    --ps-chip-active-shadow: 0 8px 30px rgba(var(--color-primary-rgb), 0.2);
+    --ps-eyebrow-color: var(--theme-accent-text);
+    --theme-card-bg: #FFFFFF;
+    --theme-card-border: #E2E8F0;
+    --theme-result-card-bg: #FFFFFF;
+    --theme-result-card-border: #E2E8F0;
+    --theme-result-card-industry-bg: #F6F9FC;
+    --theme-dialog-bg: #FFFFFF;
+    --theme-dialog-stat-bg: #F6F9FC;
+    --theme-dialog-stat-border: rgba(0, 0, 0, 0.07);
+    --theme-dialog-overlay: rgba(229, 237, 245, 0.9);
+    --theme-carousel-btn-bg: #FFFFFF;
+    --theme-carousel-btn-border: rgba(0, 0, 0, 0.12);
+    --theme-carousel-btn-color: #0A1628;
+    --theme-art-ground-a: #F0F4F8;
+    --theme-art-ground-b: #E8EDF3;
+    --theme-art-veil-rgb: 236, 241, 247;
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --nav-height: 80px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    :root {
+      --container-padding: 16px;
+    }
+  }
+}

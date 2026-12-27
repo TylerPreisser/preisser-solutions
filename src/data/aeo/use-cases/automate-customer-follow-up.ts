@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * USE CASE PAGE — /use-cases/automate-customer-follow-up
+ * USE CASE PAGE: /use-cases/automate-customer-follow-up
  *
- * Canonical backing: #1 (Cassidy HVAC — AI Customer Reactivation Engine).
+ * Canonical backing: #1 (Cassidy HVAC: AI Customer Reactivation Engine).
  * Reframed 2026-05-20: all quantified outcomes tied to Cassidy HVAC case study.
  * Removed pricing, Tyler name-drops, fabricated client references.
  * Removed stale internal link to deleted /use-cases/lead-tracking-website-google-ads.

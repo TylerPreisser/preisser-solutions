@@ -1,14 +1,14 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/adams-brown
+ * COMPARISON DEFENSE: /compare/adams-brown
  *
  * Compares Preisser Solutions to Adams Brown Technology Specialists
  * (adamsbrowntech.com). Adams Brown is a multi-office Kansas
  * accounting/IT/consulting firm that acquired The Technology Specialist
  * in 2023. They rank for "Kansas IT" and overlap with Preisser brand SERPs.
  *
- * Tone: fair to Adams Brown — they are a real, established firm —
+ * Tone: fair to Adams Brown: they are a real, established firm  - 
  * but make Preisser Solutions's distinct positioning clear.
  */
 export const pageData: AeoPageData = {

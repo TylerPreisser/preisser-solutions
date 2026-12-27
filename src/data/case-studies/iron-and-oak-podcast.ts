@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #7 — The Iron and Oak Podcast.
+// Canonical project #7 -- The Iron and Oak Podcast.
 // Tyler's own build. Co-hosted with Lincoln Myers (publishable).
 export const caseStudy: CaseStudyData = {
   slug: "iron-and-oak-podcast",

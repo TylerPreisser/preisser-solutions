@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductCatalog from "@/components/product/ProductCatalog.astro";
+import {
+  PRODUCTS_HUB_DESCRIPTION,
+  productSummaries,
+} from "@/data/products/index";
+import { siteConfig } from "@/data/site-config";
+import { WEBSITE_ID, breadcrumbSchema } from "@/lib/seo/schema";
+import "@/styles/pages/products.css";
+
+const url = `${siteConfig.url}/products`;
+
+const collectionSchema: Record<string, unknown> = {
+  "@type": "CollectionPage",
+  "@id": `${url}#collection`,
+  url,
+  name: "Product Catalog: Preisser Solutions",
+  description:
+    "Production-grade AI products built from real client engagements. Each product is a packaged capability; scope it for your business and deploy.",
+  inLanguage: "en-US",
+  isPartOf: { "@id": WEBSITE_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: productSummaries.length,
+    itemListElement: productSummaries.map((product, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${siteConfig.url}/products/${product.slug}`,
+      name: product.name,
+    })),
+  },
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  collectionSchema,
+  breadcrumbSchema([{ name: "Products", url }]),
+];
+---
+
+<BaseLayout
+  title="Products"
+  description={PRODUCTS_HUB_DESCRIPTION}
+  canonicalPath="/products"
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <ProductCatalog products={productSummaries} />
+</BaseLayout>

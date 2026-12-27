@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/atchison-kansas-web-design
- * Atchison, KS — Atchison County. Northeast Kansas, Missouri River.
+ * Atchison, KS: Atchison County. Northeast Kansas, Missouri River.
  */
 export const locationData: LocationPageData = {
   slug: "atchison-kansas-web-design",

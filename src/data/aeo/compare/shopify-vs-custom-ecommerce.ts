@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/shopify-vs-custom-ecommerce",
@@ -53,6 +53,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom E-commerce",
   comparisonTable: {
     competitorName: "Shopify",
     headerNote:

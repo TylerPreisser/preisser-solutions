@@ -1,6 +1,6 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
-/** SERVICE HUB — /ai-agents (live JSON-LD: "AI Agent Development") */
+/** SERVICE HUB: /ai-agents (live JSON-LD: "AI Agent Development") */
 export const pageData: AeoPageData = {
   slug: "ai-agents",
   tier: "service_detail",

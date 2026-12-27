@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * PRESS PAGE — /press
+ * PRESS PAGE: /press
  *
  * Public-facing press kit + master press release destination.
  * Linked by all journalist pitches and PRWeb release.
@@ -49,7 +49,6 @@ export const pageData: AeoPageData = {
         "Founder & Sole Technical Lead: Tyler Preisser",
         "Headquarters: Hays, Kansas (Ellis County, ZIP 67601)",
         "Service area: Kansas + select remote clients nationwide",
-        "5 service lines: Custom Websites, Web Applications, Business Automation, AI Agents, Dashboards",
         "5 service lines: Custom Websites, Web Applications, Business Automation, AI Agents, Dashboards",
         "Named clients: Cassidy HVAC, HG Oil Holdings, Iron and Oak Podcast, Wife Supply Co",
         "Brand collision note: NOT affiliated with Helios-Preisser GmbH (German measuring tools), pressertech.us (automotive tuning), Preiser Inc (model trains), or Preiser Scientific (lab supply)",

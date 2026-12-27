@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/wichita-kansas-custom-software
- * Wichita, KS — Sedgwick County. Custom software intent variant.
+ * Wichita, KS: Sedgwick County. Custom software intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "wichita-kansas-custom-software",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Custom web applications, dashboards, internal tools, and AI automation built for Wichita's aerospace, manufacturing, healthcare, and professional-services markets.",
     answerParagraph:
-      "Preisser Solutions builds custom software for businesses in Wichita, Kansas, a Sedgwick County metro of approximately 397,000 and Kansas's largest city, anchored by aviation and aerospace manufacturing (Spirit AeroSystems, Textron Aviation, Bombardier Learjet), healthcare, and professional services. Custom web applications, operational tools, dashboards, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
+      "Preisser Solutions builds custom software for businesses in Wichita, Kansas, a Sedgwick County metro of approximately 397,000 and Kansas's largest city, anchored by aviation and aerospace manufacturing, healthcare, and professional services. Custom web applications, operational tools, dashboards, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
   },
 
   nearbyAreas: [

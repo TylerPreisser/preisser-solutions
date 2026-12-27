@@ -1,22 +1,6 @@
-// FarmBooks' showcase (ADR-0022): their website, then Impact, the story of
-// what the bookkeeping engine does, told as text.
-//
-// Website capture: https://farm-books.com as it stands, 2026-11-01, Playwright
-// Chromium, desk 1440 css at 1x, phone 390 at 2x (iPhone 13 UA). Two sections,
-// stitched: the hero, and "What it catches" whole, with the site's own three
-// scenarios 01, 02 and 03 (round 11, critique r10 MF4). Scenario 01's printed
-// lines add to $10,649.75 against an $11,059.75 total, off by $410.00 (re-summed
-// from the live HTML). The section was shot in pieces while each was on screen,
-// because its rows reveal on scroll.
-//
-// Impact (ADR-0022 §3): every number is a fact<oracle>() or figure<oracle>();
-// the oracle note is a type argument, checked at build and never shipped. The
-// precise citation for each is kept outside this public repo.
-// Now-only numbers: the bookkeeper's old way has no counted before.
-// Left out on purpose: any hours saved (the bookkeeper has given no figure),
-// "one crop year" (the span is unconfirmed), any dollar amount, and the errors
-// found in her old books (the owner asked for that block to come off the site).
-import type { ShowcaseClient } from "../types";
+// FarmBooks' showcase: Website, Bills walkthrough, and Impact.
+// Impact figures are sourced via compile-time fact<>() / figure<>() oracle guards.
+import type { ShowcaseClient } from "@/types/showcase";
 import { fact, figure, impactBeat } from "../impact";
 import { BILLS_NARRATION } from "../scenes/farmbooks-bills";
 
@@ -37,7 +21,6 @@ export const impact = impactBeat("farmbooks", {
     "What changed for FarmBooks. The bookkeeper used to print each bill and key it into a workbook by hand. Now every bill is read, checked against its printed total to the cent and sorted into its Schedule F tax category, and no line is left uncategorized.",
 });
 
-/** Text lines, price rows and buttons in the 390-wide phone capture (y from, y to, css px), found in its own pixels (round 11: rows with text-like edges on a flat background, 1 px margin): the two hero buttons measured whole. */
 const FB_PHONE_BANDS = [
   [23, 43], [228, 240], [260, 351], [386, 402], [413, 430], [441, 460], [469, 486], [524, 588],
   [549, 569], [596, 651], [620, 632], [674, 691], [844, 855], [874, 905], [907, 938], [965, 979],
@@ -54,7 +37,6 @@ const FB_PHONE_BANDS = [
   [3788, 3803], [3814, 3827], [3836, 3851], [3859, 3872], [3891, 3909],
 ] as const;
 
-/** Text lines, price rows and buttons in the 1440-wide desk capture (y from, y to, css px), found in its own pixels (round 11: rows with text-like edges on a flat background, 1 px margin): the two hero buttons measured whole. */
 const FB_DESK_BANDS = [
   [31, 53], [308, 319], [342, 490], [530, 551], [561, 582], [592, 608], [653, 711], [674, 693],
   [737, 752], [1012, 1023], [1045, 1089], [1092, 1127], [1173, 1192], [1201, 1220], [1229, 1248],
@@ -91,35 +73,22 @@ const client: ShowcaseClient = {
       tab: "Website",
       caption: "farm-books.com walks a farmer through the mistakes that hide on a bill.",
       desk: {
-        // The loading still, the live page framed at the frame's size just after it goes Live (2026-11-22).
-        // Recapture: npm run build && node scripts/capture-showcase-site-stills.mjs --only farmbooks
         first: { src: "/images/showcase/farmbooks-site-desk-live-319d3561.webp", width: 1220, height: 715, edge: "#ede0bc", captured: "Captured Nov 22, 2026" },
-        // ... and at an 820 tablet sheet's frame width, where the site reflows (same script, --sizes tablet).
         firstAt: [{ src: "/images/showcase/farmbooks-site-tablet-live-ffff55cb.webp", width: 794, height: 981, edge: "#f3f1eb", captured: "Captured Nov 22, 2026" }],
         stops: [
           { y: 0, holdMs: 2000, avoid: FB_DESK_BANDS },
-          // "Three ways", then 01 whole: the bill, the sum and "Off by $410.00".
           { y: 1000, holdMs: 2800, keep: [1005, 1830], avoid: FB_DESK_BANDS },
-          // 02 and 03 whole.
           { y: 1925, holdMs: 3000, keep: [1930, 2800], avoid: FB_DESK_BANDS },
         ],
       },
       phone: {
-        // The loading still, the live page framed at the frame's size just after it goes Live (2026-11-22).
-        // Recapture: npm run build && node scripts/capture-showcase-site-stills.mjs --only farmbooks
         first: { src: "/images/showcase/farmbooks-site-phone-live-e92c206b.webp", width: 376, height: 675, edge: "#ece1c0", captured: "Captured Nov 22, 2026" },
-        // ... and at a 320 phone's frame width, where the site reflows (same script, --sizes phone320).
         firstAt: [{ src: "/images/showcase/farmbooks-site-phone320-live-a157738d.webp", width: 294, height: 369, edge: "#f6f0e0", captured: "Captured Nov 22, 2026" }],
-        // Each stop shows its band whole, and no edge cuts a line, a price or a button.
         stops: [
           { y: 0, holdMs: 1400, keep: [200, 590], avoid: FB_PHONE_BANDS },
-          // "Three ways a bill costs you more than it should." and the three it names.
           { y: 836, holdMs: 1600, keep: [840, 1110], avoid: FB_PHONE_BANDS },
-          // 01: what FarmBooks did, down to "Off by $410.00".
           { y: 1500, holdMs: 2400, keep: [1660, 1920], avoid: FB_PHONE_BANDS },
-          // 02: billed for ground farmed on shares, to the $12,000.00 invoice.
           { y: 2210, holdMs: 1600, keep: [2215, 2496], avoid: FB_PHONE_BANDS },
-          // 03: the same load on the ticket and on the statement.
           { y: 3035, holdMs: 2200, toEnd: true, keep: [3040, 3396], avoid: FB_PHONE_BANDS },
         ],
       },

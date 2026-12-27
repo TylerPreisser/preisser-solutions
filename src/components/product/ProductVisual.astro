@@ -1,0 +1,250 @@
+---
+import type { ProductCategory } from "@/types/product";
+
+export interface Props {
+  slug: string;
+  category: ProductCategory;
+  size?: "card" | "hero";
+  class?: string;
+}
+
+const { slug, category, size = "card", class: className = "" } = Astro.props;
+
+const CATEGORY_COLORS: Readonly<
+  Record<ProductCategory, { primary: string; secondary: string; glow: string }>
+> = {
+  "Marketing & Growth": {
+    primary: "#80E9FF",
+    secondary: "#1590FF",
+    glow: "rgba(128, 233, 255, 0.18)",
+  },
+  "Operations & Back-Office": {
+    primary: "#00D4AA",
+    secondary: "#00A882",
+    glow: "rgba(0, 212, 170, 0.18)",
+  },
+  "Sales & Customer Service": {
+    primary: "#1590FF",
+    secondary: "#80E9FF",
+    glow: "rgba(21, 144, 255, 0.18)",
+  },
+  "Decision Intelligence": {
+    primary: "#6B7FFF",
+    secondary: "#1590FF",
+    glow: "rgba(107, 127, 255, 0.18)",
+  },
+  "Custom Builds": {
+    primary: "#94A3B8",
+    secondary: "#64748B",
+    glow: "rgba(148, 163, 184, 0.12)",
+  },
+};
+
+function slugHash(input: string, mod: number, offset = 0): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = (h * 0x01000193) >>> 0;
+  }
+  return (((h + offset) % mod) + mod) % mod;
+}
+
+const colors = CATEGORY_COLORS[category];
+const gradId = `pv-grad-${slug}`;
+const vw = size === "hero" ? 560 : 240;
+const vh = size === "hero" ? 380 : 220;
+const cx = vw / 2;
+const cy = vh / 2 - 5;
+
+const outerR = 70 + slugHash(slug, 20, 1);
+const midR = 40 + slugHash(slug, 15, 2);
+const innerR = 14 + slugHash(slug, 10, 3);
+const iconTransform = `translate(${cx - 12} ${cy - 12})`;
+---
+
+<div
+  class={`ps-prod-visual ${className}`}
+  style={`--pv-glow: ${colors.glow};`}
+>
+  <div class="ps-prod-visual__glow" aria-hidden="true"></div>
+  <svg
+    viewBox={`0 0 ${vw} ${vh}`}
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    class="ps-prod-visual__svg"
+  >
+    <defs>
+      <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color={colors.primary} stop-opacity="1" />
+        <stop offset="100%" stop-color={colors.secondary} stop-opacity="1" />
+      </linearGradient>
+    </defs>
+
+    <circle
+      cx={cx}
+      cy={cy}
+      r={outerR}
+      fill="none"
+      stroke={`url(#${gradId})`}
+      stroke-width="1.5"
+      stroke-opacity="0.45"
+      class="pv-ring-outer"
+      style={`transform-origin: ${cx}px ${cy}px;`}
+    />
+
+    <circle
+      cx={cx}
+      cy={cy}
+      r={midR}
+      fill="none"
+      stroke={colors.secondary}
+      stroke-width="1"
+      stroke-opacity="0.35"
+      stroke-dasharray="3 5"
+      class="pv-ring-mid"
+      style={`transform-origin: ${cx}px ${cy}px;`}
+    />
+
+    <circle
+      cx={cx}
+      cy={cy}
+      r={innerR}
+      fill={`url(#${gradId})`}
+      fill-opacity="0.15"
+      stroke={`url(#${gradId})`}
+      stroke-width="1.5"
+      stroke-opacity="0.8"
+      class="pv-pulse-inner"
+      style={`transform-origin: ${cx}px ${cy}px;`}
+    />
+
+    {slug === "customer-reactivation-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M20 12a8 8 0 1 1-1.93-5.13" />
+        <polyline points="21 3 21 9 15 9" />
+        <circle cx="12" cy="13" r="2" />
+        <path d="M8.5 19c.5-2 2-3 3.5-3s3 1 3.5 3" />
+      </g>
+    )}
+    {slug === "social-marketing-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <circle cx="18" cy="5" r="2.5" />
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="18" cy="19" r="2.5" />
+        <line x1="8.5" y1="11" x2="15.5" y2="6.5" />
+        <line x1="8.5" y1="13" x2="15.5" y2="17.5" />
+      </g>
+    )}
+    {slug === "customer-research-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <circle cx="10" cy="10" r="7" />
+        <line x1="15" y1="15" x2="21" y2="21" />
+        <circle cx="10" cy="9" r="2" />
+        <path d="M6.5 15c.5-2 2-2.5 3.5-2.5s3 .5 3.5 2.5" />
+      </g>
+    )}
+    {slug === "outbound-sales-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <line x1="22" y1="2" x2="11" y2="13" />
+        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+      </g>
+    )}
+    {slug === "marcommand-engine" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M12 2 A10 10 0 0 1 22 12" />
+        <path d="M12 6 A6 6 0 0 1 18 12" />
+        <path d="M12 10 A2 2 0 0 1 14 12" />
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <circle cx="12" cy="12" r="1.5" fill={colors.primary} stroke="none" />
+      </g>
+    )}
+    {slug === "invoice-processing-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <text x="12" y="16" text-anchor="middle" font-size="7" stroke={colors.primary} stroke-width="0.5" fill={colors.primary} opacity="0.9" font-family="system-ui, sans-serif" font-weight="600">$</text>
+      </g>
+    )}
+    {slug === "intelligent-inventory-monitoring" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <rect x="3" y="14" width="8" height="7" rx="1" />
+        <rect x="13" y="14" width="8" height="7" rx="1" />
+        <rect x="7" y="7" width="10" height="7" rx="1" />
+        <rect x="9" y="2" width="6" height="5" rx="1" />
+      </g>
+    )}
+    {slug === "ai-bookkeeper" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <rect x="4" y="2" width="16" height="20" rx="2" />
+        <rect x="7" y="5" width="10" height="4" rx="1" />
+        <circle cx="8" cy="13" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="12" cy="13" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="16" cy="13" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="8" cy="17" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="12" cy="17" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="16" cy="17" r="1" fill={colors.primary} stroke="none" />
+      </g>
+    )}
+    {slug === "compliance-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M12 2L4 6v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V6L12 2z" />
+        <polyline points="9 12 11 14 15 10" />
+      </g>
+    )}
+    {slug === "business-triage-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+      </g>
+    )}
+    {slug === "industry-specific-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <circle cx="9" cy="12" r="4" />
+        <circle cx="17" cy="8" r="3.5" />
+        <line x1="9" y1="8" x2="9" y2="6" />
+        <line x1="9" y1="16" x2="9" y2="18" />
+        <line x1="5" y1="12" x2="3" y2="12" />
+        <line x1="13" y1="12" x2="14.2" y2="12" />
+        <line x1="17" y1="4.5" x2="17" y2="3" />
+        <line x1="17" y1="11.5" x2="17" y2="13" />
+        <line x1="13.5" y1="8" x2="12" y2="8" />
+        <line x1="20.5" y1="8" x2="22" y2="8" />
+      </g>
+    )}
+    {slug === "ai-digital-receptionist" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5z" />
+        <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z" />
+      </g>
+    )}
+    {slug === "business-forecast-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+        <polyline points="16 7 22 7 22 13" />
+      </g>
+    )}
+    {slug === "custom-agent-development" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </g>
+    )}
+    {slug === "local-ai-deployment-agent" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <rect x="2" y="3" width="20" height="5" rx="1" />
+        <rect x="2" y="10" width="20" height="5" rx="1" />
+        <rect x="2" y="17" width="20" height="5" rx="1" />
+        <circle cx="18" cy="5.5" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="18" cy="12.5" r="1" fill={colors.primary} stroke="none" />
+        <circle cx="18" cy="19.5" r="1" fill={colors.primary} stroke="none" />
+      </g>
+    )}
+    {slug === "agentic-coding-specialists" && (
+      <g transform={iconTransform} stroke={colors.primary} stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9">
+        <rect x="2" y="3" width="20" height="18" rx="2" />
+        <polyline points="7 8 11 12 7 16" />
+        <line x1="13" y1="16" x2="17" y2="16" />
+      </g>
+    )}
+  </svg>
+</div>

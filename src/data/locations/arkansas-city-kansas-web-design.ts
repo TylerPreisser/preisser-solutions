@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/arkansas-city-kansas-web-design
- * Arkansas City, KS — Cowley County. South-central Kansas. Oklahoma border.
+ * Arkansas City, KS: Cowley County. South-central Kansas. Oklahoma border.
  */
 export const locationData: LocationPageData = {
   slug: "arkansas-city-kansas-web-design",

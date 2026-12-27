@@ -102,13 +102,13 @@ export const product: ProductData = {
     "Use this when you need a software build that follows consistent architectural decisions and coding conventions throughout rather than drifting as different parts of the project are developed.",
     "Use this when debugging an existing codebase requires systematic analysis before proposing a fix, not ad-hoc patching, but structured root-cause investigation.",
     "Use this when you need a build that can be picked up by any future agent instance without knowledge transfer: because the architectural context lives in the configuration files, not in someone's memory.",
-    "Use this when the development work is in a domain where Preisser Solutions has a tuned specialist: Next.js frontends, Claude API integrations, data pipeline architecture, or multi-agent system design.",
+    "Use this when the development work is in a domain where Preisser Solutions has a tuned specialist: web frontends, Claude API integrations, data pipeline architecture, or multi-agent system design.",
   ],
   techStack: [
     "Claude Code",
     "Claude Sonnet 4.5",
-    "Next.js / React",
     "TypeScript",
+    "React / Astro",
     "AGENTS.md / CLAUDE.md configuration",
     "Multi-agent orchestration architecture",
   ],
@@ -122,6 +122,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions deploys domain-tuned coding agents for well-specified software builds. The first conversation covers your specification, your stack, and where human-in-the-loop makes sense.",
     buttonLabel: "Scope this for my project",
-    buttonHref: "/contact?product=agentic-coding-specialists",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Agentic+Coding+Specialists",
   },
 };

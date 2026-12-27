@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/manhattan-kansas-seo
- * Manhattan, KS — Riley County. SEO / AI search intent variant.
+ * Manhattan, KS: Riley County. SEO / AI search intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "manhattan-kansas-seo",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Get found on Google, Google AI Overviews, ChatGPT, Perplexity, and Gemini: local SEO and AI-search optimization for Manhattan, Kansas businesses.",
     answerParagraph:
-      "Preisser Solutions delivers local SEO and AI-search optimization for businesses in Manhattan, Kansas, a Riley County city of 55,000, home to Kansas State University and Fort Riley. Services include Google Business Profile optimization, local pack strategy, citation building, schema markup, and AI-search citation engineering for the Manhattan-Aggieville and broader Riley County market.",
+      "Preisser Solutions delivers local SEO and AI-search optimization for businesses in Manhattan, Kansas, a Riley County city of 55,000 anchored by higher education, agribusiness, and regional services. Services include Google Business Profile optimization, local pack strategy, citation building, schema markup, and AI-search citation engineering for the Manhattan-Aggieville and broader Riley County market.",
   },
 
   nearbyAreas: [
@@ -43,7 +43,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Manhattan's KSU community creates unique local search demand: restaurants, retail, services, and tech firms all compete for student and faculty attention.",
+    "Manhattan's university community creates unique local search demand: restaurants, retail, services, and tech firms all compete for student, faculty, and local resident attention.",
     "AI-search visibility is an early-mover opportunity in Manhattan; most businesses have not yet optimized for ChatGPT or Perplexity citations.",
     "SEO infrastructure built in code, not in plugins or marketing platforms.",
   ],
@@ -66,7 +66,7 @@ export const locationData: LocationPageData = {
     {
       question: "How competitive is local SEO in Manhattan, Kansas?",
       answer:
-        "Manhattan is a university city with active local search demand, especially for food, retail, and services targeting KSU students and staff. AI-search is still an early-mover opportunity.",
+        "Manhattan is a university city with active local search demand, especially for food, retail, and services targeting students, faculty, and local residents. AI-search is still an early-mover opportunity.",
     },
     {
       question: "What is AI search optimization for a Manhattan business?",

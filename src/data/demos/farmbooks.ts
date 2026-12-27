@@ -3,14 +3,14 @@ import { business, town } from "./_invented";
 
 /**
  * FarmBooks Proof Stage fixture (ADR-0016). A pinned transplant of the FarmBooks showcase
- * (farm-books.com), sha 8cbbbb4 — see scenes/farmbooks/SOURCE.md for the full transform list.
+ * (farm-books.com), sha 8cbbbb4 -- see scenes/farmbooks/SOURCE.md for the full transform list.
  *
  * Every amount below is a plain dollar float, ported verbatim from the FarmBooks source literals
  * (which are themselves exact to the cent, never computed) rather than rewritten as integer
- * cents — see SOURCE.md "Money representation" for why. Every TOTAL is derived (a getter or a
+ * cents -- see SOURCE.md "Money representation" for why. Every TOTAL is derived (a getter or a
  * reduce), never typed a second time, so an edited line shows up as a failing invariant instead
  * of a silently wrong page. Names come only from the registry (`business`, `town`,
- * invented/farmbooks.ts) — never a literal string.
+ * invented/farmbooks.ts) -- never a literal string.
  */
 
 /* ------------------------------------------------------------------------ the read: one bill --- */
@@ -27,7 +27,7 @@ export interface ReadRegion {
 }
 
 export const TICKET_SRC = "/images/demos/farmbooks/fuel-ticket-photo.jpg";
-/** Deliberately never says the payer name printed on the photograph itself — see SOURCE.md. */
+/** Deliberately never says the payer name printed on the photograph itself -- see SOURCE.md. */
 export const TICKET_ALT =
   "A paper farm-supply invoice photographed on a truck tailgate: " +
   `${business("prairie-general-farm-supply").name}, invoice 49813, four line items for diesel, seed corn, ` +
@@ -60,7 +60,7 @@ export const READ_SORTED: readonly SortedLine[] = [
   { printed: "HYDRAULIC FLUID, 5 GAL.", category: "Repairs & Maintenance", amount: 67 },
 ];
 
-/** Sum of the four lines, and the total the bill prints — derived so they cannot drift apart. */
+/** Sum of the four lines, and the total the bill prints -- derived so they cannot drift apart. */
 export const READ_LINE_SUM = READ_SORTED.reduce((t, r) => t + r.amount, 0);
 export const READ_PRINTED_TOTAL = 700.5;
 if (Math.round(READ_LINE_SUM * 100) !== Math.round(READ_PRINTED_TOTAL * 100)) {
@@ -96,7 +96,7 @@ export interface MonthCategory {
 }
 /**
  * One June for the invented farm. `fraction` is derived below (each row's amount over the
- * largest), the shipped app's own rule, never typed — so an edited amount cannot leave a fill bar
+ * largest), the shipped app's own rule, never typed -- so an edited amount cannot leave a fill bar
  * pointing at the wrong proportion.
  */
 export const MONTH: readonly MonthCategory[] = [
@@ -123,7 +123,7 @@ export const MONTH_STEP_CAPTIONS = [
 
 /* --------------------------------------------------------------- what goes wrong: three scenarios */
 
-/** A — the co-op's own bill does not reach its own printed total. */
+/** A -- the co-op's own bill does not reach its own printed total. */
 export const COOP_BILL: readonly { label: string; amount: number }[] = [
   { label: "Anhydrous, spread", amount: 6318.0 },
   { label: "Dry blend, two fields", amount: 2204.5 },
@@ -134,14 +134,14 @@ export const COOP_LINE_SUM = COOP_BILL.reduce((t, r) => t + r.amount, 0);
 export const COOP_OVERCHARGE = 410.0;
 export const COOP_PRINTED_TOTAL = COOP_LINE_SUM + COOP_OVERCHARGE;
 
-/** B — one application billed whole to the farm, on 1/3-2/3 crop-share ground. */
+/** B -- one application billed whole to the farm, on 1/3-2/3 crop-share ground. */
 export const SHARE_APPLICATION = 12000.0;
 export const SHARE_FARM_PARTS = 1;
 export const SHARE_LANDOWNER_PARTS = 2;
 export const SHARE_FARM = (SHARE_APPLICATION * SHARE_FARM_PARTS) / (SHARE_FARM_PARTS + SHARE_LANDOWNER_PARTS);
 export const SHARE_LANDOWNER = SHARE_APPLICATION - SHARE_FARM;
 
-/** C — one load, billed once on the ticket and again on the monthly statement. */
+/** C -- one load, billed once on the ticket and again on the monthly statement. */
 export const RELIST_AMOUNT = 8412.0;
 export const RELIST_DOC = "TICKET 20441";
 
@@ -181,7 +181,7 @@ export const WORKBOOK = {
   period: "Jan–Dec 2026",
   lineItems: 61,
   // critic-FB M4: "documents read" for the whole year must never read lower than a single
-  // month's own bill count (MONTH_BILLS, "the books" beat, below) — derived from it, with a
+  // month's own bill count (MONTH_BILLS, "the books" beat, below) -- derived from it, with a
   // margin for the rest of the year, so the two figures can no longer disagree by construction.
   get documents(): number {
     return MONTH_BILLS + 4;

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/lincoln-nebraska-web-design
- * Lincoln, NE — Lancaster County. Border-state market.
+ * Lincoln, NE: Lancaster County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "lincoln-nebraska-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Custom web design, web applications, and AI automation for Lincoln's university, government, agriculture, and technology markets: delivered remotely by a Kansas-based firm.",
     answerParagraph:
-      "Preisser Solutions is a Kansas-based custom software firm serving Lincoln, Nebraska businesses remotely, with on-site travel for material engagements. Lincoln is a Lancaster County city of approximately 295,000, the state capital, and home to the University of Nebraska-Lincoln. Technology, government, agriculture, healthcare, and insurance anchor the local economy. A written proposal with your monthly price, full code ownership at launch.",
+      "Preisser Solutions is a Kansas-based custom software firm serving Lincoln, Nebraska businesses remotely, with on-site travel for material engagements. Lincoln is a Lancaster County city of approximately 295,000, serving as the state capital and a major regional university center. Technology, government, agriculture, healthcare, and insurance anchor the local economy. A written proposal with your monthly price, full code ownership at launch.",
   },
 
   nearbyAreas: [
@@ -69,7 +69,7 @@ export const locationData: LocationPageData = {
         "Higher education, government, agriculture, insurance, healthcare, and technology are the primary industries in Lincoln.",
     },
     {
-      question: "Can Preisser Solutions build tools for University of Nebraska-Lincoln vendors?",
+      question: "Can Preisser Solutions build tools for university-adjacent vendors in Lincoln?",
       answer:
         "Yes. Web applications, data portals, and operational tools for university-adjacent businesses are within standard capability.",
     },

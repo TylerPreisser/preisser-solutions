@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * PERSONAL BRAND PAGE — /tyler-preisser
+ * PERSONAL BRAND PAGE: /tyler-preisser
  *
  * Consolidates personal-brand searches:
  * - "Tyler Preisser"

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/great-bend-kansas-digital-marketing
- * Search-targeted variant — digital marketing intent.
+ * Search-targeted variant: digital marketing intent.
  */
 export const locationData: LocationPageData = {
   slug: "great-bend-kansas-digital-marketing",

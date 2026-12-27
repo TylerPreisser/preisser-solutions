@@ -1,12 +1,12 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * USE CASE PAGE — /use-cases/automate-data-entry-small-business
+ * USE CASE PAGE: /use-cases/automate-data-entry-small-business
  *
- * Canonical backing: #4 (HG Oil Holdings — AI Invoice Processing, 95% time
- * reduction, 75% accuracy improvement), #5 (Astrus Insurance — document parsing,
+ * Canonical backing: #4 (HG Oil Holdings: AI Invoice Processing, 95% time
+ * reduction, 75% accuracy improvement), #5 (Astrus Insurance: document parsing,
  * published anonymized as "MGU within the Alliant Insurance ecosystem"),
- * #6 (Sunrise Transportation — BOL/rate-confirmation parsing, published anonymized
+ * #6 (Sunrise Transportation: BOL/rate-confirmation parsing, published anonymized
  * as "Chicago-area bus transportation operator").
  * Reframed 2026-05-20: all quantified outcomes tied to canonical projects.
  * Removed pricing, Tyler name-drops, and deleted internal link to

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/dodge-city-kansas-seo
- * Dodge City, KS — Ford County. Southwest Kansas. SEO intent variant.
+ * Dodge City, KS: Ford County. Southwest Kansas. SEO intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "dodge-city-kansas-seo",

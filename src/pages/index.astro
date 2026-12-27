@@ -1,0 +1,123 @@
+---
+import "@/styles/home/bento.css";
+import "@/styles/home/work-carousel.css";
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/home/Hero.astro";
+import HowWeWork from "@/components/home/HowWeWork.astro";
+import ServicePillars from "@/components/home/ServicePillars";
+import WorkCarousel from "@/components/home/WorkCarousel";
+import MissionSection from "@/components/home/MissionSection.astro";
+import CtaSection from "@/components/home/CtaSection.astro";
+import { siteConfig } from "@/data/site-config";
+import { SERVICE_PILLARS, pillarOfferCatalogSchema } from "@/data/pillars";
+
+const primaryNavSchema: Record<string, unknown> = {
+  "@type": "ItemList",
+  "@id": `${siteConfig.url}/#primary-nav`,
+  name: "Primary navigation",
+  itemListElement: [
+    {
+      "@type": "SiteNavigationElement",
+      position: 1,
+      name: "Products",
+      url: `${siteConfig.url}/products`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 2,
+      name: "Locations",
+      url: `${siteConfig.url}/locations`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 3,
+      name: "Contact",
+      url: `${siteConfig.url}/contact`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={siteConfig.meta.title}
+  description={siteConfig.meta.description}
+  canonicalPath="/"
+  isHome={true}
+  jsonLd={[primaryNavSchema, pillarOfferCatalogSchema()]}
+>
+  <Hero />
+
+  <p class="ps-visually-hidden">
+    Preisser Solutions is a Hays, Kansas-based custom software company: business software,
+    business automation, and AI integration. We build the internal systems a business runs on
+    (admin dashboards, customer and member databases, client portals, document pipelines, and the
+    automations that connect them), purpose-built for how each business actually works, for small
+    and mid-sized businesses in Kansas and beyond.
+  </p>
+
+  <HowWeWork />
+
+  <ServicePillars client:idle />
+
+  <section class="ps-visually-hidden ps-pillar-crawler-content" aria-hidden="true">
+    <h2>Preisser Solutions Service Details</h2>
+    {SERVICE_PILLARS.map((pillar) => (
+      <div>
+        <h3>{pillar.title}</h3>
+        <p>{pillar.description}</p>
+
+        {pillar.bullets.length > 0 && (
+          <>
+            <h4>Capabilities</h4>
+            <ul>
+              {pillar.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <h4>What we build</h4>
+        <ul>
+          {pillar.serviceTiles.map((tile) => (
+            <li>
+              {tile.href ? (
+                <a href={tile.href} tabindex="-1">
+                  <strong>{tile.title}</strong>
+                </a>
+              ) : (
+                <strong>{tile.title}</strong>
+              )}
+              {": "}
+              {tile.product ? `(${tile.product}) ` : ""}
+              {tile.description}
+            </li>
+          ))}
+        </ul>
+
+        <h4>The pain we hear</h4>
+        <ul>
+          {pillar.painPoints.map((pain) => (
+            <li>{pain}</li>
+          ))}
+        </ul>
+
+        <h4>How we&apos;re different</h4>
+        <ul>
+          {pillar.differentiators.map((diff) => (
+            <li>
+              <strong>{diff.lead}</strong> {diff.body}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <WorkCarousel client:idle />
+
+  <MissionSection page="home" />
+
+  <CtaSection />
+</BaseLayout>

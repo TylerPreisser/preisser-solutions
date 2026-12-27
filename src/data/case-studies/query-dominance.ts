@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #21 — Query Dominance Agent System (SEO/GEO).
+// Canonical project #21 -- Query Dominance Agent System (SEO/GEO).
 // Internal Preisser Solutions platform. Deployable for clients.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

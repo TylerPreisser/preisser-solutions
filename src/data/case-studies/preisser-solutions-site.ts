@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #22 — preissersolutions.com (this site itself).
+// Canonical project #22 -- preissersolutions.com (this site itself).
 // Preisser Solutions' own build. Eats own dog food.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

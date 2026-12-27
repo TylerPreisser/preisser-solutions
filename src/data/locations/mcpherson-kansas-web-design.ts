@@ -81,7 +81,7 @@ export const locationData: LocationPageData = {
     {
       question: "How does Preisser Solutions pricing compare to national software vendors for McPherson businesses?",
       answer:
-        "Fixed-price custom builds are typically more cost-effective over a two-year horizon than per-seat SaaS fees on software that does not fit the operation. Full ownership means you stop paying the day the project closes.",
+        "Everything we build runs as an ongoing monthly service that covers the build, maintenance, and ongoing support, avoiding a heavy upfront capital outlay or per-seat SaaS fees on software that does not fit the operation.",
     },
   ],
 

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * R-167 (Phase 4.15) — /terms page.
+ * R-167 (Phase 4.15): /terms page.
  *
  * Terms of service boilerplate tailored to Preisser Solutions's actual
  * engagement model (custom software / AI consultancy, Kansas-based,

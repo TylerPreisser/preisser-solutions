@@ -1,0 +1,91 @@
+---
+import ProductVisual from "@/components/product/ProductVisual.astro";
+import { CATEGORY_TO_SLUG } from "@/data/products/constants";
+import type { ProductStatus, ProductSummary } from "@/types/product";
+
+export interface Props {
+  product: ProductSummary;
+  index: number;
+}
+
+const { product, index } = Astro.props;
+
+// Near-opaque dark pill over artwork ensures high contrast in both dark & light themes.
+const STATUS_CONFIG: Readonly<
+  Record<ProductStatus, { label: string; color: string; dot: string }>
+> = {
+  production: { label: "LIVE", color: "#00D4AA", dot: "#00D4AA" },
+  deployable: { label: "READY", color: "#1590FF", dot: "#1590FF" },
+  "proof-of-concept": { label: "LAB", color: "#80E9FF", dot: "#80E9FF" },
+  service: { label: "SVC", color: "#94A3B8", dot: "#94A3B8" },
+};
+
+const status = STATUS_CONFIG[product.status];
+const categorySlug = CATEGORY_TO_SLUG[product.category] ?? "custom-builds";
+const staggerDelay = Math.min(index * 40, 400);
+---
+
+<div
+  class="product-card"
+  data-category={categorySlug}
+  style={`--card-index: ${index}; animation-delay: ${staggerDelay}ms;`}
+>
+  <a
+    href={`/products/${product.slug}`}
+    class="ps-prod-card"
+    aria-label={`${product.name} ${product.tagline}`}
+  >
+    <div class="ps-prod-card__media">
+      <ProductVisual
+        slug={product.slug}
+        category={product.category}
+        size="card"
+        class="ps-prod-card__visual"
+      />
+      <div class="ps-prod-card__status-wrap">
+        <span
+          class="ps-prod-card__status"
+          style={`border-color: ${status.dot}40; color: ${status.color};`}
+        >
+          <span
+            class="ps-prod-card__status-dot"
+            style={`background: ${status.dot};`}
+          ></span>
+          {status.label}
+        </span>
+      </div>
+    </div>
+
+    <div class="ps-prod-card__body">
+      <div class="ps-prod-card__eyebrow">{product.category}</div>
+      <h3 class="ps-prod-card__title">{product.name}</h3>
+      <p class="ps-prod-card__tagline">{product.tagline}</p>
+
+      {product.headlineMetric && (
+        <div class="ps-prod-card__metric">
+          <span class="ps-prod-card__metric-value">{product.headlineMetric.value}</span>
+          <span class="ps-prod-card__metric-label">{product.headlineMetric.label}</span>
+        </div>
+      )}
+
+      <div class="ps-prod-card__cta">
+        Learn more
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="ps-prod-card__cta-arrow"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="ps-prod-card__hover-ring" aria-hidden="true"></div>
+  </a>
+</div>

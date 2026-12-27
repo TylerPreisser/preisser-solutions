@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/topeka-kansas-seo
- * Topeka, KS — SEO / AI search intent variant.
+ * Topeka, KS: SEO / AI search intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "topeka-kansas-seo",

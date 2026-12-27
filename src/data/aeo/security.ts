@@ -1,4 +1,4 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
  * /security: the page behind the footer security badges. Each badge links to

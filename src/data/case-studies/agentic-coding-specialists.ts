@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #16 — Agentic AI Coding Specialists.
+// Canonical project #16 -- Agentic AI Coding Specialists.
 // Internal Preisser Solutions toolset. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "agentic-coding-specialists",

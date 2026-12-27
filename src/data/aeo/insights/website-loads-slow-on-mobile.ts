@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/website-loads-slow-on-mobile
+ * INSIGHT ARTICLE: /insights/website-loads-slow-on-mobile
  *
  * Plain-language guide to mobile performance: causes, Core Web Vitals,
  * and when to fix versus rebuild.

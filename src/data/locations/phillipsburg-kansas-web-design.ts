@@ -28,7 +28,7 @@ export const locationData: LocationPageData = {
     { name: "Norton, KS", href: "/locations/norton-kansas-web-design", distanceLabel: "25 mi W" },
     // Smith Center has no location page. Previously linked to
     // /locations/smith-center-kansas-web-design, which 301s to the regional
-    // /locations/western-kansas-web-design — so the anchor "Smith Center, KS"
+    // /locations/western-kansas-web-design: so the anchor "Smith Center, KS"
     // landed on a page about Western Kansas generally. Dropping the href
     // instead of repointing it follows this array's own established pattern
     // (see "Stockton, KS" below, which is listed with no href for the same

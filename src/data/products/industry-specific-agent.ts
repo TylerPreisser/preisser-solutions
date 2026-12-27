@@ -13,7 +13,14 @@ export const product: ProductData = {
     "Agents built for the document flow, regulatory shape, and downstream systems of a single industry. Insurance is the worked example.",
   category: "Sales & Customer Service",
   status: "production",
-  industries: ["Insurance: managing general underwriting", "Insurance broking", "Logistics", "Healthcare", "Legal", "Manufacturing"],
+  industries: [
+    "Insurance: managing general underwriting",
+    "Insurance broking",
+    "Logistics",
+    "Healthcare",
+    "Legal",
+    "Manufacturing",
+  ],
 
   h1: "Some industries don't need a generic AI agent. They need one built for their documents, their systems, and their compliance posture.",
   subheadline:
@@ -27,7 +34,7 @@ export const product: ProductData = {
 
   whatItDoes: [
     "Some industries don't need a generic AI agent. They need one that knows the documents, the carriers, the compliance posture, and the systems of their industry. A general-purpose extraction model applied to insurance submissions, legal filings, healthcare records, or logistics manifests without industry-specific tuning produces unreliable results: because the document formats, confidence requirements, and downstream system integrations are all industry-specific.",
-    "The insurance submission processing pipeline is the worked example. Broker submissions arrive as 7–15 documents: ACORD forms (125, 126, 127, 130, 131, 137), loss runs, vehicle schedules, financial statements, and broker narratives. The agent classifies each document type, extracts structured data using dual-model cross-validation (Claude Opus primary; second model fires on any field below 0.90 confidence), and populates Salesforce records without manual entry. The architecture was delivered for an MGU within the Alliant Insurance ecosystem. In the first six months of production, zero renewals were missed.",
+    "The insurance submission processing pipeline is the worked example. Broker submissions arrive as 7-15 documents: ACORD forms (125, 126, 127, 130, 131, 137), loss runs, vehicle schedules, financial statements, and broker narratives. The agent classifies each document type, extracts structured data using dual-model cross-validation (Claude Opus primary; second model fires on any field below 0.90 confidence), and populates Salesforce records without manual entry. The architecture was delivered for an MGU within the Alliant Insurance ecosystem. In the first six months of production, zero renewals were missed.",
     "The same pattern applies to logistics (BOL and rate confirmation parsing), healthcare (clinical document extraction and coding), legal (contract review and clause extraction), and manufacturing (specification and compliance document processing). Preisser Solutions scopes industry-specific agent builds from scratch: designed around the document types, regulatory requirements, and downstream systems of one industry.",
   ],
   capabilities: [
@@ -124,6 +131,12 @@ export const product: ProductData = {
     "Carrier API integrations (Majesco, Chubb, Coverall)",
   ],
   linkedCaseStudySlug: "alliant-mgu-insurance",
+  linkedCaseStudy: {
+    slug: "alliant-mgu-insurance",
+    title: "Dual-Model AI Submission Processing for a Multi-Carrier MGU",
+    oneLine: "Zero missed renewals in first 6 months",
+    metric: "0",
+  },
   relatedSlugs: [
     "compliance-agent",
     "business-triage-agent",
@@ -134,6 +147,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions architects industry-specific agent pipelines from document intake through system population. The first conversation covers your document types, your accuracy requirements, and your downstream systems.",
     buttonLabel: "Scope this for my operation",
-    buttonHref: "/contact?product=industry-specific-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Industry-Specific+Agent",
   },
 };

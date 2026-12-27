@@ -1,12 +1,12 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/pluto-sites
+ * COMPARISON DEFENSE: /compare/pluto-sites
  *
  * Compares Preisser Solutions to Pluto Sites (plutosites.com), a smaller
  * Hays, Kansas web design firm.
  *
- * Tone: respectful — Pluto Sites is a real local shop — but distinguish
+ * Tone: respectful: Pluto Sites is a real local shop: but distinguish
  * on full-stack scope, modern frameworks, premium positioning, and
  * named case study evidence.
  */

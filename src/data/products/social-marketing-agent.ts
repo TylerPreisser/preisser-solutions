@@ -119,6 +119,12 @@ export const product: ProductData = {
     "Email approval workflow",
   ],
   linkedCaseStudySlug: "cassidy-hvac-marketing-engine",
+  linkedCaseStudy: {
+    slug: "cassidy-hvac-marketing-engine",
+    title: "Cassidy HVAC: 5x Organic Reach in 30 Days",
+    oneLine: "5x organic reach in 30 days, outside agency replaced",
+    metric: "5x",
+  },
   relatedSlugs: [
     "customer-reactivation-agent",
     "marcommand-engine",
@@ -129,6 +135,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds and configures the social marketing engine for your market and brand. The first conversation covers your current state and what daily publishing would look like.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=social-marketing-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Autonomous+Social+Marketing+Agent",
   },
 };

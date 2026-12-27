@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/google-business-profile-not-getting-calls
+ * INSIGHT ARTICLE: /insights/google-business-profile-not-getting-calls
  *
  * Educational piece for owners with visible GBPs that don't convert
  * profile views into phone calls.

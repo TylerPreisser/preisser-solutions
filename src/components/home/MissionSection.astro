@@ -1,0 +1,76 @@
+---
+import "@/styles/home/mission-cta.css";
+import { siteConfig } from "@/data/site-config";
+
+export interface Props {
+  page?: "home" | "about";
+}
+
+const { page = "home" } = Astro.props;
+const MISSION_ACCENT = "the same powerful technology";
+const [lead, ...rest] = siteConfig.mission.paragraphs;
+
+type TextSegment = { text: string; kind: "plain" | "nobr" | "accent" };
+
+function splitNobr(text: string): TextSegment[] {
+  const parts = text.split("mid-sized");
+  const out: TextSegment[] = [];
+  parts.forEach((part, idx) => {
+    if (idx > 0) out.push({ text: "mid-sized", kind: "nobr" });
+    if (part.length > 0) out.push({ text: part, kind: "plain" });
+  });
+  return out;
+}
+
+function splitLead(text: string): TextSegment[] {
+  const at = text.indexOf(MISSION_ACCENT);
+  if (at === -1) return splitNobr(text);
+  return [
+    ...splitNobr(text.slice(0, at)),
+    { text: MISSION_ACCENT, kind: "accent" },
+    ...splitNobr(text.slice(at + MISSION_ACCENT.length)),
+  ];
+}
+
+const leadSegments = splitLead(lead);
+const bodyParagraphs = rest.map((paragraph) => splitNobr(paragraph));
+---
+
+<section
+  id="mission"
+  class={page === "home" ? "ps-mission ps-mission--home" : "ps-section-white ps-mission"}
+  aria-labelledby="mission-heading"
+>
+  {page === "home" && <div class="ps-cta-glow ps-mission__glow" aria-hidden="true" />}
+  <div class="ps-container">
+    <div class="ps-mission__inner">
+      <h2 id="mission-heading" class="ps-eyebrow ps-eyebrow--light ps-mission__label">
+        {siteConfig.mission.heading}
+      </h2>
+      <p class="ps-mission__lead">
+        {leadSegments.map((seg) =>
+          seg.kind === "accent" ? (
+            <span class="ps-mission__accent">{seg.text}</span>
+          ) : seg.kind === "nobr" ? (
+            <span class="ps-mission__nobr">{seg.text}</span>
+          ) : (
+            seg.text
+          )
+        )}
+      </p>
+      <div class="ps-mission__body">
+        {bodyParagraphs.map((segments) => (
+          <p>
+            {segments.map((seg) =>
+              seg.kind === "nobr" ? (
+                <span class="ps-mission__nobr">{seg.text}</span>
+              ) : (
+                seg.text
+              )
+            )}
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

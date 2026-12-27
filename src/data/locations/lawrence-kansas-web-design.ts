@@ -19,9 +19,9 @@ export const locationData: LocationPageData = {
     eyebrow: "Serving Lawrence, Kansas",
     h1: "Custom Software and Websites for Lawrence Businesses",
     subheadline:
-      "Custom web apps, AI automation, and websites for Lawrence's technology-forward, KU-adjacent business community: built by a Kansas firm.",
+      "Custom web apps, AI automation, and websites for Lawrence's technology-forward, university-adjacent business community: built by a Kansas firm.",
     answerParagraph:
-      "Preisser Solutions serves Lawrence, Kansas businesses with custom software, AI automation, custom websites, dashboards, and local SEO and AI-search optimization. Lawrence is Douglas County's economic anchor and home to the University of Kansas, a market with unusually high digital sophistication and strong demand for custom applications, startup tooling, and AI automation. Based in Hays, roughly 230 miles west, we deliver remotely and travel for projects of meaningful scope.",
+      "Preisser Solutions serves Lawrence, Kansas businesses with custom software, AI automation, custom websites, dashboards, and local SEO and AI-search optimization. Lawrence is Douglas County's economic anchor and a major Kansas university city, a market with unusually high digital sophistication and strong demand for custom applications, startup tooling, and AI automation. Based in Hays, roughly 230 miles west, we deliver remotely and travel for projects of meaningful scope.",
   },
 
   nearbyAreas: [
@@ -39,9 +39,9 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Lawrence has a tech-forward business community driven by KU startup culture and a high concentration of digital-native service firms. Custom software is the right tool for that market.",
+    "Lawrence has a tech-forward business community driven by local startup culture and a high concentration of digital-native service firms. Custom software is the right tool for that market.",
     "A Kansas-based firm at Kansas economics: not a Kansas City agency charging metro rates for Lawrence projects.",
-    "Custom code with full ownership at launch. Especially important for software tied to KU-adjacent intellectual work or startup infrastructure.",
+    "Custom code with full ownership at launch. Especially important for software tied to research-adjacent intellectual work or startup infrastructure.",
   ],
 
   industriesServed: [
@@ -69,7 +69,7 @@ export const locationData: LocationPageData = {
         "Custom web applications, AI automation, startup MVPs, operational dashboards, custom websites, and local SEO and AI-search optimization for technology firms, professional services, and healthcare operators in Douglas County.",
     },
     {
-      question: "Can Preisser Solutions build a custom app for a Lawrence startup or KU-adjacent business?",
+      question: "Can Preisser Solutions build a custom app for a Lawrence startup or university-adjacent business?",
       answer:
         "Yes. Startup MVP builds, internal tools, and early-stage product engineering are well within scope. Paying by the month means a pre-revenue or early-growth business never has to front an entire build.",
     },

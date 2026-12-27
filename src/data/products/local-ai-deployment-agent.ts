@@ -13,7 +13,13 @@ export const product: ProductData = {
     "Fine-tuned models that run on-premises or at the edge: zero data leaving the network.",
   category: "Custom Builds",
   status: "deployable",
-  industries: ["Healthcare", "Financial services", "Manufacturing", "Insurance", "Government and defense"],
+  industries: [
+    "Healthcare",
+    "Financial services",
+    "Manufacturing",
+    "Insurance",
+    "Government and defense",
+  ],
 
   h1: "AI that runs on your hardware: no cloud, no data exposure.",
   subheadline:
@@ -123,6 +129,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions scopes on-premises AI deployments from hardware assessment through fine-tuning and integration. The first conversation covers your task requirements, hardware environment, and compliance constraints.",
     buttonLabel: "Scope this deployment",
-    buttonHref: "/contact?product=local-ai-deployment-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Custom+Local+AI+Deployment",
   },
 };

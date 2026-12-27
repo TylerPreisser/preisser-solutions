@@ -1,0 +1,133 @@
+---
+import "@/styles/home/hero.css";
+import { siteConfig } from "@/data/site-config";
+
+function splitPillars(h1: string): string[] {
+  const parts = h1
+    .split(".")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `${part}.`);
+  return parts.length > 0 ? parts : [h1];
+}
+
+const pillars = splitPillars(siteConfig.hero.h1);
+---
+
+<section class="ps-hero" aria-label="Hero" data-ps-hero>
+  <div class="ps-hero-overlay" aria-hidden="true"></div>
+
+  <div class="ps-hero-content">
+    <p class="ps-hero-summary ps-visually-hidden">
+      Preisser Solutions builds custom business software, business automation, and AI integration:
+      admin dashboards, customer databases, document pipelines, and the automations that connect
+      them. Founded by Tyler Preisser.
+    </p>
+
+    <h1 class="ps-hero-headline">
+      {pillars.map((line, i) => (
+        <span
+          class={
+            i === pillars.length - 1
+              ? "ps-hero-line ps-hero-line--accent"
+              : "ps-hero-line"
+          }
+        >
+          {line}{i < pillars.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </h1>
+  </div>
+
+  <span class="ps-hero-cue__sentinel" aria-hidden="true"></span>
+
+  <div class="ps-hero-cue" data-cue-hidden="false">
+    <button type="button" class="ps-hero-cue__btn">
+      <span class="ps-visually-hidden">Scroll to the next section</span>
+      <svg
+        class="ps-hero-cue__icon"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 8l5 5 5-5"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { mountMarkLight } from "@/lib/hero-mark/engine";
+
+  const hero = document.querySelector<HTMLElement>("[data-ps-hero]");
+  if (hero) {
+    mountMarkLight(hero);
+
+    const cue = hero.querySelector<HTMLElement>(".ps-hero-cue");
+    const sentinel = hero.querySelector<HTMLElement>(".ps-hero-cue__sentinel");
+    const cueBtn = hero.querySelector<HTMLButtonElement>(".ps-hero-cue__btn");
+
+    const setCueHidden = (hidden: boolean) => {
+      if (!cue) return;
+      cue.dataset.cueHidden = hidden ? "true" : "false";
+      if (!cueBtn) return;
+      if (hidden) {
+        cueBtn.tabIndex = -1;
+        cueBtn.setAttribute("aria-hidden", "true");
+        if (document.activeElement === cueBtn) {
+          cueBtn.blur();
+        }
+      } else {
+        cueBtn.removeAttribute("tabindex");
+        cueBtn.removeAttribute("aria-hidden");
+      }
+    };
+
+    if (cue && sentinel && typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry) return;
+          setCueHidden(!entry.isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      io.observe(sentinel);
+    }
+
+    cueBtn?.addEventListener("click", () => {
+      if (document.activeElement === cueBtn) {
+        cueBtn.blur();
+      }
+
+      let next: Element | null = hero.nextElementSibling;
+      while (
+        next &&
+        (next.tagName !== "SECTION" || next.getBoundingClientRect().height === 0)
+      ) {
+        next = next.nextElementSibling;
+      }
+
+      const navHeight =
+        parseInt(
+          getComputedStyle(document.documentElement).getPropertyValue("--nav-height"),
+          10
+        ) || 88;
+
+      const top = next
+        ? window.scrollY + next.getBoundingClientRect().top - navHeight - 24
+        : window.scrollY + window.innerHeight;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReduced ? "instant" : "smooth",
+      });
+    });
+  }
+</script>

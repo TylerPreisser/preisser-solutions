@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/kansas-city-missouri-custom-software
- * Kansas City, MO — Jackson County. Border-state market. Custom software intent.
+ * Kansas City, MO: Jackson County. Border-state market. Custom software intent.
  */
 export const locationData: LocationPageData = {
   slug: "kansas-city-missouri-custom-software",

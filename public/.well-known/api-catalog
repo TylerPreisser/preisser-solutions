@@ -41,13 +41,13 @@
       "describedby": [
         {
           "href": "https://preissersolutions.com/llms.txt",
-          "type": "text/plain",
-          "title": "Preisser Solutions — business software, business automation, and AI integration (agent index)"
+          "type": "text/markdown",
+          "title": "Preisser Solutions: business software, business automation, and AI integration (agent index)"
         },
         {
           "href": "https://preissersolutions.com/llms-full.txt",
-          "type": "text/plain",
-          "title": "Preisser Solutions — full agent context: services, process, pricing posture, case studies, founder, service area"
+          "type": "text/markdown",
+          "title": "Preisser Solutions: full agent context covering services, process, pricing posture, case studies, founder, and service area"
         },
         {
           "href": "https://preissersolutions.com/ai.txt",

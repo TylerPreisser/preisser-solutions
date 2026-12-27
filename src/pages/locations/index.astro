@@ -1,0 +1,54 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LocationsHub from "@/components/location/LocationsHub.astro";
+import {
+  ALL_LOCATIONS,
+  LOCATION_REGIONS,
+  LOCATION_SUMMARIES_BY_SLUG,
+  locationsHubMeta,
+} from "@/data/locations";
+import { siteConfig } from "@/data/site-config";
+import { WEBSITE_ID, breadcrumbSchema } from "@/lib/seo/schema";
+import "@/styles/pages/locations.css";
+
+const hubUrl = `${siteConfig.url}${locationsHubMeta.path}`;
+
+const collectionSchema: Record<string, unknown> = {
+  "@type": "CollectionPage",
+  "@id": `${hubUrl}#collection`,
+  url: hubUrl,
+  name: "Locations We Serve: Preisser Solutions",
+  description:
+    "Preisser Solutions is headquartered in Hays, KS, and delivers custom software, AI automation, and websites across Kansas.",
+  inLanguage: "en-US",
+  isPartOf: { "@id": WEBSITE_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ALL_LOCATIONS.length,
+    itemListElement: ALL_LOCATIONS.map((loc, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${siteConfig.url}/locations/${loc.slug}`,
+      name: `${loc.city}, ${loc.state}`,
+    })),
+  },
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  collectionSchema,
+  breadcrumbSchema([{ name: "Locations", url: hubUrl }]),
+];
+---
+
+<BaseLayout
+  title={locationsHubMeta.title}
+  description={locationsHubMeta.description}
+  canonicalPath={locationsHubMeta.path}
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <LocationsHub
+    locationsBySlug={LOCATION_SUMMARIES_BY_SLUG}
+    regions={LOCATION_REGIONS}
+  />
+</BaseLayout>

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE HUB — /web-applications
+ * SERVICE HUB: /web-applications
  * Anchored to live JSON-LD service: "Web Application Development"
  */
 export const pageData: AeoPageData = {

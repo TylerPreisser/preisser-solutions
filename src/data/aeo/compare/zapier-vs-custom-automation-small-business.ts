@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON — /compare/zapier-vs-custom-automation-small-business
+ * COMPARISON: /compare/zapier-vs-custom-automation-small-business
  *
  * SEO Wave A (2026-05-18): this page is now the SOLE canonical for the
  * "zapier vs custom automation" query family. The thinner sibling
@@ -104,6 +104,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom Automation",
   comparisonTable: {
     competitorName: "Zapier",
     headerNote:

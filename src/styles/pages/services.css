@@ -1,0 +1,195 @@
+@layer pages {
+  /* ============================================================
+     SERVICES HUB (/services)
+     Zero-JS static hub with dark/light semantic parity.
+     Clean layered cascade.
+     ============================================================ */
+
+  .ps-services-hero-link {
+    color: var(--color-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 150ms ease;
+  }
+
+  .ps-services-hero-link:hover {
+    color: #FFFFFF;
+  }
+
+  .ps-services-groups {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .ps-services-group__title {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-services-group__intro {
+    max-width: 720px;
+    margin: 0 0 24px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-services-group__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+
+  .ps-services-group__item {
+    display: flex;
+  }
+
+  .ps-services-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  [data-theme="light"] .ps-services-card {
+    border-color: #E2E8F0;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(10, 22, 40, 0.04);
+  }
+
+  .ps-services-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgba(var(--color-primary-rgb), 0.22);
+  }
+
+  .ps-services-card__label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--theme-text-primary);
+    transition: color 150ms ease;
+  }
+
+  .ps-services-card:hover .ps-services-card__label {
+    color: var(--theme-accent-text);
+  }
+
+  .ps-services-card__desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--theme-text-secondary);
+  }
+
+  /* Self-contained closing CTA section blended into page ground */
+  .ps-services-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 112px 0;
+    text-align: center;
+    background: var(--theme-bg-primary);
+    transition: background-color 300ms ease;
+  }
+
+  .ps-services-cta__glow {
+    --ps-cta-glow-alpha: 0.15;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(600px, 140%);
+    height: min(600px, 140%);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      ellipse closest-side,
+      rgba(var(--color-primary-rgb), var(--ps-cta-glow-alpha)) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  [data-theme="light"] .ps-services-cta__glow {
+    --ps-cta-glow-alpha: 0.08;
+  }
+
+  .ps-services-cta__content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .ps-services-cta__heading {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--theme-text-primary);
+    text-wrap: balance;
+  }
+
+  .ps-services-cta__body {
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-services-cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 767px) {
+    .ps-services-cta {
+      padding: var(--section-py-mobile) 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ps-services-cta__buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .ps-services-cta__buttons .ps-btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-services-hero-link,
+    .ps-services-card,
+    .ps-services-card__label,
+    .ps-services-cta {
+      transition: none;
+    }
+  }
+}

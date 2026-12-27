@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON — /compare/wordpress-vs-custom-coded-website
+ * COMPARISON: /compare/wordpress-vs-custom-coded-website
  *
  * Buyer-helpful comparison between WordPress (self-hosted) and custom-coded
  * websites for small businesses. Honest about where WordPress works well and

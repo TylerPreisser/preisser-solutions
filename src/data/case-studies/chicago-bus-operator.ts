@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #6 — anonymized per privacy rules.
+// Canonical project #6 -- anonymized per privacy rules.
 // DO NOT name the company, personnel, or SOW value.
 export const caseStudy: CaseStudyData = {
   slug: "chicago-bus-operator",

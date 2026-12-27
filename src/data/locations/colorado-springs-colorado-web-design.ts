@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/colorado-springs-colorado-web-design
- * Colorado Springs, CO — El Paso County. Border-state market.
+ * Colorado Springs, CO: El Paso County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "colorado-springs-colorado-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Custom web design, web applications, and AI automation for Colorado Springs' military, technology, healthcare, and professional-services markets.",
     answerParagraph:
-      "Preisser Solutions is a Kansas-based custom software and web development firm serving Colorado Springs, Colorado businesses remotely, with on-site travel for material engagements. Colorado Springs is an El Paso County city of approximately 478,000, anchored by military installations (Peterson SFB, Fort Carson, NORAD/NORTHCOM, Schriever SFB), technology, healthcare, and outdoor industries. A written proposal with your monthly price, full code ownership.",
+      "Preisser Solutions is a Kansas-based custom software and web development firm serving Colorado Springs, Colorado businesses remotely, with on-site travel for material engagements. Colorado Springs is an El Paso County city of approximately 478,000, anchored by defense and aerospace operations, technology, healthcare, and outdoor industries. A written proposal with your monthly price, full code ownership.",
   },
 
   nearbyAreas: [

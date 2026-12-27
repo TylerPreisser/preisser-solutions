@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/wichita-kansas-web-applications
- * Wichita, KS — Web applications intent variant.
+ * Wichita, KS: Web applications intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "wichita-kansas-web-applications",

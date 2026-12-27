@@ -1,16 +1,15 @@
 // Proof Stage contract (ADR-0016). Held on CaseStudyData.demo.
 //
-// SERIALIZABLE DATA ONLY. CaseStudyPage is a client component, so `data`,
-// including `demo`, is serialized into each route's RSC payload. No React
-// nodes, functions, getters, class instances or Dates. The drawing (the scene)
-// arrives separately as a slot passed by the route (ADR-0016 §7).
+// SERIALIZABLE DATA ONLY. No React nodes, functions, getters, class instances
+// or Dates. The drawing (the scene) arrives separately as a slot passed by the
+// route.
 //
 // Amounts: invented amounts may appear in captions and narration, because all
 // of it renders INSIDE the labeled stage element (ADR-0016 §4). `title` and
 // `kicker` may not carry amounts: the OG generator reuses the title outside
 // the stage. defineStages() enforces both.
 
-/** One `.demo-skin--<name>` class per value, in DemoStage/skins.css. */
+/** One `.demo-skin--<name>` class per value, in styles/demo-stage/stage.css. */
 export type DemoSkin = "psadmin" | "nwks-mens" | "farmbooks";
 
 /** Closed vocabulary for the visible label (ADR-0016 §1, ADR-0017 §2). */
@@ -20,8 +19,7 @@ export interface DemoNarration {
   label: DemoLabel;
   /**
    * Screen-reader paragraph, rendered visually hidden. Says what the stage
-   * shows, in order. Its LAST sentence says the data is invented
-   * (marcommand-live.tsx:1656-1672 precedent).
+   * shows, in order. Its LAST sentence says the data is invented.
    */
   description: string;
 }

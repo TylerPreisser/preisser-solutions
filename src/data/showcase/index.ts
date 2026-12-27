@@ -1,19 +1,29 @@
-// src/data/showcase/index.ts — what the HOME page needs to open a showcase.
-// The client files are fetched on intent, one chunk each: webpack turns the
-// template import below into a lazy chunk per file in ./clients, so adding a
-// client is adding a file there (and `showcase: "<slug>"` on its home card).
-import type { LoadingStill, ShowcaseClient, SiteCapture } from "./types";
+// src/data/showcase/index.ts: lazy loader and still pre-decoder for the 5 showcase clients.
+// Static per-client import factories let Vite emit five separate on-demand chunks cleanly.
+import type { LoadingStill, ShowcaseClient, ShowcaseClientId, ShowcaseSlug, SiteCapture } from "@/types/showcase";
 import { decodeStill } from "./still-decode";
 
-export type ShowcaseSlug = string;
+export type { ShowcaseClientId, ShowcaseSlug };
 
-const cache = new Map<string, Promise<ShowcaseClient>>();
-const loaded = new Map<string, ShowcaseClient>();
+const LOADERS: Record<ShowcaseClientId, () => Promise<{ default: ShowcaseClient }>> = {
+  "duffer-golf": () => import("./clients/duffer-golf"),
+  "hg-oil": () => import("./clients/hg-oil"),
+  "hays-academy": () => import("./clients/hays-academy"),
+  farmbooks: () => import("./clients/farmbooks"),
+  "nwks-encounter": () => import("./clients/nwks-encounter"),
+};
 
-export function loadShowcase(slug: ShowcaseSlug): Promise<ShowcaseClient> {
+const cache = new Map<ShowcaseClientId, Promise<ShowcaseClient>>();
+const loaded = new Map<ShowcaseClientId, ShowcaseClient>();
+
+export function loadShowcase(slug: ShowcaseClientId): Promise<ShowcaseClient> {
   let p = cache.get(slug);
   if (!p) {
-    p = import(`./clients/${slug}`).then((m: { default: ShowcaseClient }) => {
+    const loader = LOADERS[slug];
+    if (!loader) {
+      return Promise.reject(new Error(`Unknown showcase client: ${slug}`));
+    }
+    p = loader().then((m) => {
       loaded.set(slug, m.default);
       return m.default;
     });
@@ -24,16 +34,16 @@ export function loadShowcase(slug: ShowcaseSlug): Promise<ShowcaseClient> {
 }
 
 /** The client's data if it has already arrived, else null: lets the window draw it in its first frame. */
-export function peekShowcase(slug: ShowcaseSlug): ShowcaseClient | null {
+export function peekShowcase(slug: ShowcaseClientId): ShowcaseClient | null {
   return loaded.get(slug) ?? null;
 }
 
-/** The narrowest width a desktop frame renders at; a narrower view scales it down to fit (design spec §3.4). */
+/** The narrowest width a desktop frame renders at; a narrower view scales it down to fit. */
 const DESK_RENDER_W = 1024;
 /** Below this scale the client's own narrower layout reads better than a shrunken desktop. */
 const MIN_SCALE = 0.8;
 
-/** Render width and scale of a desktop-variant frame in a view this wide (§3.4). */
+/** Render width and scale of a desktop-variant frame in a view this wide. */
 export function frameScale(vw: number) {
   if (vw >= DESK_RENDER_W) return { w: vw, s: 1 };
   const s = vw / DESK_RENDER_W;
@@ -42,8 +52,8 @@ export function frameScale(vw: number) {
 }
 
 /**
- * The Website tab's view width before it is measured, from the window's own CSS (showcase.css: the sheet's 12 px
- * sides, the window's min(100% - 96px, 1248px) with 12 px sides, the panel's 1 px border).
+ * The Website tab's view width before it is measured, from the window's own CSS (shell.css: the sheet's
+ * 12 px sides, the window's min(100% - 96px, 1248px) with 12 px sides, the panel's 1 px border).
  */
 export function estimateViewWidth(innerWidth: number, sheet: boolean) {
   return (sheet ? innerWidth : Math.min(innerWidth - 96, 1248)) - 26;
@@ -71,18 +81,15 @@ export function stillFor(client: ShowcaseClient): LoadingStill | undefined {
   return phone ? loadingStill(web.phone, view) : loadingStill(web.desk, frameScale(view).w);
 }
 
-// Decoded stills, kept referenced so the browser keeps their pixels: the window then paints its picture in its
-// first frame, while it grows, instead of decoding a 1220 px picture mid-grow (critic 2026-11-22 MUST 3).
 const decoded = new Map<string, HTMLImageElement>();
 
 /**
- * Fetch AND decode the client's still for this width, ahead of the tap (with the data prefetch, and on intent).
- * `films`: on intent only, each walkthrough tab's first still too, so the idle prefetch stays the five site stills.
+ * Fetch AND decode the client's still for this width, ahead of the tap.
+ * `films`: on intent only, each walkthrough tab's first still too.
  */
-export function warmShowcase(slug: ShowcaseSlug, films = false) {
+export function warmShowcase(slug: ShowcaseClientId, films = false) {
   loadShowcase(slug)
     .then((c) => {
-      // Each walkthrough tab's first still (and its inline preview), decoded, so that tab opens on its picture.
       const scenes = c.beats.flatMap((b) => (b.kind === "scene" ? [b.scene] : []));
       if (films && scenes.length) {
         const { phone } = layoutNow();

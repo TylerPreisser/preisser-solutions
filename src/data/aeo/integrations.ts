@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INTEGRATIONS PAGE — /integrations
+ * INTEGRATIONS PAGE: /integrations
  *
  * Completes the R-037 TODO from the homepage Tech Partners section.
  * Single-page integrations directory: full list of platforms, APIs,

@@ -119,6 +119,12 @@ export const product: ProductData = {
     "Automated report generation",
   ],
   linkedCaseStudySlug: "hg-oil-inventory-system",
+  linkedCaseStudy: {
+    slug: "hg-oil-inventory-system",
+    title: "HG Oil Holdings: Loss Center to Profit Center",
+    oneLine: "95% logistics-time reduction, loss center to profit center",
+    metric: "95%",
+  },
   relatedSlugs: [
     "invoice-processing-agent",
     "ai-bookkeeper",
@@ -129,6 +135,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds centralized inventory platforms configured to your sites, your materials, and your cost structure. The first conversation covers your current process and where it's breaking.",
     buttonLabel: "Scope this for my operation",
-    buttonHref: "/contact?product=intelligent-inventory-monitoring",
+    buttonHref:
+      "/contact?interest=Business+automation&message=Interested+in+Intelligent+Inventory+Monitoring",
   },
 };

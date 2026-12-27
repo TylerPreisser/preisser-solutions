@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/website-not-showing-up-on-google
+ * INSIGHT ARTICLE: /insights/website-not-showing-up-on-google
  *
  * Educational diagnostic for owners whose site is absent from Google
  * results. Sister piece to business-website-not-getting-traffic, focused

@@ -1,0 +1,90 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CaseStudyPage from "@/components/case-study/CaseStudyPage.astro";
+import { FarmBooksStages } from "@/components/demo-stage/farmbooks/FarmBooksStages";
+import { NwksPanelStage } from "@/components/demo-stage/nwks-encounter/NwksPanelStage";
+import { BackOfficeStages } from "@/components/demo-stage/preisser-back-office/BackOfficeStages";
+import { caseStudies } from "@/data/case-studies/index";
+import { siteConfig } from "@/data/site-config";
+import { buildOgImageUrl } from "@/lib/seo/head";
+import { ORG_ID, WEBSITE_ID, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
+import type { CaseStudyData } from "@/types/case-study";
+
+export function getStaticPaths() {
+  return caseStudies.map((data) => ({
+    params: { slug: data.slug },
+    props: { data },
+  }));
+}
+
+interface Props {
+  data: CaseStudyData;
+}
+
+const { data } = Astro.props;
+const pageUrl = `${siteConfig.url}/case-studies/${data.slug}`;
+const datePublished = data.datePublished ?? "2026-05-01";
+const dateModified = data.dateModified ?? datePublished;
+
+const articleNode: Record<string, unknown> = {
+  "@type": "Article",
+  "@id": `${pageUrl}#article`,
+  url: pageUrl,
+  headline: data.h1,
+  description: data.metaDescription,
+  image: buildOgImageUrl(data.ogImage),
+  articleSection: "Case Study",
+  inLanguage: "en-US",
+  datePublished,
+  dateModified,
+  author: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+  mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+  isPartOf: { "@id": WEBSITE_ID },
+  about: {
+    "@type": "Thing",
+    name: data.industry,
+  },
+  keywords: data.techStack.join(", "),
+};
+
+const breadcrumbs = breadcrumbSchema([
+  { name: "Case Studies", url: `${siteConfig.url}/case-studies` },
+  { name: data.clientNameDisplay || data.h1, url: pageUrl },
+]);
+
+const jsonLd: Record<string, unknown>[] = [articleNode, breadcrumbs];
+if (data.faq && data.faq.length > 0) {
+  jsonLd.push(faqSchema(data.faq));
+}
+
+const extraFonts = data.slug === "farmbooks" ? (["fraunces"] as const) : undefined;
+---
+
+<BaseLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath={`/case-studies/${data.slug}`}
+  ogImage={data.ogImage}
+  ogType="article"
+  publishedTime={datePublished}
+  modifiedTime={dateModified}
+  extraFonts={extraFonts}
+  jsonLd={jsonLd}
+>
+  {data.slug === "farmbooks" ? (
+    <CaseStudyPage data={data}>
+      <FarmBooksStages client:visible slot="demo" />
+    </CaseStudyPage>
+  ) : data.slug === "nwks-encounter" ? (
+    <CaseStudyPage data={data}>
+      <NwksPanelStage client:visible slot="demo" />
+    </CaseStudyPage>
+  ) : data.slug === "preisser-back-office" ? (
+    <CaseStudyPage data={data}>
+      <BackOfficeStages client:visible slot="demo" />
+    </CaseStudyPage>
+  ) : (
+    <CaseStudyPage data={data} />
+  )}
+</BaseLayout>

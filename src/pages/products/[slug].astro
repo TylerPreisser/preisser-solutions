@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductDetailPage from "@/components/product/ProductDetailPage.astro";
+import { getProduct, products } from "@/data/products/index";
+import { siteConfig } from "@/data/site-config";
+import { ORG_ID } from "@/lib/seo/schema";
+import type { ProductData } from "@/types/product";
+import "@/styles/pages/products.css";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: ProductData;
+}
+
+const { product } = Astro.props;
+
+const canonicalPath = `/products/${product.slug}`;
+const url = `${siteConfig.url}${canonicalPath}`;
+
+const relatedProducts = product.relatedSlugs
+  .map((slug) => getProduct(slug))
+  .filter((item): item is ProductData => Boolean(item));
+
+const serviceSchema: Record<string, unknown> = {
+  "@type": "Service",
+  "@id": `${url}#service`,
+  name: product.name,
+  serviceType: product.category,
+  description: product.metaDescription,
+  url,
+  category: product.category,
+  areaServed: {
+    "@type": "Country",
+    name: "United States",
+  },
+  provider: {
+    "@id": ORG_ID,
+  },
+};
+
+const productBreadcrumbSchema: Record<string, unknown> = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Products",
+      item: `${siteConfig.url}/products`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: product.category,
+      item: `${siteConfig.url}/products?category=${encodeURIComponent(product.category)}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: product.name,
+      item: url,
+    },
+  ],
+};
+
+const jsonLd: Record<string, unknown>[] = [serviceSchema, productBreadcrumbSchema];
+---
+
+<BaseLayout
+  title={product.metaTitle}
+  description={product.metaDescription}
+  canonicalPath={canonicalPath}
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <ProductDetailPage product={product} relatedProducts={relatedProducts} />
+</BaseLayout>

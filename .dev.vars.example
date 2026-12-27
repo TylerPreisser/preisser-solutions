@@ -1,0 +1,5 @@
+# Safe local development overrides for `wrangler dev`.
+# Copy to `.dev.vars` (gitignored). Never put real keys or real inboxes here.
+RESEND_API_KEY=re_local_disabled_safe_test
+CONTACT_FROM=Test <test@example.invalid>
+CONTACT_TO=sink@example.invalid

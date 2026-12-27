@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #11 — AI Invoice Processing Platform (generalized HG Oil pattern).
+// Canonical project #11 -- AI Invoice Processing Platform (generalized HG Oil pattern).
 // Capability backed by real HG Oil Holdings deployment.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

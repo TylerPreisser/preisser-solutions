@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #15 — Hiring Pipeline & AI Pre-Screener "Robin".
+// Canonical project #15 -- Hiring Pipeline & AI Pre-Screener "Robin".
 // Internal hiring automation pattern. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "hiring-pipeline-robin",

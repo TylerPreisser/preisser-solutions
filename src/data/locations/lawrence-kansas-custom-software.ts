@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/lawrence-kansas-custom-software
- * Lawrence, KS — Douglas County. Custom software intent variant.
+ * Lawrence, KS: Douglas County. Custom software intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "lawrence-kansas-custom-software",
@@ -23,9 +23,9 @@ export const locationData: LocationPageData = {
     eyebrow: "Custom Software in Lawrence, Kansas",
     h1: "Custom Software Development for Lawrence Businesses",
     subheadline:
-      "Custom web applications, dashboards, and AI automation built for Lawrence's University of Kansas community, startups, and professional-services market.",
+      "Custom web applications, dashboards, and AI automation built for Lawrence's university community, startups, and professional-services market.",
     answerParagraph:
-      "Preisser Solutions builds custom software for businesses in Lawrence, Kansas, a Douglas County city of approximately 95,000 and home to the University of Kansas. Lawrence's economy features education, healthcare, technology startups, and creative industries. Custom web applications, internal tools, research portals, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
+      "Preisser Solutions builds custom software for businesses in Lawrence, Kansas, a Douglas County city of approximately 95,000 anchored by higher education and technology. Lawrence's economy features education, healthcare, technology startups, and creative industries. Custom web applications, internal tools, research portals, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
   },
 
   nearbyAreas: [
@@ -43,7 +43,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Lawrence's KU community and startup ecosystem creates demand for custom tools: portals, dashboards, research applications.",
+    "Lawrence's university community and startup ecosystem creates demand for custom tools: portals, dashboards, and research applications.",
     "Custom code with full ownership at launch. No SaaS dependency or vendor lock-in after handoff.",
     "Remote delivery from Hays with on-site travel for projects of sufficient scope.",
   ],
@@ -64,7 +64,7 @@ export const locationData: LocationPageData = {
         "Yes. Custom web applications, internal tools, dashboards, and AI automation for Lawrence businesses are a core offering.",
     },
     {
-      question: "Can you build tools for University of Kansas vendors or technology partners?",
+      question: "Can you build tools for university-adjacent vendors or technology partners in Lawrence?",
       answer:
         "Yes. Web applications, data portals, and operational tools for university-adjacent businesses and contractors are within standard capability.",
     },

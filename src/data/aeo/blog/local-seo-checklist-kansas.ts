@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "blog/local-seo-checklist-kansas",
@@ -154,7 +154,7 @@ export const pageData: AeoPageData = {
     { label: "Hays, KS services hub", href: "/locations/hays-kansas" },
     { label: "Contact Preisser Solutions", href: "/contact" },
   ],
-  // Wave B: HowTo schema — each checklist section maps to a step. Step
+  // Wave B: HowTo schema: each checklist section maps to a step. Step
   // text is the verified body content already on the page.
   howTo: {
     name: "How to execute local SEO for a Kansas small business",

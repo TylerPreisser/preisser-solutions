@@ -5,36 +5,16 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
   X-XSS-Protection: 1; mode=block
-  # Report-Only: observes what an enforced policy would block, blocks nothing.
-  # Framing is already refused by X-Frame-Options above (frame-ancestors is not
-  # honoured in a Report-Only policy). frame-src: the home showcase frames the
-  # client sites live (ADR-0022/0023), www and apex where a site redirects.
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://marcommand.preissersolutions.com https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://marcommand.preissersolutions.com https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.hgoilholdings.com https://hgoilholdings.com https://duffergolf.net https://haysacademy.edu https://nwksencounter.com https://www.nwksencounter.com https://farm-books.com https://www.farm-books.com; object-src 'none'; base-uri 'self'; form-action 'self'
   X-Robots-Tag: index, follow, archive, snippet, max-snippet:-1, max-image-preview:large, max-video-preview:-1
   Content-Signal: ai-train=yes, search=yes, ai-input=yes
-  # Only "/" declared a Cache-Control, so every other page fell through to the
-  # platform default and was edge-cached with s-maxage=604800 — seven days.
-  # Deleted routes kept serving 200 from cache after they were gone, and any
-  # copy change on an interior page took a week to appear. Static assets below
-  # are matched by more specific rules and keep their immutable long cache.
-  #
-  # IMPORTANT (2026-08-03): Cloudflare Pages does NOT let a later, more specific
-  # rule *replace* a header set here — it APPENDS. Adding this catch-all made
-  # every specific rule below emit a concatenated value, verified live:
-  #   GET /            -> "public, max-age=0, must-revalidate, public, max-age=0, must-revalidate"
-  #   GET /sitemap.xml -> "public, max-age=0, must-revalidate, public, max-age=3600"
-  #   GET /_next/.../x.woff2 -> "public, max-age=31536000, must-revalidate, immutable"
-  # Chromium takes the FIRST max-age it parses, so every long-lived asset below
-  # was silently degrading to max-age=0. Each override therefore detaches this
-  # header first with "! Cache-Control" before setting its own. Do not remove
-  # those detach lines, and do not add a new Cache-Control rule without one.
   Cache-Control: public, max-age=0, must-revalidate
 
-/_next/static/*
+/_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/*.woff2
+/fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
@@ -59,10 +39,6 @@
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
-# "/" is already matched by "/*" above and inherits the identical
-# max-age=0, must-revalidate. Re-declaring it here is what produced the
-# doubled Cache-Control observed on the homepage, so only the Link: header
-# — which is genuinely homepage-only — is declared in this block.
 /
   Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs/agent-api.md>; rel="service-doc"; type="text/markdown", </.well-known/oauth-protected-resource>; rel="oauth-protected-resource"; type="application/json", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json", </.well-known/agent-card.json>; rel="agent-card"; type="application/json", </.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json", </llms.txt>; rel="alternate"; type="text/markdown"
 
@@ -134,11 +110,3 @@
 /.well-known/*
   ! Cache-Control
   Cache-Control: public, max-age=3600
-
-# Note (2026-05-11): the legacy `https://:project.pages.dev/*` rule that set
-# `X-Robots-Tag: noindex, nofollow` on the pages.dev duplicate-content host
-# has been removed. Preisser Solutions intentionally places no restrictions on
-# AI crawlers or agents across any surface. The Cloudflare Pages middleware
-# (`functions/_middleware.ts`) already 301-redirects `preisser-solutions.pages.dev`
-# to `preissersolutions.com`, so legitimate duplicate-content concerns are handled
-# by the redirect rather than by suppressing the duplicate host's index.

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/denver-colorado-web-design
- * Denver, CO — Denver County. Border-state market.
+ * Denver, CO: Denver County. Border-state market.
  */
 export const locationData: LocationPageData = {
   slug: "denver-colorado-web-design",

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/llms-txt-small-business-website
+ * INSIGHT ARTICLE: /insights/llms-txt-small-business-website
  *
  * Plain-language explainer on llms.txt, llms-full.txt, and AI-readable
  * site structure for small businesses.

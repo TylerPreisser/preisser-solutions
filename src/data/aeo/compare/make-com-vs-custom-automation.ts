@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/make-com-vs-custom-automation",
@@ -70,6 +70,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom Automation",
   comparisonTable: {
     competitorName: "Make.com",
     headerNote:

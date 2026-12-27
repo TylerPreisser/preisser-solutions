@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/plainville-kansas-web-design
- * Plainville, KS — Rooks County. Northwest Kansas. US-183 / US-270 junction.
+ * Plainville, KS: Rooks County. Northwest Kansas. US-183 / US-270 junction.
  */
 export const locationData: LocationPageData = {
   slug: "plainville-kansas-web-design",

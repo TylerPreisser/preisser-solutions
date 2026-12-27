@@ -1,4 +1,4 @@
-// src/data/demos/nwks-encounter.ts — the NWKS Encounter Proof Stage fixture
+// src/data/demos/nwks-encounter.ts -- the NWKS Encounter Proof Stage fixture
 // and script (ADR-0017). Every person, town and date is invented and
 // registered in src/data/demos/invented/nwks-encounter.ts. No count here is
 // read from the live database; every number the screens draw is a `.length`

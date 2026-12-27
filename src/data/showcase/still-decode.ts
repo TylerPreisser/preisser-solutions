@@ -1,5 +1,5 @@
-// Captured stills fetched and decoded once per page, shared by the window's warm-up (index.ts) and the walkthrough
-// scenes (StillsWalkthrough), so a still the window warmed is in the browser's cache when its tab is chosen.
+// Captured stills fetched and decoded once per page, shared by the window's warm-up (index.ts)
+// and the walkthrough scenes (StillsWalkthrough), so a still warmed ahead is ready in cache.
 
 const decodes = new Map<string, Promise<void>>();
 

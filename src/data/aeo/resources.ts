@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * R-173 (Phase 4.15) — /resources hub page.
+ * R-173 (Phase 4.15): /resources hub page.
  *
  * Lightweight resource directory linking to blog, calculators, downloads.
  * Acts as the front door for visitors who want reference material without

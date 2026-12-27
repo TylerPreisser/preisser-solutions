@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "blog/gbp-optimization-guide",
@@ -140,7 +140,7 @@ export const pageData: AeoPageData = {
     { label: "HVAC local SEO in Kansas", href: "/industries/hvac-local-seo-kansas" },
     { label: "Contact Preisser Solutions", href: "/contact" },
   ],
-  // Wave B: HowTo schema — each section becomes a step. Step text is the
+  // Wave B: HowTo schema: each section becomes a step. Step text is the
   // verified body content already on the page; nothing is invented.
   howTo: {
     name: "How to optimize a Google Business Profile for a small business",

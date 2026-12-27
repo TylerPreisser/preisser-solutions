@@ -4,7 +4,7 @@ import { HG_OIL_INVENTORY_CARD, HG_OIL_INVOICE_CARD } from "./shared";
 
 /**
  * /locations/hays-kansas-digital-marketing
- * Hays, KS — Ellis County. Digital marketing intent variant.
+ * Hays, KS: Ellis County. Digital marketing intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "hays-kansas-digital-marketing",

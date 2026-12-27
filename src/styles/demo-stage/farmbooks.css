@@ -1,0 +1,1319 @@
+/* ============================================================
+   farmbooks.css -- FarmBooks Proof Stage skin & semantic layout.
+   Light values only, scoped under .demo-skin--farmbooks.
+   Self-hosted Fraunces display face via --fb-font-display.
+   Strictly scoped custom properties with clean cascade specificity.
+   ============================================================ */
+
+@layer pages {
+  .demo-skin--farmbooks {
+    --fb-page: 243 241 235;
+    --fb-card: 255 255 255;
+    --fb-cardsoft: 252 250 245;
+    --fb-ink: 28 24 19;
+    --fb-gray1: 94 86 74;
+    --fb-gray2: 107 98 85;
+    --fb-chevron: 203 194 178;
+
+    --fb-hairline: rgba(56, 46, 28, 0.12);
+    --fb-shadow-card: 0 1px 2px rgba(52, 42, 26, 0.05), 0 6px 20px -10px rgba(52, 42, 26, 0.16);
+    --fb-shadow-sheet: 0 24px 64px -16px rgba(36, 28, 14, 0.34);
+
+    --fb-amber: 143 74 0;
+    --fb-amber-bg: 251 238 214;
+    --fb-amber-edge: 214 148 56;
+    --fb-ok: 31 122 65;
+    --fb-ok-bg: 232 244 236;
+
+    --fb-accent: 176 138 40;
+    --fb-accent-deep: 122 92 22;
+    --fb-accent-soft: 231 214 166;
+    --fb-accent-wash: 246 237 214;
+
+    --fb-gold: 192 152 43;
+    --fb-gold-deep: 138 106 28;
+    --fb-gold-soft: 231 214 166;
+    --fb-gold-wash: 246 237 214;
+
+    --fb-font-display: var(--pt-f-fraunces);
+  }
+
+  .demo-skin--farmbooks .fb-tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .demo-skin--farmbooks .fb-display-num {
+    font-family: var(--fb-font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .demo-skin--farmbooks .fb-eyebrow {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-eyebrow--wide {
+    letter-spacing: 0.16em;
+  }
+
+  .demo-skin--farmbooks .fb-eyebrow--accent {
+    color: rgb(var(--fb-accent-deep));
+  }
+
+  .demo-skin--farmbooks .fb-hero-total {
+    font-family: var(--fb-font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: rgb(var(--fb-ink));
+  }
+
+  /* ── Beat 1: The read (photo + region boxes + 6 cards) ── */
+  .demo-skin--farmbooks .fb-read {
+    display: grid;
+    gap: 16px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .demo-skin--farmbooks .fb-read {
+      padding: 16px;
+    }
+  }
+
+  .demo-skin--farmbooks .fb-read__photo {
+    position: relative;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1110 / 1440;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-ink));
+    box-shadow: var(--fb-shadow-sheet);
+  }
+
+  .demo-skin--farmbooks .fb-read__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .demo-skin--farmbooks .fb-read__box {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 2px rgba(192, 152, 43, 0.28),
+      0 6px 18px -4px rgba(192, 152, 43, 0.45);
+    outline: 2px solid rgb(var(--fb-gold));
+    outline-offset: -1px;
+  }
+
+  .demo-skin--farmbooks .fb-read__cover {
+    display: none;
+  }
+
+  .demo-skin--farmbooks .fb-read__cards {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-read__card {
+    border-radius: 16px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-card));
+    box-shadow: var(--fb-shadow-card);
+    padding: 14px;
+    min-height: 44px;
+  }
+
+  .demo-skin--farmbooks .fb-read__body {
+    margin: 8px 0 0;
+    font-size: 0.78125rem;
+    line-height: 1.55;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__checks {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-read__check-item {
+    border-radius: 8px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-cardsoft));
+    padding: 8px 12px;
+  }
+
+  .demo-skin--farmbooks .fb-read__check-name {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-read__check-why {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__dl {
+    margin: 12px 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+
+  .demo-skin--farmbooks .fb-read__dl-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--fb-hairline);
+    padding: 5px 0;
+  }
+
+  .demo-skin--farmbooks .fb-read__dl-row:last-child {
+    border-bottom: 0;
+  }
+
+  .demo-skin--farmbooks .fb-read__dt {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__dt--quiet {
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-read__dd {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+    text-align: right;
+  }
+
+  .demo-skin--farmbooks .fb-read__dd--strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .demo-skin--farmbooks .fb-read__dd--quiet {
+    font-size: 0.875rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__cat-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-read__cat-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-cardsoft));
+    padding: 8px 12px;
+  }
+
+  .demo-skin--farmbooks .fb-read__cat-left {
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-read__printed {
+    margin: 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-style: italic;
+    font-size: 0.6875rem;
+    color: rgb(var(--fb-gray2));
+    overflow-wrap: anywhere;
+  }
+
+  .demo-skin--farmbooks .fb-read__cat-name {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-read__cat-amt {
+    margin: 0;
+    border-left: 1px solid var(--fb-hairline);
+    padding-left: 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-read__note {
+    margin: 12px 0 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__tape-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: baseline;
+    padding: 6px 0;
+  }
+
+  .demo-skin--farmbooks .fb-read__tape-row--summary {
+    margin-top: 4px;
+    border-top: 1px solid var(--fb-hairline);
+    padding-top: 9px;
+  }
+
+  .demo-skin--farmbooks .fb-read__tape-row--rule {
+    border-bottom: 1px solid rgba(28, 24, 19, 0.25);
+  }
+
+  .demo-skin--farmbooks .fb-read__diff {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(31, 122, 65, 0.3);
+    background: rgb(var(--fb-ok-bg));
+    padding: 10px 12px;
+  }
+
+  .demo-skin--farmbooks .fb-read__diff-val {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ok));
+  }
+
+  .demo-skin--farmbooks .fb-read__diff-label {
+    font-size: 0.75rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-total {
+    margin: 12px 0 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-sub {
+    margin: 8px 0 0;
+    font-size: 0.78125rem;
+    line-height: 1.35;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-list {
+    margin: 16px 0 0;
+    padding: 12px 0 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    border-top: 1px solid var(--fb-hairline);
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-cat {
+    font-size: 0.78125rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-amt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-read__booked-foot {
+    margin: 12px 0 0;
+    border-top: 1px solid var(--fb-hairline);
+    padding-top: 12px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: rgb(var(--fb-gray1));
+  }
+
+  @media (min-width: 1024px) {
+    .demo-skin--farmbooks .fb-read {
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 32px;
+    }
+
+    .demo-skin--farmbooks .fb-read__photo {
+      max-width: none;
+    }
+
+    .demo-skin--farmbooks .fb-read__photo-sticky {
+      position: sticky;
+      top: calc(var(--nav-height, 80px) + 24px);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .demo-skin--farmbooks .fb-read {
+      display: block;
+    }
+
+    .demo-skin--farmbooks .fb-read__photo-sticky {
+      margin-bottom: 16px;
+      padding-block: 6px;
+      background: rgb(var(--fb-page));
+    }
+
+    .demo-skin--farmbooks .fb-read__photo-sticky .fb-read__photo {
+      max-width: 132px;
+    }
+
+    .demo-skin--farmbooks [data-track-armed] .fb-read__photo-sticky {
+      position: sticky;
+      top: var(--nav-height, 80px);
+      z-index: 1;
+    }
+
+    .demo-skin--farmbooks [data-track-armed] .fb-read__cover {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      height: var(--nav-height, 80px);
+      margin-bottom: calc(-1 * var(--nav-height, 80px));
+      background: rgb(var(--fb-page));
+    }
+
+    .demo-skin--farmbooks [data-track-armed] .fb-read__photo-sticky::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      height: 12px;
+      background: linear-gradient(rgb(var(--fb-page)), rgb(var(--fb-page) / 0));
+      pointer-events: none;
+    }
+
+    .demo-skin--farmbooks [data-track-armed] .fb-read__cards {
+      position: relative;
+    }
+
+    .demo-skin--farmbooks [data-track-armed] .fb-read__cards > .fb-read__card {
+      visibility: hidden;
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+    }
+
+    .demo-skin--farmbooks [data-track-armed]:is([data-track-step="0"], [data-track-step="1"]) .fb-read__card[data-fb-card="1"],
+    .demo-skin--farmbooks [data-track-armed][data-track-step="2"] .fb-read__card[data-fb-card="2"],
+    .demo-skin--farmbooks [data-track-armed][data-track-step="3"] .fb-read__card[data-fb-card="3"],
+    .demo-skin--farmbooks [data-track-armed][data-track-step="4"] .fb-read__card[data-fb-card="4"],
+    .demo-skin--farmbooks [data-track-armed][data-track-step="5"] .fb-read__card[data-fb-card="5"],
+    .demo-skin--farmbooks [data-track-armed][data-track-step="6"] .fb-read__card[data-fb-card="6"] {
+      visibility: visible;
+      position: static;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="1"] .fb-read__body,
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="4"] .fb-read__body {
+      margin-top: 4px;
+    }
+
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="1"] .fb-read__checks,
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="4"] .fb-read__cat-list {
+      margin-top: 4px;
+      gap: 3px;
+    }
+
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="1"] .fb-read__check-item,
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="4"] .fb-read__cat-item {
+      padding-block: 3px;
+    }
+
+    .demo-skin--farmbooks .fb-read__card[data-fb-card="4"] .fb-read__note {
+      margin-top: 4px;
+    }
+  }
+
+  .demo-skin--farmbooks .demo-screen:has(.fb-read__photo-sticky) {
+    overflow: visible;
+  }
+
+  .demo-skin--farmbooks .demo-screen:has(.fb-read__photo-sticky) .demo-screen__chrome {
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* ── Beat 2: The books (one month rollup) ── */
+  .demo-skin--farmbooks .fb-books-wrap {
+    padding: 16px;
+  }
+
+  .demo-skin--farmbooks .fb-books {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-card));
+    box-shadow: var(--fb-shadow-card);
+    padding: 20px;
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-books__farm {
+    margin: 8px 0 0;
+    font-family: var(--fb-font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-books__total {
+    margin-top: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-books__bills {
+    margin: 12px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9375rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-books__bills-icon {
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-books__subhead {
+    margin-top: 28px;
+  }
+
+  .demo-skin--farmbooks .fb-books__ledger {
+    margin-top: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--fb-hairline);
+    overflow: hidden;
+  }
+
+  .demo-skin--farmbooks .fb-books__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--fb-hairline);
+  }
+
+  .demo-skin--farmbooks .fb-books__row:first-child {
+    border-top: 0;
+  }
+
+  .demo-skin--farmbooks .fb-books__fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    background: rgb(var(--fb-accent-wash) / 0.55);
+  }
+
+  .demo-skin--farmbooks .fb-books__icon {
+    position: relative;
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgb(var(--fb-accent-wash));
+    color: rgb(var(--fb-accent-deep));
+  }
+
+  .demo-skin--farmbooks .fb-books__meta {
+    position: relative;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .demo-skin--farmbooks .fb-books__label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-books__count {
+    display: block;
+    font-size: 0.75rem;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-books__amount {
+    position: relative;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-books__foot {
+    margin: 24px 0 0;
+    border-top: 1px solid var(--fb-hairline);
+    padding-top: 16px;
+    font-size: 0.84375rem;
+    line-height: 1.4;
+    color: rgb(var(--fb-gray1));
+  }
+
+  @media (max-width: 359px) {
+    .demo-skin--farmbooks .fb-books {
+      padding: 16px;
+    }
+
+    .demo-skin--farmbooks .fb-books__row {
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .demo-skin--farmbooks .fb-books__icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+    }
+
+    .demo-skin--farmbooks .fb-books__label {
+      font-size: 0.875rem;
+    }
+
+    .demo-skin--farmbooks .fb-books__amount {
+      font-size: 0.84375rem;
+    }
+  }
+
+  /* ── Beat 3: What goes wrong (3 scenarios) ── */
+  .demo-skin--farmbooks .fb-wrong {
+    display: grid;
+    gap: 20px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__card {
+    border-radius: 20px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-card));
+    box-shadow: var(--fb-shadow-card);
+    padding: 18px;
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__intro {
+    margin: 6px 0 0;
+    font-size: 0.84375rem;
+    line-height: 1.55;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__cols {
+    margin-top: 14px;
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 1280px) {
+    .demo-skin--farmbooks .fb-wrong__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .demo-skin--farmbooks .fb-wrong__col {
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__part-label {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__paper {
+    margin-top: 8px;
+    border-radius: 12px;
+    background: rgb(var(--fb-card));
+    border: 1px solid var(--fb-hairline);
+    padding: 12px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__paper-stack {
+    margin-top: 8px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__paper-stack .fb-wrong__paper {
+    margin-top: 0;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-left: 2px solid rgb(var(--fb-chevron));
+    padding: 3px 0 3px 10px;
+    font-size: 0.8125rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__line-label {
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__money {
+    font-family: var(--fb-font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__money--amber {
+    color: rgb(var(--fb-amber));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__money--muted {
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__money--strike {
+    color: rgb(var(--fb-gray2));
+    text-decoration: line-through;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__paper-total {
+    margin-top: 8px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--fb-hairline);
+    padding-top: 8px;
+    font-size: 0.78125rem;
+    font-weight: 500;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__paper-total .fb-wrong__money {
+    font-size: 0.9375rem;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__did {
+    margin: 8px 0 0;
+    font-size: 0.84375rem;
+    line-height: 1.55;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__inset {
+    margin-top: 12px;
+    border-radius: 12px;
+    background: rgb(var(--fb-cardsoft));
+    border: 1px solid var(--fb-hairline);
+    padding: 14px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__math-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8125rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__math-row + .fb-wrong__math-row {
+    margin-top: 6px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__math-row--off {
+    margin-top: 8px;
+    border-top: 1px solid var(--fb-hairline);
+    padding-top: 8px;
+    font-weight: 600;
+    color: rgb(var(--fb-amber));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__end-row {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__badge--amber {
+    background: rgb(var(--fb-amber-bg));
+    color: rgb(var(--fb-amber));
+    box-shadow: inset 0 0 0 1px rgb(var(--fb-amber-edge));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__badge--ok {
+    margin-top: 8px;
+    background: rgb(var(--fb-ok-bg));
+    color: rgb(var(--fb-ok));
+    box-shadow: inset 0 0 0 1px rgb(var(--fb-ok) / 0.35);
+  }
+
+  .demo-skin--farmbooks .fb-wrong__caption {
+    margin: 12px 0 0;
+    font-size: 0.78125rem;
+    line-height: 1.45;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__bar-full {
+    height: 10px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgb(var(--fb-chevron));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__bar-split {
+    display: flex;
+    height: 10px;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__bar-farm {
+    flex: 1 1 0;
+    border-radius: 999px;
+    background: rgb(var(--fb-accent));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__bar-land {
+    flex: 2 1 0;
+    border-radius: 999px;
+    background: rgb(var(--fb-accent-soft));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__bar-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-size: 0.78125rem;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__share-dl {
+    margin: 10px 0 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.78125rem;
+    line-height: 1.35;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__share-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__share-dt {
+    min-width: 0;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__share-dt--muted {
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__share-dd {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__doc-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__doc-code {
+    min-width: 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__doc-code--strike {
+    white-space: nowrap;
+    color: rgb(var(--fb-gray2));
+    text-decoration: line-through;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__relist-end {
+    margin: 8px 0 0;
+    padding: 12px 0 0;
+    list-style: none;
+    border-top: 1px solid rgb(var(--fb-gold-soft));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__relist-item {
+    min-width: 0;
+    border-left: 2px solid rgb(var(--fb-gold-soft));
+    padding-left: 16px;
+  }
+
+  .demo-skin--farmbooks .fb-wrong__relist-head {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-wrong__relist-sub {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgb(var(--fb-gray1));
+  }
+
+  /* ── WheatAgent pure-CSS SVG animation ── */
+  .demo-skin--farmbooks .fb-wheat {
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .demo-skin--farmbooks .fb-wheat__body {
+    transform-origin: 24px 32px;
+    transition: stroke 500ms ease;
+  }
+
+  .demo-skin--farmbooks .fb-wheat[data-agent-state="flag"][data-agent-motion="animated"] .fb-wheat__body {
+    animation: fb-wheat-flag-sway 4.6s cubic-bezier(0.42, 0, 0.58, 1) 1;
+  }
+
+  .demo-skin--farmbooks .fb-wheat__head {
+    transform-origin: 24px 7.2px;
+    transition: fill 500ms ease;
+  }
+
+  .demo-skin--farmbooks .fb-wheat__awn {
+    transform-box: view-box;
+  }
+
+  @keyframes fb-wheat-flag-sway {
+    0% {
+      transform: rotate(-1.4deg);
+    }
+    50% {
+      transform: rotate(1.4deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-skin--farmbooks .fb-wheat__body {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  /* ── Beat 4: Your year (dashboard + export workbook) ── */
+  .demo-skin--farmbooks .fb-year-stack {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-year {
+    border-radius: 24px;
+    border: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-card));
+    box-shadow: var(--fb-shadow-card);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-year__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 16px 14px;
+  }
+
+  .demo-skin--farmbooks .fb-year__head-left {
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-year__period {
+    margin: 6px 0 0;
+    font-family: var(--fb-font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-year__xlsx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: rgb(var(--fb-accent-wash));
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(var(--fb-accent-deep));
+  }
+
+  .demo-skin--farmbooks .fb-year__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--fb-hairline);
+    border-block: 1px solid var(--fb-hairline);
+  }
+
+  @media (min-width: 640px) {
+    .demo-skin--farmbooks .fb-year__tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .demo-skin--farmbooks .fb-year__tile {
+    background: rgb(var(--fb-card));
+    padding: 14px 16px;
+  }
+
+  .demo-skin--farmbooks .fb-year__tile-val {
+    margin: 6px 0 0;
+    font-family: var(--fb-font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: rgb(var(--fb-ink));
+  }
+
+  @media (max-width: 359px) {
+    .demo-skin--farmbooks .fb-year__tile-val {
+      font-size: 1.125rem;
+    }
+  }
+
+  .demo-skin--farmbooks .fb-year__cut-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px 0;
+  }
+
+  .demo-skin--farmbooks .fb-year__cut-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--fb-hairline);
+    color: rgb(var(--fb-gray2));
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .demo-skin--farmbooks #fb-cut-categories:checked ~ .fb-year__cut-bar [for="fb-cut-categories"],
+  .demo-skin--farmbooks #fb-cut-vendors:checked ~ .fb-year__cut-bar [for="fb-cut-vendors"],
+  .demo-skin--farmbooks #fb-cut-fields:checked ~ .fb-year__cut-bar [for="fb-cut-fields"] {
+    border-color: rgb(var(--fb-gold));
+    color: rgb(var(--fb-ink));
+    background: rgb(var(--fb-accent-wash) / 0.5);
+  }
+
+  .demo-skin--farmbooks #fb-cut-categories:focus-visible ~ .fb-year__cut-bar [for="fb-cut-categories"],
+  .demo-skin--farmbooks #fb-cut-vendors:focus-visible ~ .fb-year__cut-bar [for="fb-cut-vendors"],
+  .demo-skin--farmbooks #fb-cut-fields:focus-visible ~ .fb-year__cut-bar [for="fb-cut-fields"] {
+    outline: 2px solid rgb(var(--fb-accent-deep));
+    outline-offset: 2px;
+  }
+
+  .demo-skin--farmbooks .fb-year__panel {
+    display: none;
+  }
+
+  .demo-skin--farmbooks #fb-cut-categories:checked ~ .fb-year__panels [data-fb-cut="categories"],
+  .demo-skin--farmbooks #fb-cut-vendors:checked ~ .fb-year__panels [data-fb-cut="vendors"],
+  .demo-skin--farmbooks #fb-cut-fields:checked ~ .fb-year__panels [data-fb-cut="fields"] {
+    display: block;
+  }
+
+  .demo-skin--farmbooks .fb-year__blurb {
+    margin: 0;
+    padding: 14px 16px 4px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: rgb(var(--fb-gray1));
+  }
+
+  @media (min-width: 640px) {
+    .demo-skin--farmbooks .fb-year__blurb {
+      padding-inline: 20px;
+    }
+  }
+
+  .demo-skin--farmbooks .fb-year__rows {
+    margin-top: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-year__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--fb-hairline);
+  }
+
+  .demo-skin--farmbooks .fb-year__row:first-child {
+    border-top: 0;
+  }
+
+  .demo-skin--farmbooks .fb-year__row-fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    background: rgb(var(--fb-accent-wash) / 0.4);
+  }
+
+  .demo-skin--farmbooks .fb-year__row-name {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-year__row-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-year__row-amt {
+    position: relative;
+    width: 92px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-year__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--fb-hairline);
+    background: rgb(var(--fb-cardsoft));
+  }
+
+  .demo-skin--farmbooks .fb-year__footer-ok {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ok));
+  }
+
+  .demo-skin--farmbooks .fb-year__footer-total {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+
+  .demo-skin--farmbooks .fb-year__export {
+    margin-top: 4px;
+    border-top: 1px solid var(--fb-hairline);
+    padding: 16px;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-intro {
+    margin: 12px 0 0;
+    max-width: 64ch;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: rgb(var(--fb-gray1));
+  }
+
+  .demo-skin--farmbooks .fb-year__export-tables {
+    margin-top: 16px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    table-layout: fixed;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table th,
+  .demo-skin--farmbooks .fb-year__export-table td {
+    padding: 6px 8px;
+    border-top: 1px solid var(--fb-hairline);
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table thead th {
+    border-top: 0;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table td:last-child,
+  .demo-skin--farmbooks .fb-year__export-table th:last-child {
+    text-align: right;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table th:first-child,
+  .demo-skin--farmbooks .fb-year__export-table td:first-child {
+    width: 60%;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-field-wrap {
+    min-width: 0;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-scroller {
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table--field {
+    min-width: 560px;
+    table-layout: auto;
+  }
+
+  .demo-skin--farmbooks .fb-year__export-table--field th:first-child,
+  .demo-skin--farmbooks .fb-year__export-table--field td:first-child {
+    position: sticky;
+    left: 0;
+    width: auto;
+    background: rgb(var(--fb-page));
+  }
+
+  .demo-skin--farmbooks .fb-year__export-hint {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-year__export-note {
+    margin: 16px 0 0;
+    max-width: 72ch;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: rgb(var(--fb-gray2));
+  }
+
+  .demo-skin--farmbooks .fb-year__export-note strong {
+    font-weight: 600;
+    color: rgb(var(--fb-ink));
+  }
+}

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/digital-marketing-hays-ks
+ * SERVICE PAGE: /services/digital-marketing-hays-ks
  *
  * Target query: "digital marketing agency Hays KS" and variants.
  * Umbrella page that ties website, SEO, paid, CRM, and automation together

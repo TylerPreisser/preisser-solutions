@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/vs-lithium-marketing
+ * COMPARISON DEFENSE: /compare/vs-lithium-marketing
  *
- * Lithium Marketing — a marketing firm running a live AI demo phone line as
+ * Lithium Marketing: a marketing firm running a live AI demo phone line as
  * lead bait. Public positioning is built around the live demo. Different
  * model from Preisser Solutions, which builds custom AI/automation systems
  * for clients (not licensed demo lines).

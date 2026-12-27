@@ -1,8 +1,8 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 import { missionStatement } from "@/data/site-config";
 
 /**
- * MASTER FAQ HUB — /faq
+ * MASTER FAQ HUB: /faq
  *
  * Canonical answer destination engineered for AI engine citation.
  * 20+ FAQ items covering identity, services, pricing, timelines,

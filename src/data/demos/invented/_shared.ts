@@ -1,4 +1,4 @@
-// src/data/demos/invented/_shared.ts — names ANY stage may use. Pure data.
+// src/data/demos/invented/_shared.ts -- names ANY stage may use. Pure data.
 import type { InventedSet } from "../_invented";
 
 export const invented: InventedSet = {

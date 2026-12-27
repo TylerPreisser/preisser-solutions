@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/custom-ai-agents-hays-ks
+ * SERVICE PAGE: /services/custom-ai-agents-hays-ks
  *
  * Target query: "custom AI agent Hays KS" and variants.
  * Sibling to /services/ai-automation-hays-ks (broader automation).

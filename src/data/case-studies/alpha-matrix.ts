@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #17 — Alpha Matrix Multi-Agent Stock Analysis.
+// Canonical project #17 -- Alpha Matrix Multi-Agent Stock Analysis.
 // Internal Preisser Solutions platform. Tyler's personal trading platform.
 // See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {

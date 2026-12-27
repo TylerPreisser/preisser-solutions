@@ -1,0 +1,211 @@
+---
+import "@/styles/pages/case-study.css";
+import type { CaseStudySummary } from "@/types/case-study";
+
+interface Props {
+  caseStudies: CaseStudySummary[];
+}
+
+const FILTER_RANK: Record<string, number> = {
+  "Business Software": 0,
+  "Business Automation": 1,
+  "AI Integration": 2,
+};
+
+function getFilterLabel(cs: CaseStudySummary): string {
+  return cs.category.split("•")[0].trim();
+}
+
+function slugifyFilter(label: string): string {
+  return (
+    label
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "filter"
+  );
+}
+
+function getFilters(items: CaseStudySummary[]): string[] {
+  const set = new Set<string>();
+  for (const cs of items) {
+    set.add(getFilterLabel(cs));
+  }
+
+  const ordered = Array.from(set).sort((a, b) => {
+    const ra = FILTER_RANK[a] ?? 100 + a.charCodeAt(0);
+    const rb = FILTER_RANK[b] ?? 100 + b.charCodeAt(0);
+    if (ra !== rb) return ra - rb;
+    return a.localeCompare(b);
+  });
+
+  return ["All", ...ordered];
+}
+
+function buildFilterCss(filters: string[]): string {
+  const activeChipRules = filters
+    .map((filter) => {
+      const slug = slugifyFilter(filter);
+      return `#case-filter-${slug}:checked ~ .case-studies-grid-section .ps-chip[for="case-filter-${slug}"]`;
+    })
+    .join(",\n");
+
+  const focusChipRules = filters
+    .map((filter) => {
+      const slug = slugifyFilter(filter);
+      return `#case-filter-${slug}:focus-visible ~ .case-studies-grid-section .ps-chip[for="case-filter-${slug}"]`;
+    })
+    .join(",\n");
+
+  const cardRules = filters
+    .filter((filter) => filter !== "All")
+    .map((filter) => {
+      const slug = slugifyFilter(filter);
+      return `#case-filter-${slug}:checked ~ .case-studies-grid-section .case-study-card:not([data-case-filter="${slug}"]){display:none}`;
+    })
+    .join("\n");
+
+  return [
+    `${activeChipRules}{border-color:var(--color-primary-strong);background:var(--color-primary-strong);color:#FFFFFF;box-shadow:var(--ps-chip-active-shadow)}`,
+    `${focusChipRules}{outline:2px solid var(--color-primary);outline-offset:2px}`,
+    cardRules,
+  ].join("\n");
+}
+
+const { caseStudies } = Astro.props;
+const filters = getFilters(caseStudies);
+const filterCss = buildFilterCss(filters);
+---
+
+<div class="case-studies-hub">
+  <style is:inline set:html={filterCss} />
+
+  {filters.map((filter) => {
+    const slug = slugifyFilter(filter);
+    return (
+      <input
+        class="case-filter-radio"
+        type="radio"
+        name="case-study-category"
+        id={`case-filter-${slug}`}
+        checked={filter === "All"}
+      />
+    );
+  })}
+
+  <section class="case-studies-hero">
+    <div aria-hidden="true" class="cs-hero-glow case-studies-hero-glow">
+      <div class="cs-orb cs-orb--blue"></div>
+      <div class="cs-orb cs-orb--cyan"></div>
+    </div>
+    <div aria-hidden="true" class="cs-grid-bg case-studies-grid-bg"></div>
+
+    <div class="ps-container case-studies-hero__inner">
+      <div class="cs-pill-badge">
+        <span class="cs-pill-dot" aria-hidden="true"></span>
+        Case Studies
+      </div>
+      <h1 class="case-studies-hero__title">
+        What We Built, and What Changed.
+      </h1>
+      <p class="case-studies-hero__lead">
+        Each of these is a real business with a real before-state. What was
+        broken, what we built for them, and what changed once it was running.
+        Named where the client has consented; anonymized where the relationship
+        requires it.
+      </p>
+    </div>
+  </section>
+
+  <section id="case-study-grid" class="case-studies-grid-section">
+    <div class="ps-container">
+      <div class="case-studies-filter-label">Filter by category</div>
+
+      <div class="case-studies-chips-row">
+        <div class="ps-chips-wrapper">
+          <div class="ps-chips-scroll">
+            {filters.map((filter) => {
+              const slug = slugifyFilter(filter);
+              return (
+                <label for={`case-filter-${slug}`} class="ps-chip">
+                  {filter}
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div class="case-studies-grid">
+        {caseStudies.map((cs, idx) => {
+          const filterSlug = slugifyFilter(getFilterLabel(cs));
+          const primary = cs.headlineResults[0];
+          const problem = cs.hub?.problem;
+          const built = cs.hub?.built ?? cs.oneLine;
+          const outcome =
+            cs.hub?.outcome ??
+            (primary ? `${primary.value}: ${primary.label}` : undefined);
+          const glowIndex = idx % 3;
+
+          return (
+            <div class="case-study-card" data-case-filter={filterSlug}>
+              <a href={`/case-studies/${cs.slug}`} class="cs-hub-card">
+                <div
+                  aria-hidden="true"
+                  class={`cs-hub-card__glow cs-hub-card__glow--${glowIndex}`}
+                ></div>
+
+                <div class="cs-hub-card__cat">{cs.category}</div>
+
+                <h2 class="cs-hub-card__client">{cs.clientNameDisplay}</h2>
+                <div class="cs-hub-card__industry">{cs.industry}</div>
+
+                <div class="cs-hub-card__facts">
+                  {problem && (
+                    <div>
+                      <div class="cs-hub-fact__label">The problem</div>
+                      <p class="cs-hub-fact__text">{problem}</p>
+                    </div>
+                  )}
+
+                  <div>
+                    <div class="cs-hub-fact__label">What we built</div>
+                    <p class="cs-hub-fact__text">{built}</p>
+                  </div>
+                </div>
+
+                {outcome && (
+                  <div class="cs-hub-card__outcome">
+                    <div class="cs-hub-fact__label cs-hub-fact__label--accent">
+                      What changed
+                    </div>
+                    <p class="cs-hub-fact__text cs-hub-fact__text--emphasis">
+                      {outcome}
+                    </p>
+                  </div>
+                )}
+
+                <div class="cs-hub-card__foot">
+                  <span>Read case study</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="cs-hub-card__arrow"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </div>
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</div>

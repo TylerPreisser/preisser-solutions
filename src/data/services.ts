@@ -1,14 +1,36 @@
 export interface Service {
-  title: string;
-  description: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface ServiceLink {
+  readonly title: string;
+  readonly href: string;
+  readonly description: string;
+}
+
+export interface ServiceGroup {
+  readonly id: string;
+  readonly category: string;
+  readonly intro: string;
+  readonly items: readonly ServiceLink[];
 }
 
 export interface AutomationBenefit {
-  title: string;
-  description: string;
+  readonly title: string;
+  readonly description: string;
 }
 
-export const services: Service[] = [
+export interface RoiJobRole {
+  readonly id: string;
+  readonly label: string;
+  readonly defaultPeople: number;
+  readonly defaultSalary: number;
+  readonly defaultBenefits: number;
+  readonly automationPercentage: number;
+}
+
+export const services: readonly Service[] = [
   {
     title: "Business Software",
     description:
@@ -36,7 +58,150 @@ export const services: Service[] = [
   },
 ];
 
-export const automationBenefits: AutomationBenefit[] = [
+export const serviceHubGroups: readonly ServiceGroup[] = [
+  {
+    id: "group-websites-and-applications",
+    category: "Websites & Applications",
+    intro:
+      "Custom-coded websites, web applications, and conversion-focused builds. No templates.",
+    items: [
+      {
+        title: "Custom Websites",
+        href: "/services/custom-websites",
+        description:
+          "Custom-coded sites engineered for speed, SEO, and AI search visibility.",
+      },
+      {
+        title: "Website Redesign",
+        href: "/services/website-redesign",
+        description:
+          "Modern redesigns that keep what works and fix what does not.",
+      },
+      {
+        title: "Website Migration",
+        href: "/services/website-migration",
+        description:
+          "Move off WordPress, Wix, Squarespace, or a custom legacy stack without breaking SEO.",
+      },
+      {
+        title: "Conversion Rate Optimization",
+        href: "/services/conversion-optimization",
+        description:
+          "Audit and rebuild the parts of your site that decide whether visitors become leads.",
+      },
+      {
+        title: "Client Portals",
+        href: "/services/client-portal",
+        description:
+          "Branded customer-facing portals for accounts, documents, scheduling, and self-service.",
+      },
+      {
+        title: "Web Applications",
+        href: "/web-applications",
+        description:
+          "Internal tools, booking systems, calculators, intake flows, and custom web platforms.",
+      },
+    ],
+  },
+  {
+    id: "group-ai-automation",
+    category: "AI Automation",
+    intro:
+      "AI-driven automation for the manual workflows costing your team time every week.",
+    items: [
+      {
+        title: "AI Automation",
+        href: "/services/ai-automation",
+        description:
+          "Custom AI agents and automation systems that remove manual work end-to-end.",
+      },
+      {
+        title: "AI Invoicing",
+        href: "/services/ai-invoicing",
+        description:
+          "AI-powered invoice generation, parsing, and reconciliation tied to your accounting stack.",
+      },
+      {
+        title: "AI Customer Service",
+        href: "/services/ai-customer-service",
+        description:
+          "AI agents that triage support, answer routine questions, and route what needs a human.",
+      },
+      {
+        title: "Customer Reactivation",
+        href: "/services/customer-reactivation",
+        description:
+          "SMS and email reactivation engines that pull revenue out of past customers.",
+      },
+      {
+        title: "Business Automation",
+        href: "/business-automation",
+        description:
+          "Process automation across operations, scheduling, intake, follow-up, and reporting.",
+      },
+    ],
+  },
+  {
+    id: "group-local-seo-and-ai-search",
+    category: "Local SEO & AI Search",
+    intro:
+      "Be cited by Google's local pack AND by ChatGPT, Perplexity, Gemini, and Claude.",
+    items: [
+      {
+        title: "Local SEO",
+        href: "/services/local-seo",
+        description:
+          "Google Business Profile, citations, reviews, local schema, and ranking strategy for Kansas markets.",
+      },
+      {
+        title: "AI Search Optimization (GEO)",
+        href: "/services/ai-search-optimization",
+        description:
+          "Generative engine optimization so AI engines cite your business by name.",
+      },
+      {
+        title: "Paid Ads (Google, Meta, LinkedIn)",
+        href: "/services/paid-ads",
+        description:
+          "Accountable paid acquisition with conversion tracking and weekly optimization.",
+      },
+      {
+        title: "Google Ads + Local SEO (Service Businesses)",
+        href: "/services/google-ads-local-seo-service-business",
+        description:
+          "The combined paid-plus-organic playbook for service-area businesses across Kansas.",
+      },
+    ],
+  },
+  {
+    id: "group-crm-integrations-and-dashboards",
+    category: "CRM, Integrations & Dashboards",
+    intro:
+      "Connect what you already pay for, see what is actually happening, and stop running the business out of a spreadsheet.",
+    items: [
+      {
+        title: "Custom CRM",
+        href: "/services/crm-systems",
+        description:
+          "Custom CRM systems built for how your team actually works, not how HubSpot says they should.",
+      },
+      {
+        title: "API Integration",
+        href: "/services/api-integration",
+        description:
+          "Wire QuickBooks, ServiceTitan, HubSpot, Salesforce, Square, and Stripe together so data flows once.",
+      },
+      {
+        title: "Dashboards & Analytics",
+        href: "/services/dashboards-and-analytics",
+        description:
+          "Real-time operational dashboards, reporting, and business intelligence wired directly into your live systems.",
+      },
+    ],
+  },
+];
+
+export const automationBenefits: readonly AutomationBenefit[] = [
   {
     title: "Runs Outside Business Hours",
     description:
@@ -60,7 +225,7 @@ export const automationBenefits: AutomationBenefit[] = [
   {
     title: "Lower Long-Term Cost Than Adding Headcount",
     description:
-      "For repetitive functions, a one-time custom build is typically less expensive over 3-5 years than hiring, training, and retaining staff to do the same task by hand. The break-even point depends on volume; automation rarely pays off below a certain throughput, and we'll tell you honestly if that's your situation.",
+      "For repetitive functions, an ongoing custom automation service is typically less expensive over 3-5 years than hiring, training, and retaining staff to do the same task by hand. The break-even point depends on volume; automation rarely pays off below a certain throughput, and we'll tell you honestly if that's your situation.",
   },
   {
     title: "Focused on a Defined Workflow",
@@ -84,16 +249,7 @@ export const automationBenefits: AutomationBenefit[] = [
   },
 ];
 
-export interface RoiJobRole {
-  id: string;
-  label: string;
-  defaultPeople: number;
-  defaultSalary: number;
-  defaultBenefits: number;
-  automationPercentage: number; // % of tasks that can be automated
-}
-
-export const roiJobRoles: RoiJobRole[] = [
+export const roiJobRoles: readonly RoiJobRole[] = [
   {
     id: "office_admin",
     label: "General Office Admin Overload",

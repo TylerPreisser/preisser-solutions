@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #4 — HG Oil Holdings AI Invoice Processing Assistant.
+// Canonical project #4 -- HG Oil Holdings AI Invoice Processing Assistant.
 // Real. Built while Tyler was VP of Operations at HG Oil Holdings.
 export const caseStudy: CaseStudyData = {
   slug: "hg-oil-ai-invoice-processing",

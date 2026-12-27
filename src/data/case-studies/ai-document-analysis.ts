@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #12 — AI Document Analysis & Data Extraction.
+// Canonical project #12 -- AI Document Analysis & Data Extraction.
 // Built. Generalized capability. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "ai-document-analysis",

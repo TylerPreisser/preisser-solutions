@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/topeka-kansas-digital-marketing
- * Topeka, KS — Digital marketing intent variant.
+ * Topeka, KS: Digital marketing intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "topeka-kansas-digital-marketing",

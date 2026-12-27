@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/ai-search-optimization-vs-traditional-seo",
@@ -69,6 +69,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "AI Search Optimization (AEO)",
   comparisonTable: {
     competitorName: "Traditional SEO",
     headerNote: "AEO and traditional SEO are complementary. The foundation overlaps; the engineering tactics diverge.",

@@ -1,0 +1,86 @@
+---
+import "@/styles/home/how-we-work.css";
+
+interface HowStep {
+  readonly line: string;
+  readonly headingLabel: string;
+}
+
+const STEPS: readonly HowStep[] = [
+  { line: "Get to know your business.", headingLabel: "01 · Get to know your business" },
+  { line: "Build a custom solution.", headingLabel: "02 · Build a custom solution" },
+  { line: "Stand behind it.", headingLabel: "03 · Stand behind it" },
+];
+---
+
+<section class="ps-how" id="how-we-work" aria-labelledby="how-heading">
+  <div class="ps-how__pin">
+    <div class="ps-container">
+      <p class="ps-eyebrow ps-how__eyebrow">How We Work</p>
+
+      <div class="ps-how__stage">
+        <span class="ps-how__light" aria-hidden="true"></span>
+        <h2 id="how-heading" class="ps-how__headline">
+          {STEPS.map((item, i) => (
+            <span class="ps-how__line" data-text={item.line}>
+              <span class="ps-how__ink">
+                {item.line}{i < STEPS.length - 1 ? " " : ""}
+              </span>
+              <span class="ps-how__fill" aria-hidden="true">
+                <span class="ps-how__fill-in" data-text={item.line}></span>
+              </span>
+            </span>
+          ))}
+        </h2>
+      </div>
+
+      <div class="ps-how__slot">
+        <div class="ps-how__step">
+          <p class="ps-eyebrow ps-how__num">{STEPS[0].headingLabel}</p>
+          <p class="ps-how__body">
+            We sit down with you to learn how we can add value for your business
+            and what your goals are.
+          </p>
+        </div>
+
+        <div class="ps-how__step">
+          <p class="ps-eyebrow ps-how__num">{STEPS[1].headingLabel}</p>
+          <p class="ps-how__body">
+            World-class custom software at <span class="ps-how__nobr">Fortune 500</span> grade,
+            engineered for your business alone. It runs on a global edge network spanning 300+
+            cities, with <span class="ps-how__nobr">AES-256</span> encryption,{" "}
+            <span class="ps-how__nobr">post-quantum</span> secured connections and{" "}
+            <span class="ps-how__nobr">multi-factor</span>{" "}
+            <span class="ps-how__nobr">sign-in</span>, and the most advanced AI models wired
+            directly into your data.
+          </p>
+        </div>
+
+        <div class="ps-how__step">
+          <p class="ps-eyebrow ps-how__num">{STEPS[2].headingLabel}</p>
+          <p class="ps-how__body">
+            We support and stand by every solution we build. If a bug turns up, we fix it.
+            When you want it to do more, we <span class="ps-how__nobr">expand it.</span> As your
+            business grows, your software grows with it.
+          </p>
+        </div>
+
+        <div class="ps-how__step ps-how__step--closing">
+          <p class="ps-how__belief">
+            We believe in building <span class="ps-how__nobr">long-term</span> relationships with
+            all of our clients, because we want your success to be our success.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountHowWeWork } from "@/lib/how-we-work/controller";
+
+  const track = document.getElementById("how-we-work");
+  if (track) {
+    mountHowWeWork(track);
+  }
+</script>

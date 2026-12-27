@@ -1,0 +1,50 @@
+---
+import AeoPage from "@/components/aeo/AeoPage.astro";
+import { buildBlogItemListSchema } from "@/components/aeo/schema";
+import type { AeoRouteEntry, BlogArticleMeta } from "@/types/aeo";
+
+interface Props {
+  entry: AeoRouteEntry;
+  articles: readonly BlogArticleMeta[];
+}
+
+const { entry, articles } = Astro.props;
+const extraJsonLd = [buildBlogItemListSchema(articles)];
+
+function formatPublishedDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return isoDate;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+---
+<AeoPage entry={entry} extraJsonLd={extraJsonLd}>
+  <section
+    slot="before-cta"
+    class="aeo-blog-band"
+    aria-labelledby="blog-all-posts-heading"
+  >
+    <div class="aeo-spine">
+      <h2 id="blog-all-posts-heading" class="aeo-h2">All posts</h2>
+      <p class="aeo-blog-intro">
+        {articles.length} posts, organized by topic. Newest first.
+      </p>
+      <div class="aeo-blog-grid">
+        {articles.map((post) => (
+          <a href={post.path} class="aeo-blog-card">
+            <span class="aeo-blog-card__category">{post.category}</span>
+            <h3 class="aeo-blog-card__title">{post.title}</h3>
+            <p class="aeo-blog-card__excerpt">{post.excerpt}</p>
+            <time datetime={post.publishedAt} class="aeo-blog-card__date">
+              {formatPublishedDate(post.publishedAt)}
+            </time>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</AeoPage>

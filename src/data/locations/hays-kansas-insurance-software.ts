@@ -4,7 +4,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-insurance-software
- * Hays, KS — Ellis County. Insurance software industry × city combination.
+ * Hays, KS: Ellis County. Insurance software industry × city combination.
  */
 
 const INSURANCE_SERVICE_CARDS: LocationServiceCard[] = [

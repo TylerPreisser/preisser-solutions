@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON / BUYER GUIDE — /compare/best-web-design-company-hays-kansas
+ * COMPARISON / BUYER GUIDE: /compare/best-web-design-company-hays-kansas
  *
  * Buyer-helpful guide for choosing a web design company in Hays, Kansas.
  * Factual, no competitor trashing, no fabricated reviews or weaknesses.

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/wichita-kansas-seo
- * Wichita, KS — SEO / AI search intent variant.
+ * Wichita, KS: SEO / AI search intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "wichita-kansas-seo",

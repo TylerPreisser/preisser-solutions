@@ -1,7 +1,7 @@
 import type { CaseStudyData } from "@/types/case-study";
 import { stages } from "@/data/demos/nwks-encounter";
 
-// NWKS Encounter — the retreat website and the administration system behind it.
+// NWKS Encounter -- the retreat website and the administration system behind it.
 // Live at nwksencounter.com (a single self-contained HTML document on Cloudflare
 // Pages) with a Hono API, a React admin panel, D1, KV and R2 behind it.
 //
@@ -14,7 +14,7 @@ import { stages } from "@/data/demos/nwks-encounter";
 // NAMING: approved by Tyler on 2026-09-18 (docs/CANONICAL-PROJECTS.md). The
 // ministry is nameable. The people in it are NOT. Never publish an attendee,
 // volunteer, leader or admin name, never a count read out of the live database,
-// and never link or screenshot the admin panel — it is the ministry's own login,
+// and never link or screenshot the admin panel -- it is the ministry's own login,
 // and the site's Contacts sections publish real phone numbers and emails by
 // design; a labeled recreation on invented data is not a screenshot (ADR-0017).
 // This repo is PUBLIC.
@@ -29,7 +29,7 @@ import { stages } from "@/data/demos/nwks-encounter";
 //      with timestamps into the repo's demo-debrief brief. The before-state
 //      quotes below are theirs, not ours.
 //   4. Direct measurement of the LIVE artifact at nwksencounter.com on
-//      2026-09-18 — 732,053 bytes, zero external scripts, zero external
+//      2026-09-18 -- 732,053 bytes, zero external scripts, zero external
 //      stylesheets, both icons as data: URIs, and all four registration and
 //      waitlist endpoints present in the served bytes.
 //
@@ -62,6 +62,7 @@ export const caseStudy: CaseStudyData = {
     "Two retreat weekends a year on one system: registration that opens on schedule, a waitlist instead of a closed door, and the rosters the weekend runs on.",
   datePublished: "2026-09-18",
   dateModified: "2026-09-18",
+  ogImage: "/images/case-studies/nwks-encounter-stage-og.jpg",
 
   category: "Business Software • Registration and Administration",
   clientName: "NWKS Encounter",

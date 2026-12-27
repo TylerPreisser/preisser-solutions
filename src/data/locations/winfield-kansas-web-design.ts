@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/winfield-kansas-web-design
- * Winfield, KS — Cowley County. South-central Kansas. US-77 / US-160 junction.
+ * Winfield, KS: Cowley County. South-central Kansas. US-77 / US-160 junction.
  */
 export const locationData: LocationPageData = {
   slug: "winfield-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Cowley County businesses at the US-77 and US-160 junction in south-central Kansas.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Winfield, Kansas, the county seat of Cowley County in south-central Kansas, approximately 50 miles south of Wichita on US-77. Winfield hosts Southwestern College and significant manufacturing and agricultural activity. Remote delivery with on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Winfield, Kansas, the county seat of Cowley County in south-central Kansas, approximately 50 miles south of Wichita on US-77. Winfield is anchored by higher education alongside significant manufacturing and agricultural activity. Remote delivery with on-site travel available.",
   },
 
   nearbyAreas: [

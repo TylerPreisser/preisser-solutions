@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #9 — MarCommand Multi-Agent Marketing Engine.
+// Canonical project #9 -- MarCommand Multi-Agent Marketing Engine.
 // Internal Preisser Solutions tool. Powers the marketing service offering.
 // Clients receive the output plus a single cross-channel ROI dashboard.
 // See docs/CANONICAL-PROJECTS.md.

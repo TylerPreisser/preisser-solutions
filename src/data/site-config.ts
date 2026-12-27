@@ -1,24 +1,41 @@
+export interface SecurityBadgeDescriptor {
+  readonly id: string;
+  readonly title: string;
+  readonly spec: string;
+  readonly href: string;
+  readonly icon: "post-quantum" | "encryption" | "ai-hardened" | "mfa" | "ddos" | "no-ai-training";
+}
+
+export interface ServicePillarSeo {
+  readonly type: "software" | "automation" | "ai" | "web" | "search-ads";
+  readonly name: string;
+  readonly serviceType: string;
+  readonly description: string;
+  readonly path: string;
+}
+
+export const CANONICAL_HOST = "preissersolutions.com";
+export const CONTACT_EMAIL = "tyler@preissersolutions.com";
+
 export const siteConfig = {
   name: "Preisser Solutions",
+  legalName: "Preisser Solutions",
   tagline: "Business Software. Business Automation. AI Integration.",
-  url: "https://preissersolutions.com",
+  url: `https://${CANONICAL_HOST}`,
+  canonicalHost: CANONICAL_HOST,
   contact: {
-    email: "tyler@preissersolutions.com",
+    email: CONTACT_EMAIL,
     phone: "+1-620-352-3296",
     location: "Hays, Kansas",
+    city: "Hays",
+    region: "Kansas",
+    regionCode: "KS",
+    postalCode: "67601",
+    country: "US",
+    latitude: 38.8794,
+    longitude: -99.3268,
   },
   social: {
-    // The company's profiles as they exist today (each opened 2026-12-21). These
-    // feed the footer link and the JSON-LD sameAs array, so an address here must
-    // answer: until that day this block held the handles the pages were meant to
-    // get (/company/preissersolutions, facebook.com/preissersolutions,
-    // x.com/preissersolutions, github.com/preissersolutions), and all four were
-    // dead: the footer's LinkedIn link opened a 404 and the structured data told
-    // search engines the company's profiles were pages that do not exist.
-    // The LinkedIn and Facebook pages still carry their old handles. When a page
-    // is renamed, or an X or GitHub organisation account is created, change the
-    // one line here. An empty string means "no such profile": it is left out of
-    // sameAs (src/lib/seo/schema.ts) and the footer.
     linkedin: "https://www.linkedin.com/company/preisser-tech",
     facebook: "https://www.facebook.com/preissertech",
     instagram: "https://www.instagram.com/preissersolutions/",
@@ -28,14 +45,7 @@ export const siteConfig = {
     linkedinPersonal: "https://www.linkedin.com/in/tyler-preisser",
     tylerPreisser: "https://tylerpreisser.com",
   },
-  // The company mission statement, in the owner's words (2026-12-21, ADR-0035).
-  // It ships VERBATIM everywhere it appears: do not reword, tighten or reorder it.
-  // The four sentences are grouped into three paragraphs for the About page; joined
-  // with single spaces they are the statement exactly as he wrote it
-  // (`missionStatement` below). The structured data, the /preisser-solutions page
-  // and the About FAQ all read it from here. The hand-written copies in
-  // public/llms.txt, public/llms-full.txt and public/ai.txt are checked against
-  // it by scripts/validate-seo.mjs.
+  // Verbatim owner mission statement (ADR-0035, CAP-001). Never reword, tighten, or reorder.
   mission: {
     heading: "Our Mission",
     paragraphs: [
@@ -47,11 +57,6 @@ export const siteConfig = {
   founder: {
     name: "Tyler Preisser",
     title: "Founder & Owner",
-    // R-057, R-059 (Phase 4.6) — Long-form founder bio rendered on the About page
-    // and consumed by the /tyler-preisser AEO surface. Leads with consultant
-    // identity (Preisser Solutions founder, FHSU Engineering BS 2025,
-    // inventions, AI/automation systems for Kansas SMBs). Six required sections
-    // in order. Total target: ≥1000 words. Verified facts only.
     headshot: {
       src: "/images/tyler-preisser-headshot.jpg",
       alt: "Tyler Preisser, Founder of Preisser Solutions",
@@ -121,49 +126,148 @@ export const siteConfig = {
     },
   },
   meta: {
-    // 55 chars. The previous value was 84 and was truncated in every search
-    // result — this is the site's single most important title. Metadata only;
-    // nothing on the homepage itself changes.
     title: "Business Software, Automation & AI | Preisser Solutions",
     description:
       "Preisser Solutions builds custom business software, automation, and AI integrations for Kansas businesses: dashboards, databases, and document pipelines.",
+    shortDescription:
+      "Custom business software, workflow automation, and AI integration: admin dashboards, databases, and document pipelines for Kansas businesses.",
+    orgDescription:
+      "Preisser Solutions is a founder-led custom business software, automation, and AI integration company based in Hays, Kansas.",
     themeColor: "#1590FF",
+    ogImage: "/images/og-image-v2.jpg",
+    yandexVerification: "9f19081f7abbbb70",
   },
-  // R-031..R-033: homepage hero content. All textual content lives in data files
-  // per project convention — components render, data files own the words.
+  telemetry: {
+    mcScriptSrc: "https://marcommand.preissersolutions.com/mc.js",
+    defaultMcWriteKey: "mcw_jHsUyqYDp3pcH4z5d9MdnX_CQYAwTW5V",
+  },
   hero: {
     h1: "Business Software. Business Automation. AI Integration.",
-    subhead:
-      "The dashboard, the database, and the automations in between, built for how your business actually works. Shipped in weeks, not quarters, and without the six-figure platform bill.",
-    primaryCta: {
-      label: "Start a project",
-      href: "/contact",
-    },
-    secondaryCta: {
-      // Jumps to the "Real Projects. Real Results." carousel further down the
-      // homepage (CaseStudies section, id="case-studies") rather than routing
-      // to the full /case-studies page.
-      label: "See what we've built",
-      href: "#case-studies",
-    },
+    lines: ["Business Software.", "Business Automation.", "AI Integration."] as const,
   },
-  // `valueStrip` (10 capability pills) and `proofBar` (9 proof claims) were
-  // deleted here on 2026-09-04. Both existed only to feed marquees, then
-  // <Capabilities>, and that section is gone (ADR-0007). Nothing was silently
-  // dropped -- each entry was diffed against the rest of the homepage first:
-  //   - "22+ Kansas SMB projects delivered" was UNIQUE and was relocated into
-  //     the .ps-services-intro paragraph in service-pillars.tsx.
-  //   - "Client & member portals" was relocated into the serviceTile title
-  //     "Client & Member Portals, Booking & Intake" (service-pillars.tsx).
-  //   - "Founder-led..." survives in lib/seo/site.ts, hero.tsx and
-  //     service-pillars.tsx's intro paragraph.
-  //   - The 4 operational metrics survive in service-pillars.tsx serviceTiles
-  //     and differentiators, and in case-studies.tsx.
-  //   - The 3 FarmBooks / Iron and Oak claims survive ONLY in case-studies.tsx.
-  //     That file is now load-bearing for them; shortening those two cards
-  //     removes those outcomes from the homepage and no gate would catch it.
-  // Do not re-add either key without checking those homes first.
+  footerLinks: [
+    { href: "/products", label: "Products" },
+    { href: "/locations", label: "Locations" },
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+    { href: "/site-map", label: "Site Map" },
+  ] as const,
+  securityBadges: [
+    {
+      id: "post-quantum",
+      title: "Post-quantum secured",
+      spec: "ML-KEM-768",
+      href: "/security#post-quantum",
+      icon: "post-quantum",
+    },
+    {
+      id: "encryption",
+      title: "AES-256 encryption",
+      spec: "Data at rest",
+      href: "/security#encryption",
+      icon: "encryption",
+    },
+    {
+      id: "ai-hardened",
+      title: "AI-hardened",
+      spec: "Injection defense",
+      href: "/security#ai",
+      icon: "ai-hardened",
+    },
+    {
+      id: "mfa",
+      title: "Multi-factor sign-in",
+      spec: "Every portal",
+      href: "/security#sign-in",
+      icon: "mfa",
+    },
+    {
+      id: "ddos",
+      title: "DDoS-protected edge",
+      spec: "300+ cities",
+      href: "/security#network",
+      icon: "ddos",
+    },
+    {
+      id: "no-ai-training",
+      title: "No AI training",
+      spec: "On your data",
+      href: "/security#ai",
+      icon: "no-ai-training",
+    },
+  ] as readonly SecurityBadgeDescriptor[],
+  areaServed: [
+    "Hays, Kansas",
+    "Ellis County, Kansas",
+    "Russell, Kansas",
+    "Great Bend, Kansas",
+    "WaKeeney, Kansas",
+    "Colby, Kansas",
+    "Dodge City, Kansas",
+    "Salina, Kansas",
+    "Manhattan, Kansas",
+    "Garden City, Kansas",
+    "Wichita, Kansas",
+    "Topeka, Kansas",
+    "Kansas City, Kansas",
+    "Western Kansas",
+    "Central Kansas",
+  ] as const,
+  servicesCatalog: [
+    "Business Software",
+    "Admin Dashboards & Business Intelligence",
+    "Custom Databases & Client Portals",
+    "Business Automation",
+    "Document Processing Pipelines",
+    "AI Integration",
+    "Document Extraction & Classification",
+    "Custom Web Applications",
+    "Custom CRM Systems",
+    "API Integrations",
+  ] as const,
+  servicePillars: [
+    {
+      type: "software",
+      name: "Business Software",
+      serviceType: "Custom business software development",
+      description:
+        "Admin dashboards, customer and member databases, client portals, and internal tools: the platform your team actually logs into, built for how your business works.",
+      path: "/web-applications",
+    },
+    {
+      type: "automation",
+      name: "Business Automation",
+      serviceType: "Business process automation",
+      description:
+        "Workflow automation for document pipelines, scheduled jobs, notifications and confirmations, and the system integrations that connect them: the work that happens without anyone doing it.",
+      path: "/business-automation",
+    },
+    {
+      type: "ai",
+      name: "AI Integration",
+      serviceType: "AI integration",
+      description:
+        "AI put exactly where it earns its place: reading and classifying documents, drafting with a human approval gate, and joining an existing workflow, never replacing judgment on anything that matters.",
+      path: "/services/ai-automation",
+    },
+    {
+      type: "web",
+      name: "Websites",
+      serviceType: "Custom website design and development",
+      description:
+        "Custom-coded sites built for speed and clarity. New builds and rebuilds of an existing site, including migrations off Wix, Squarespace, WordPress, GoDaddy, and Webflow with redirects mapped and search equity carried across before launch.",
+      path: "/services/custom-websites",
+    },
+    {
+      type: "search-ads",
+      name: "AI and Search Engine Visibility",
+      serviceType: "Search engine optimization and answer engine optimization",
+      description:
+        "Getting found on the surfaces that matter now: the Google local pack, the AI assistants people ask instead of searching, and paid placement when volume is needed sooner than SEO can deliver it. Audit first, then a plan, then the work.",
+      path: "/services/ai-search-optimization",
+    },
+  ] as readonly ServicePillarSeo[],
 } as const;
 
-/** The mission statement as one string, exactly as the owner wrote it (ADR-0035). */
-export const missionStatement: string = siteConfig.mission.paragraphs.join(" ");
+/** The verbatim mission statement joined as one string (ADR-0035, CAP-001). */
+export const missionStatement: string = /* @__PURE__ */ siteConfig.mission.paragraphs.join(" ");

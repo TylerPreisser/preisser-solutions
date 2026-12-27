@@ -5,7 +5,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-hvac-software
- * Hays, KS — Ellis County. HVAC software industry × city combination.
+ * Hays, KS: Ellis County. HVAC software industry × city combination.
  */
 
 const HVAC_SERVICE_CARDS: LocationServiceCard[] = [

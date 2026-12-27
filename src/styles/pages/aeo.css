@@ -1,0 +1,776 @@
+@layer pages {
+  /* ==========================================================================
+     AEO Editorial & Authority Pages (105 routes, 0 KB client JS)
+     FIX-09: Unified container left spine across hero, quick-answer card,
+     body sections, comparison tables, FAQs, related links, blog grid, and CTA.
+     CAP-007: All anchored sections stop cleanly below the fixed pill header.
+     Pure layered cascade with zero override hacks.
+     ========================================================================== */
+
+  .aeo-page {
+    --aeo-spine-max: 960px;
+    --aeo-prose-max: 760px;
+    background-color: var(--theme-bg-primary);
+    color: var(--theme-text-primary);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  /* Shared single left spine: every band aligns flush to this exact column */
+  .aeo-spine {
+    width: 100%;
+    max-width: calc(var(--aeo-spine-max) + 2 * var(--container-padding));
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────────────────── */
+  .aeo-hero {
+    padding-top: calc(var(--nav-height) + clamp(44px, 6vw, 72px));
+    padding-bottom: clamp(40px, 5vw, 56px);
+    background-color: var(--theme-bg-primary);
+    transition: background-color 300ms ease;
+  }
+
+  .aeo-hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(32px, 5vw, 64px);
+  }
+
+  .aeo-hero-copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .aeo-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--theme-accent-text);
+    margin-bottom: 16px;
+  }
+
+  .aeo-eyebrow--section {
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+  }
+
+  .aeo-h1 {
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    color: var(--theme-text-primary);
+    text-wrap: balance;
+  }
+
+  .aeo-subheadline {
+    font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--theme-text-secondary);
+    max-width: var(--aeo-prose-max);
+  }
+
+  .aeo-hero-headshot {
+    flex: 0 0 auto;
+    width: clamp(156px, 20vw, 240px);
+    height: clamp(156px, 20vw, 240px);
+  }
+
+  .aeo-hero-headshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(var(--color-primary-rgb), 0.5);
+    box-shadow:
+      0 0 0 6px rgba(var(--color-primary-rgb), 0.12),
+      0 20px 56px rgba(0, 0, 0, 0.35);
+  }
+
+  [data-theme="light"] .aeo-hero-headshot img {
+    box-shadow:
+      0 0 0 6px rgba(var(--color-primary-rgb), 0.1),
+      0 18px 40px rgba(10, 22, 40, 0.14);
+  }
+
+  @media (max-width: 720px) {
+    .aeo-hero-inner {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .aeo-hero-headshot {
+      width: clamp(96px, 28vw, 136px);
+      height: clamp(96px, 28vw, 136px);
+    }
+  }
+
+  /* ── QUICK-ANSWER CALLOUT CARD ───────────────────────────────────────────── */
+  .aeo-answer-band {
+    padding-bottom: clamp(44px, 6vw, 68px);
+  }
+
+  .aeo-answer-card {
+    background-color: var(--theme-bg-secondary);
+    border: 1px solid var(--theme-card-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-card);
+    padding: clamp(22px, 3vw, 32px) clamp(22px, 3.2vw, 36px);
+    box-shadow: var(--shadow-sm);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  [data-theme="light"] .aeo-answer-card {
+    background-color: var(--theme-bg-secondary);
+    border-color: var(--theme-border);
+    border-left-color: var(--color-primary-strong);
+  }
+
+  .aeo-answer {
+    font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+    line-height: 1.65;
+    font-weight: 500;
+    color: var(--theme-text-primary);
+    max-width: 78ch;
+  }
+
+  /* ── OPTIONAL PRICING TIERS GRID ─────────────────────────────────────────── */
+  .aeo-tiers-band {
+    padding-block: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-tiers-heading {
+    margin-bottom: 32px;
+  }
+
+  .aeo-tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr));
+    gap: 24px;
+  }
+
+  .aeo-tier-card {
+    background-color: var(--theme-result-card-bg);
+    border: 1px solid var(--theme-card-border);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .aeo-tier-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-tier-tagline {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--theme-text-secondary);
+  }
+
+  .aeo-tier-deliverables {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .aeo-tier-deliverables li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-tier-deliverables li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+  }
+
+  .aeo-tier-usecase {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--theme-text-secondary);
+    font-style: italic;
+  }
+
+  .aeo-tier-cta {
+    margin-top: auto;
+    width: 100%;
+    border-radius: 999px;
+  }
+
+  /* ── BODY ARTICLE SECTIONS ───────────────────────────────────────────────── */
+  .aeo-article {
+    padding-block: clamp(44px, 6vw, 76px);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-section {
+    max-width: var(--aeo-prose-max);
+    min-width: 0;
+  }
+
+  .aeo-section + .aeo-section {
+    margin-top: clamp(44px, 6vw, 64px);
+  }
+
+  /* CAP-007: linked sections (incl. /security#post-quantum..#network) stop below fixed header */
+  .aeo-section[id] {
+    scroll-margin-top: calc(var(--nav-height) + 24px);
+  }
+
+  .aeo-h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-h3 {
+    font-size: clamp(1.2rem, 2vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-bottom: 12px;
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-body-p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--theme-text-secondary);
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .aeo-body-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .aeo-bullets {
+    list-style: disc;
+    padding-left: 24px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+    color: var(--theme-text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .aeo-bullets:last-child {
+    margin-bottom: 0;
+  }
+
+  .aeo-bullets li {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .aeo-bullets li::marker {
+    color: var(--theme-accent-text);
+  }
+
+  .aeo-bullets--sub {
+    margin-top: 10px;
+    margin-bottom: 0;
+  }
+
+  .aeo-bullets--sub li {
+    margin-bottom: 8px;
+  }
+
+  .aeo-subsection {
+    margin-top: 32px;
+  }
+
+  /* ── COMPARISON TABLE ────────────────────────────────────────────────────── */
+  .aeo-comparison-band {
+    padding-block: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--theme-border);
+    background-color: var(--theme-bg-secondary);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .aeo-comparison-note {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--theme-text-secondary);
+    margin-bottom: 28px;
+    max-width: var(--aeo-prose-max);
+  }
+
+  .aeo-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 14px;
+    border: 1px solid var(--theme-card-border);
+    background-color: var(--theme-result-card-bg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .aeo-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .aeo-table thead tr {
+    background-color: var(--color-primary-strong);
+    color: #FFFFFF;
+  }
+
+  .aeo-table th {
+    padding: 15px 18px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .aeo-table tbody tr {
+    border-top: 1px solid var(--theme-card-border);
+  }
+
+  .aeo-table tbody tr:first-child {
+    border-top: none;
+  }
+
+  .aeo-table tbody tr:nth-child(even) {
+    background-color: rgba(var(--color-primary-rgb), 0.03);
+  }
+
+  .aeo-table td {
+    padding: 15px 18px;
+    vertical-align: top;
+  }
+
+  .aeo-table-dim {
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    width: 24%;
+  }
+
+  .aeo-table-preisser {
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-table-competitor {
+    color: var(--theme-text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .aeo-table-wrap {
+      overflow-x: visible;
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .aeo-table {
+      display: block;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .aeo-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .aeo-table tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .aeo-table tbody tr,
+    .aeo-table tbody tr:first-child,
+    .aeo-table tbody tr:nth-child(even) {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--theme-card-border);
+      border-radius: 14px;
+      background-color: var(--theme-result-card-bg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .aeo-table td {
+      display: block;
+      width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .aeo-table td.aeo-table-dim {
+      width: 100%;
+      padding: 12px 16px;
+      background-color: rgba(var(--color-primary-rgb), 0.12);
+      border-bottom: 1px solid var(--theme-card-border);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--theme-text-primary);
+    }
+
+    [data-theme="light"] .aeo-table td.aeo-table-dim {
+      background-color: #EEF5FC;
+    }
+
+    .aeo-table td.aeo-table-preisser,
+    .aeo-table td.aeo-table-competitor {
+      padding: 13px 16px;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .aeo-table td.aeo-table-preisser::before,
+    .aeo-table td.aeo-table-competitor::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.71875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .aeo-table td.aeo-table-preisser::before {
+      color: var(--theme-accent-text);
+    }
+
+    .aeo-table td.aeo-table-competitor {
+      border-top: 1px solid var(--theme-card-border);
+      background-color: rgba(var(--color-primary-rgb), 0.03);
+    }
+
+    [data-theme="light"] .aeo-table td.aeo-table-competitor {
+      background-color: #F8FAFC;
+    }
+
+    .aeo-table td.aeo-table-competitor::before {
+      color: var(--theme-text-secondary);
+    }
+  }
+
+  /* ── FAQ ACCORDION (ZERO JS) ─────────────────────────────────────────────── */
+  .aeo-faq-band {
+    padding-block: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-faq-heading {
+    margin-bottom: 24px;
+  }
+
+  .aeo-faq-list {
+    max-width: var(--aeo-prose-max);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-faq-item {
+    border-bottom: 1px solid var(--theme-border);
+  }
+
+  .aeo-faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 56px;
+    padding: 18px 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--theme-text-primary);
+    cursor: pointer;
+    list-style: none;
+    transition: color 180ms ease;
+  }
+
+  .aeo-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .aeo-faq-summary:hover {
+    color: var(--theme-accent-text);
+  }
+
+  .aeo-faq-chevron {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    color: var(--theme-text-muted);
+    transition: transform 200ms var(--ease-standard), color 180ms ease;
+  }
+
+  .aeo-faq-item[open] .aeo-faq-chevron {
+    transform: rotate(180deg);
+    color: var(--theme-accent-text);
+  }
+
+  .aeo-faq-answer {
+    font-size: 1.03125rem;
+    line-height: 1.68;
+    color: var(--theme-text-secondary);
+    padding-bottom: 20px;
+    padding-right: 28px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* ── BLOG HUB "ALL POSTS" GRID (THEME-AWARE, ALIGNED TO SAME SPINE) ──────── */
+  .aeo-blog-band {
+    padding-block: clamp(48px, 6vw, 84px);
+    border-top: 1px solid var(--theme-border);
+    background-color: var(--theme-bg-secondary);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .aeo-blog-intro {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--theme-text-secondary);
+    margin-bottom: 32px;
+    max-width: var(--aeo-prose-max);
+  }
+
+  .aeo-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 20px;
+  }
+
+  .aeo-blog-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--theme-result-card-bg);
+    border: 1px solid var(--theme-card-border);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 180ms var(--ease-standard),
+      border-color 180ms var(--ease-standard),
+      box-shadow 180ms var(--ease-standard);
+  }
+
+  .aeo-blog-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--color-primary-rgb), 0.45);
+    box-shadow: var(--shadow-md);
+  }
+
+  .aeo-blog-card__category {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--theme-accent-text);
+    margin-bottom: 10px;
+  }
+
+  .aeo-blog-card__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+    color: var(--theme-text-primary);
+  }
+
+  .aeo-blog-card__excerpt {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--theme-text-secondary);
+    margin-bottom: 18px;
+    flex: 1 1 auto;
+  }
+
+  .aeo-blog-card__date {
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    color: var(--theme-text-muted);
+  }
+
+  /* ── RELATED LINKS ───────────────────────────────────────────────────────── */
+  .aeo-related-band {
+    padding-block: clamp(40px, 5vw, 60px);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-related-heading {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--theme-text-muted);
+    margin-bottom: 18px;
+  }
+
+  .aeo-related-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .aeo-related-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    background-color: var(--theme-result-card-bg);
+    border: 1px solid var(--theme-card-border);
+    border-radius: 999px;
+    color: var(--theme-accent-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .aeo-related-link:hover {
+    border-color: rgba(var(--color-primary-rgb), 0.5);
+    background-color: rgba(var(--color-primary-rgb), 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* ── CTA PANEL (ALIGNED TO THE EXACT SAME SHARED LEFT SPINE) ─────────────── */
+  .aeo-cta-band {
+    padding-top: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(68px, 8vw, 108px);
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .aeo-cta-panel {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--theme-bg-secondary);
+    border: 1px solid var(--theme-card-border);
+    border-radius: var(--radius-card);
+    padding: clamp(32px, 4.5vw, 52px);
+    box-shadow: var(--shadow-md);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .aeo-cta-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(var(--color-primary-rgb), 0.55) 0%,
+      rgba(var(--color-primary-rgb), 0.15) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .aeo-cta-headline {
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    color: var(--theme-text-primary);
+    max-width: 24ch;
+  }
+
+  .aeo-cta-subcopy {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--theme-text-secondary);
+    margin-bottom: 28px;
+    max-width: 62ch;
+  }
+
+  .aeo-cta-panel .ps-btn,
+  .aeo-cta-panel .ps-btn-primary,
+  .aeo-cta-btn {
+    border-radius: 999px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 640px) {
+    .aeo-cta-panel {
+      padding: 28px 20px;
+    }
+
+    .aeo-cta-panel .ps-btn,
+    .aeo-cta-panel .ps-btn-primary,
+    .aeo-cta-btn {
+      padding: 13px 20px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aeo-page,
+    .aeo-hero,
+    .aeo-answer-card,
+    .aeo-comparison-band,
+    .aeo-blog-band,
+    .aeo-blog-card,
+    .aeo-faq-summary,
+    .aeo-faq-chevron,
+    .aeo-related-link,
+    .aeo-cta-panel {
+      transition: none;
+    }
+
+    .aeo-blog-card:hover,
+    .aeo-related-link:hover {
+      transform: none;
+    }
+  }
+}

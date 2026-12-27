@@ -1,0 +1,275 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MissionSection from "@/components/home/MissionSection.astro";
+import { missionStatement, siteConfig } from "@/data/site-config";
+import {
+  ORG_ID,
+  PERSON_ID,
+  WEBSITE_ID,
+  breadcrumbSchema,
+  faqSchema,
+  type FaqEntry,
+} from "@/lib/seo/schema";
+import "@/styles/pages/about.css";
+
+const ABOUT_DESCRIPTION =
+  "Tyler Preisser is founder of Preisser Solutions. Hays, Kansas native, FHSU Engineering 2025, builder of AI systems for Kansas businesses.";
+
+const url = `${siteConfig.url}/about`;
+
+const aboutFaqs: readonly FaqEntry[] = [
+  {
+    question: "What is Preisser Solutions' mission?",
+    answer: missionStatement,
+  },
+  {
+    question: "Who owns Preisser Solutions?",
+    answer: "Tyler Preisser founded and operates Preisser Solutions.",
+  },
+  {
+    question: "Where is Preisser Solutions based?",
+    answer:
+      "Hays, Kansas. The service area covers western and central Kansas including Russell, Great Bend, WaKeeney, Colby, Dodge City, and Salina.",
+  },
+  {
+    question: "What kinds of businesses does Preisser Solutions work with?",
+    answer:
+      "Kansas small and mid-sized businesses across HVAC, oil and gas, healthcare, professional services, retail, restaurants, and similar verticals.",
+  },
+  {
+    question: "Does Preisser Solutions use subcontractors?",
+    answer:
+      "No. All design, code, and AI work is delivered directly by Tyler Preisser. No agency handoff, no subcontractor maze.",
+  },
+  {
+    question: "How are engagements structured and maintained?",
+    answer:
+      "Every engagement starts with a free scoping call and a written proposal, then runs as an ongoing monthly service covering the custom build, maintenance, monitoring, and expansion as your business grows.",
+  },
+];
+
+const aboutValues = [
+  {
+    title: "Build it right.",
+    body: "No shortcuts. No duct tape. Systems that work today and scale tomorrow.",
+  },
+  {
+    title: "Speed is a feature.",
+    body: "AI-first methodology means we deliver in weeks, not months. Your business can't wait, and it shouldn't have to.",
+  },
+  {
+    title: "Honesty over agreement.",
+    body: "If your idea won't work, I'll tell you. If there's a better way, I'll show you.",
+  },
+] as const;
+
+const exploreLinks = [
+  {
+    href: "/locations/hays-kansas",
+    label: "Hays, Kansas",
+    description: "Headquarters and primary service area.",
+  },
+  {
+    href: "/services/custom-websites",
+    label: "Custom websites",
+    description: "Custom-coded sites, no templates.",
+  },
+  {
+    href: "/services/ai-automation",
+    label: "AI automation",
+    description: "Custom AI agents, automation, and workflows.",
+  },
+  {
+    href: "/case-studies",
+    label: "Case studies",
+    description: "Named clients, measurable outcomes.",
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    description: "Book a scoping call with Tyler.",
+  },
+] as const;
+
+const { founder } = siteConfig;
+const { bio, headshot } = founder;
+
+const aboutPageSchema: Record<string, unknown> = {
+  "@type": ["AboutPage", "ProfilePage"],
+  "@id": `${url}#webpage`,
+  url,
+  name: "About Tyler Preisser",
+  description: ABOUT_DESCRIPTION,
+  mainEntity: { "@id": PERSON_ID },
+  about: { "@id": ORG_ID },
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: `${siteConfig.url}${headshot.src}`,
+    width: headshot.width,
+    height: headshot.height,
+    caption: headshot.alt,
+  },
+  inLanguage: "en-US",
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  aboutPageSchema,
+  faqSchema(aboutFaqs),
+  breadcrumbSchema([{ name: "About", url }]),
+];
+
+const bioSections = bio.sections as ReadonlyArray<{
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+  readonly bullets?: readonly string[];
+}>;
+---
+
+<BaseLayout
+  title="About Tyler Preisser"
+  description={ABOUT_DESCRIPTION}
+  canonicalPath="/about"
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <div class="ps-page-wrapper">
+    <div class="ps-page-hero">
+      <div class="ps-container">
+        <div class="ps-page-hero-content">
+          <span class="ps-eyebrow">About</span>
+          <h1>We Build Things. That&rsquo;s What We Do.</h1>
+          <p>
+            Direct access to the person designing, building, and standing behind the work.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <MissionSection page="about" />
+
+    <div class="ps-section-white ps-about-intro-section">
+      <div class="ps-container">
+        <div class="ps-about-column">
+          <h2 class="ps-visually-hidden">
+            Tyler Preisser: Hays, Kansas AI Builder and Web Developer
+          </h2>
+          <p class="ps-about-lead-statement">
+            Tyler Preisser is the founder and owner of Preisser Solutions, a Hays, Kansas
+            company that builds custom websites, AI automation, web applications,
+            dashboards, CRM workflows, and local SEO systems as an ongoing monthly service
+            for Kansas small and mid-sized businesses.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section-white ps-about-founder-section">
+      <div class="ps-container">
+        <div class="ps-about-bio-grid">
+          <div>
+            <img
+              src={headshot.src}
+              alt={headshot.alt}
+              width={headshot.width}
+              height={headshot.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="ps-about-headshot"
+            />
+          </div>
+
+          <div>
+            <span class="ps-about-eyebrow">{founder.title}</span>
+            <h2 class="ps-about-founder-name">{founder.name}</h2>
+            <p class="ps-about-founder-lead">{bio.lead}</p>
+            <a href="/contact" class="ps-btn ps-btn-primary">
+              Reach out
+              <span class="ps-btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section-white ps-about-story-section">
+      <div class="ps-container">
+        <div class="ps-about-column">
+          {bioSections.map((section) => (
+            <section class="ps-about-story-block">
+              <h2 class="ps-about-story-heading">{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p class="ps-about-story-p">{paragraph}</p>
+              ))}
+              {section.bullets && (
+                <ul class="ps-about-story-list">
+                  {section.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section ps-section-light">
+      <div class="ps-container">
+        <div class="ps-about-section-header">
+          <span class="ps-about-eyebrow">Values</span>
+          <h2>How We Work</h2>
+          <p>
+            How the work gets done, and what that means for the businesses we build for.
+          </p>
+        </div>
+        <div class="ps-about-values-grid">
+          {aboutValues.map((value) => (
+            <div class="ps-about-value-card">
+              <h3>{value.title}</h3>
+              <p>{value.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section ps-section-white">
+      <div class="ps-container">
+        <div class="ps-about-column">
+          <h2 class="ps-about-faq-heading">Frequently asked questions</h2>
+          <div class="ps-about-faq-list">
+            {aboutFaqs.map((faq) => (
+              <details class="ps-about-faq-item">
+                <summary class="ps-about-faq-summary">{faq.question}</summary>
+                <p class="ps-about-faq-answer">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-section ps-section-light">
+      <div class="ps-container">
+        <div class="ps-about-links-wrap">
+          <nav aria-label="Explore Preisser Solutions">
+            <h2 class="ps-about-links-title">Explore Preisser Solutions</h2>
+            <ul class="ps-about-links-grid">
+              {exploreLinks.map((link) => (
+                <li>
+                  <a href={link.href} class="ps-about-link-card">
+                    <span class="ps-about-link-card__label">{link.label}</span>
+                    <span class="ps-about-link-card__desc">{link.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

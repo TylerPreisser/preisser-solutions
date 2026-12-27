@@ -1,13 +1,13 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * COMPARISON DEFENSE — /compare/wix-vs-custom
+ * COMPARISON DEFENSE: /compare/wix-vs-custom
  *
  * Compares template platforms (Wix, Squarespace, GoDaddy site builders)
  * vs. custom-coded websites by Preisser Solutions.
  *
- * Tone: fair to template platforms — they're legitimate tools for the right
- * use case — but make clear when custom code is the correct decision.
+ * Tone: fair to template platforms: they're legitimate tools for the right
+ * use case: but make clear when custom code is the correct decision.
  */
 export const pageData: AeoPageData = {
   slug: "compare/wix-vs-custom",

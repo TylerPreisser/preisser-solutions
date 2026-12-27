@@ -1,4 +1,4 @@
-// src/data/demos/preisser-back-office.ts — the deposit-matcher Proof Stage
+// src/data/demos/preisser-back-office.ts -- the deposit-matcher Proof Stage
 // (ADR-0016, ADR-0018). Fixture, the matching rule the stage narrates, and
 // the stage script (captions, steps, narration). Every name and figure is
 // invented and registered in ./invented/preisser-back-office.ts.
@@ -14,7 +14,7 @@
 // (`tiesRatherThanPays`, the ties-not-pays doc comment, :157-164).
 //
 // Review fix (PR #10, review-BO.md): this file previously modeled two
-// outcomes the real matcher does not have — a same-client equal-amount pair
+// outcomes the real matcher does not have -- a same-client equal-amount pair
 // auto-pays FIFO to the oldest invoice rather than refusing, and a repeat
 // deposit against an already-paid invoice is left unexplained rather than
 // "tied" to it (tying is a person accepting a PROPOSAL for an invoice the
@@ -101,7 +101,7 @@ const invoices: readonly DemoInvoice[] = [
   invoice("INV-2109", "larkspur-fence", "2026-01-05", [{ label: "Fence materials", cents: 95000 }]),
 ];
 
-// Posted-date order (spec-BO.md §3.3) — required, because `matchDeposits`
+// Posted-date order (spec-BO.md §3.3) -- required, because `matchDeposits`
 // below tracks which invoice an earlier deposit in the same run already
 // claimed. Never sorted at read time; the order IS the story.
 const deposits: readonly DemoDeposit[] = [
@@ -117,7 +117,7 @@ const deposits: readonly DemoDeposit[] = [
 
 /**
  * True when at least two DISTINCT invoices in `pool` sum exactly to
- * `target` (agent/reconcile.py `_decomposes`, existence only — which
+ * `target` (agent/reconcile.py `_decomposes`, existence only -- which
  * combination it is is never surfaced for acceptance, per `propose_candidates`
  * :771-774 "A combination is deliberately never offered for acceptance
  * here."). Brute-force over subsets: this fixture's per-client pools never
@@ -156,9 +156,9 @@ function oldestByIssued(invs: readonly DemoInvoice[]): DemoInvoice {
  * invoices also sums to the amount (agent/reconcile.py `match_payments`,
  * the collision guard `_decomposes` at :959). Same-client, same-amount
  * candidates (more than one invoice exactly equal to the deposit) pay the
- * oldest, FIFO (:982-993) — not a refusal. A deposit that repeats an amount
+ * oldest, FIFO (:982-993) -- not a refusal. A deposit that repeats an amount
  * already paid earlier in this run matches nothing still open and is left
- * unexplained for a person (:1020-1031); it is never "tied" — tying is a
+ * unexplained for a person (:1020-1031); it is never "tied" -- tying is a
  * person accepting a PROPOSAL for an invoice the OWNER hand-marked paid with
  * no deposit behind it (bills/vm.ts `tiesRatherThanPays`), the opposite
  * situation, and this fixture does not model it.
@@ -269,7 +269,7 @@ export const fixture = {
   /**
    * ps-admin's "Money in without a home" group (ReviewView.tsx `:597`,
    * `ins`/`allIn.rows`): every deposit that has POSTED and has no invoice
-   * home, regardless of why — `"pending"` is excluded because a deposit
+   * home, regardless of why -- `"pending"` is excluded because a deposit
    * that has not posted yet is never in the bank's own feed of settled
    * transactions, so it never reaches that group's server-side row list
    * either (verify-BO.md N1: the Screen recreation had omitted `d8`

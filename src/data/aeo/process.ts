@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * ENGAGEMENT PROCESS — /process
+ * ENGAGEMENT PROCESS: /process
  *
  * Walks through the Preisser Solutions engagement process step-by-step.
  * Discovery call → scoping → written proposal with monthly price → build → launch → ongoing support.
@@ -12,7 +12,7 @@ export const pageData: AeoPageData = {
   tier: "trust_faq",
   metaTitle: "Engagement Process: How Projects Run",
   metaDescription:
-    "Step-by-step: how a Preisser Solutions engagement actually runs. Discovery, scoping, a proposal with your monthly price, build with weekly previews, launch, ongoing support.",
+    "Step-by-step: how a Preisser Solutions engagement runs. Discovery, scoping, a proposal with your monthly price, build with weekly previews, launch, ongoing support.",
   eyebrow: "How We Work",
   h1: "The Preisser Solutions Engagement Process",
   subheadline:

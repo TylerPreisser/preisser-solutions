@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE PAGE — /services/local-seo-hays-ks
+ * SERVICE PAGE: /services/local-seo-hays-ks
  *
  * Target query: "local SEO Hays KS" and variants.
  * Sibling to /services/local-seo (global) and /services/seo-hays-ks (broad).

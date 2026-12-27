@@ -1,0 +1,492 @@
+/* ============================================================
+   back-office.css -- Deposit-matcher Proof Stage skin.
+   Scoped strictly under .demo-skin--psadmin.
+   FIX-10:
+   - Step 1 bank feed renders all 5 incoming bank rows immediately
+     (no blank white box), revealing each matcher verdict on steps 2-5.
+   - Caught cards render on crisp solid #FFFBF0 surface with dark
+     #4A3500 title (10.7:1 AA) and #1E293B body (13.9:1 AA), never
+     turning muddy olive-grey over the dark mat.
+   Strictly scoped custom properties with clean cascade specificity.
+   ============================================================ */
+
+@layer pages {
+  .demo-skin--psadmin {
+    --bo-paper-bg: #FAF9F6;
+    --bo-paper-ink: #1F242B;
+    --bo-paper-ink-2: #50565F;
+    --bo-paper-edge: #D4D0C6;
+    --bo-caught-bg: #FFFBF0;
+    --bo-caught-border: #D4BA70;
+    --bo-caught-accent: #8A6500;
+    --bo-caught-title: #4A3500;
+    --bo-caught-body: #1E293B;
+  }
+
+  /* Before: bank statement + invoice spreadsheet */
+  .demo-skin--psadmin .bo-paper {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .demo-skin--psadmin .bo-paper {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .demo-skin--psadmin .bo-paper__panel {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--bo-paper-edge);
+    border-radius: 10px;
+    background: var(--bo-paper-bg);
+    color: var(--bo-paper-ink);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .demo-skin--psadmin .bo-paper__head {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--bo-paper-edge);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bo-paper-ink-2);
+  }
+
+  .demo-skin--psadmin .bo-paper__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .demo-skin--psadmin .bo-paper__row + .bo-paper__row {
+    border-top: 1px solid var(--bo-paper-edge);
+  }
+
+  .demo-skin--psadmin .bo-paper__row > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-paper__amount {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-paper__more {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 0.75rem;
+    color: var(--bo-paper-ink-2);
+  }
+
+  @media (max-width: 639px) {
+    .demo-skin--psadmin .bo-paper__row:nth-of-type(n + 5) {
+      display: none;
+    }
+
+    .demo-skin--psadmin .bo-paper__more {
+      display: block;
+    }
+  }
+
+  /* Read: incoming bank feed with step-by-step decisions (FIX-10) */
+  .demo-skin--psadmin .bo-read {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--skin-rule);
+    border-radius: var(--skin-radius);
+    background: var(--skin-surface);
+    color: var(--skin-ink);
+  }
+
+  .demo-skin--psadmin .bo-read__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--skin-rule);
+  }
+
+  .demo-skin--psadmin .bo-read__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--skin-ink);
+  }
+
+  .demo-skin--psadmin .bo-read__sub {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--skin-ink-2);
+  }
+
+  .demo-skin--psadmin .bo-read__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 8px;
+    border-radius: 10px;
+    transition: background-color 200ms ease;
+  }
+
+  .demo-skin--psadmin .bo-read__row + .bo-read__row {
+    border-top: 1px solid var(--skin-rule);
+  }
+
+  .demo-skin--psadmin [data-track-armed][data-track-step="2"] .bo-read__row[data-bo-step="2"],
+  .demo-skin--psadmin [data-track-armed][data-track-step="3"] .bo-read__row[data-bo-step="3"],
+  .demo-skin--psadmin [data-track-armed][data-track-step="4"] .bo-read__row[data-bo-step="4"],
+  .demo-skin--psadmin [data-track-armed][data-track-step="5"] .bo-read__row[data-bo-step="5"] {
+    background: #F0F6FC;
+  }
+
+  .demo-skin--psadmin .bo-read__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--skin-ink);
+  }
+
+  .demo-skin--psadmin .bo-read__amount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--skin-ink);
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-read__tag {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-read__tag--paid {
+    color: var(--skin-good);
+    background: var(--skin-good-bg);
+  }
+
+  .demo-skin--psadmin .bo-read__tag--held {
+    color: var(--skin-attention);
+    background: var(--skin-attention-bg);
+  }
+
+  .demo-skin--psadmin .bo-read__tag--wait {
+    color: var(--skin-ink-2);
+    background: var(--skin-ground);
+  }
+
+  .demo-skin--psadmin .bo-read__note {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--skin-ink-2);
+  }
+
+  .demo-skin--psadmin .bo-read__caption {
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    color: var(--skin-ink-2);
+    transition: color 200ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    .demo-skin--psadmin .bo-read__caption {
+      display: none;
+    }
+  }
+
+  .demo-skin--psadmin [data-track-armed][data-track-step="1"] .bo-read__head .bo-read__caption,
+  .demo-skin--psadmin [data-track-armed][data-track-step="2"] .bo-read__row[data-bo-step="2"] .bo-read__caption,
+  .demo-skin--psadmin [data-track-armed][data-track-step="3"] .bo-read__row[data-bo-step="3"] .bo-read__caption,
+  .demo-skin--psadmin [data-track-armed][data-track-step="4"] .bo-read__row[data-bo-step="4"] .bo-read__caption,
+  .demo-skin--psadmin [data-track-armed][data-track-step="5"] .bo-read__row[data-bo-step="5"] .bo-read__caption {
+    color: var(--skin-ink);
+    font-weight: 600;
+  }
+
+  /* Caught: 3 crisp high-contrast refusal cards (FIX-10) */
+  .demo-skin--psadmin .bo-caught {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .demo-skin--psadmin .bo-caught {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .demo-skin--psadmin .bo-caught__card {
+    min-width: 0;
+    padding: 16px;
+    border-radius: var(--skin-radius);
+    border: 1px solid var(--bo-caught-border);
+    border-left: 4px solid var(--bo-caught-accent);
+    background: var(--bo-caught-bg);
+    color: var(--bo-caught-title);
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .demo-skin--psadmin [data-track-armed][data-track-step="1"] .bo-caught__card[data-bo-card="1"],
+  .demo-skin--psadmin [data-track-armed][data-track-step="2"] .bo-caught__card[data-bo-card="2"],
+  .demo-skin--psadmin [data-track-armed][data-track-step="3"] .bo-caught__card[data-bo-card="3"] {
+    box-shadow: 0 0 0 2px var(--skin-action);
+  }
+
+  .demo-skin--psadmin .bo-caught__title {
+    margin: 0 0 6px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--bo-caught-title);
+  }
+
+  .demo-skin--psadmin .bo-caught__body {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--bo-caught-body);
+  }
+
+  /* Screen: Money · Review recreated */
+  .demo-skin--psadmin .demo-screen__body {
+    padding: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .demo-skin--psadmin .demo-screen__body {
+      padding: 16px 20px;
+    }
+  }
+
+  .demo-skin--psadmin .bo-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+  }
+
+  .demo-skin--psadmin .bo-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--skin-rule);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--skin-ink-2);
+  }
+
+  .demo-skin--psadmin .bo-chip[data-active] {
+    border-color: var(--skin-action);
+    color: var(--skin-ink);
+    background: var(--skin-good-bg);
+  }
+
+  .demo-skin--psadmin .bo-group {
+    min-width: 0;
+  }
+
+  .demo-skin--psadmin .bo-group__head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--skin-ink-2);
+  }
+
+  .demo-skin--psadmin .bo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--skin-rule);
+    border-radius: var(--skin-radius);
+    background: var(--skin-surface);
+    overflow: hidden;
+  }
+
+  .demo-skin--psadmin .bo-row {
+    padding: 12px 14px;
+  }
+
+  .demo-skin--psadmin .bo-row + .bo-row {
+    border-top: 1px solid var(--skin-rule);
+  }
+
+  .demo-skin--psadmin .bo-row__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .demo-skin--psadmin .bo-row__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--skin-ink);
+    font-size: 0.875rem;
+  }
+
+  .demo-skin--psadmin .bo-row__date {
+    flex: 0 0 auto;
+    font-size: 0.8125rem;
+    color: var(--skin-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .demo-skin--psadmin .bo-row__amount {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: var(--skin-good);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-row__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .demo-skin--psadmin .bo-row--desk .bo-row__head {
+    flex-wrap: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-row--desk .bo-row__date {
+    order: 1;
+    width: 6rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .demo-skin--psadmin .bo-row--desk .bo-row__name {
+    order: 2;
+  }
+
+  .demo-skin--psadmin .bo-row--desk .bo-row__amount {
+    order: 3;
+  }
+
+  .demo-skin--psadmin .bo-row--desk .bo-row__controls {
+    order: 4;
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .demo-skin--psadmin .bo-row--ph .bo-row__head {
+    flex-wrap: wrap;
+  }
+
+  .demo-skin--psadmin .bo-row--ph .bo-row__name {
+    flex: 1 1 0;
+    min-width: 0;
+    order: 1;
+    font-size: 1rem;
+  }
+
+  .demo-skin--psadmin .bo-row--ph .bo-row__amount {
+    flex: 0 0 auto;
+    order: 1;
+  }
+
+  .demo-skin--psadmin .bo-row__date--ph {
+    flex-basis: 100%;
+    order: 2;
+    font-size: 0.8125rem;
+  }
+
+  .demo-skin--psadmin .bo-row--ph .bo-row__controls {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .demo-skin--psadmin .bo-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--skin-rule);
+    border-radius: var(--skin-radius);
+    background: transparent;
+    color: var(--skin-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .demo-skin--psadmin .bo-action--go {
+    border-color: transparent;
+    background: var(--skin-action);
+    color: var(--skin-on-action);
+  }
+
+  .demo-skin--psadmin .bo-detail {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--skin-rule);
+    display: grid;
+    gap: 10px;
+  }
+
+  .demo-skin--psadmin .bo-reading {
+    padding: 10px 12px;
+    border: 1px solid var(--skin-rule);
+    border-radius: 10px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .demo-skin--psadmin .bo-reading .bo-action {
+    justify-self: start;
+  }
+
+  .demo-skin--psadmin .bo-reading__line {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--skin-ink);
+  }
+
+  .demo-skin--psadmin .bo-reading__quote {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-style: italic;
+    color: var(--skin-ink-2);
+  }
+}

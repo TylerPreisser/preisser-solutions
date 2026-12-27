@@ -1,9 +1,9 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/insurance-financial
+ * INDUSTRY PAGE: /industries/insurance-financial
  *
- * No named case study yet — frame as "positioned to serve" leveraging
+ * No named case study yet: frame as "positioned to serve" leveraging
  * cross-industry capability. Targets queries like "custom CRM independent
  * insurance agency Kansas", "RIA client portal development",
  * "AMS360 integration Kansas", "Tamarac dashboard custom".

@@ -1,0 +1,298 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { aeoEntries } from "@/data/aeo/index";
+import { caseStudyEntries } from "@/data/case-studies/index";
+import { locationEntries } from "@/data/locations/index";
+import { productEntries } from "@/data/products/index";
+import { siteConfig } from "@/data/site-config";
+import { ORG_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/seo/schema";
+import "@/styles/pages/site-map.css";
+
+interface SiteMapLink {
+  readonly href: string;
+  readonly label: string;
+}
+
+interface SiteMapSection {
+  readonly id: string;
+  readonly heading: string;
+  readonly hub?: SiteMapLink;
+  readonly links: readonly SiteMapLink[];
+}
+
+function cleanLabel(raw: string): string {
+  return raw
+    .replace(/\s*\|\s*Preisser Solutions.*$/i, "")
+    .replace(/\u2014/g, ":")
+    .trim();
+}
+
+function sortLinks(links: SiteMapLink[]): SiteMapLink[] {
+  return [...links].sort((a, b) => a.label.localeCompare(b.label));
+}
+
+const serviceLinks = sortLinks(
+  aeoEntries.services
+    .filter((entry) => entry.canonicalPath === entry.path)
+    .map((entry) => ({
+      href: entry.path,
+      label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+    }))
+);
+
+const productLinks = sortLinks(
+  productEntries.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.title),
+  }))
+);
+
+const industryLinks = sortLinks(
+  aeoEntries.industries.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+  }))
+);
+
+const useCaseLinks = sortLinks(
+  aeoEntries.useCases.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+  }))
+);
+
+const caseStudyLinks = sortLinks(
+  caseStudyEntries.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.title || entry.metaTitle),
+  }))
+);
+
+const compareLinks = sortLinks(
+  aeoEntries.compare.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+  }))
+);
+
+const blogLinks = sortLinks(
+  aeoEntries.blog
+    .filter((entry) => entry.path !== "/blog")
+    .map((entry) => ({
+      href: entry.path,
+      label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+    }))
+);
+
+const insightLinks = sortLinks(
+  aeoEntries.insights.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.data.h1 || entry.data.metaTitle),
+  }))
+);
+
+const locationLinks = sortLinks(
+  locationEntries.map((entry) => ({
+    href: entry.path,
+    label: cleanLabel(entry.title),
+  }))
+);
+
+const standaloneLinks: SiteMapLink[] = aeoEntries.standalone.map((entry) => ({
+  href: entry.path,
+  label: cleanLabel(entry.data.metaTitle || entry.data.h1),
+}));
+
+const coreLinks: SiteMapLink[] = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/roi-calculator", label: "ROI Calculator" },
+  { href: "/why-automation", label: "Why Automation" },
+  { href: "/site-map", label: "Site Map" },
+  ...sortLinks(standaloneLinks),
+];
+
+const sections: readonly SiteMapSection[] = [
+  {
+    id: "services",
+    heading: "Services",
+    hub: { href: "/services", label: "All services" },
+    links: serviceLinks,
+  },
+  {
+    id: "products",
+    heading: "Products",
+    hub: { href: "/products", label: "All products" },
+    links: productLinks,
+  },
+  {
+    id: "industries",
+    heading: "Industries",
+    hub: { href: "/services", label: "All services" },
+    links: industryLinks,
+  },
+  {
+    id: "use-cases",
+    heading: "Use cases",
+    hub: { href: "/services", label: "All services" },
+    links: useCaseLinks,
+  },
+  {
+    id: "case-studies",
+    heading: "Case studies",
+    hub: { href: "/case-studies", label: "All case studies" },
+    links: caseStudyLinks,
+  },
+  {
+    id: "compare",
+    heading: "Comparisons",
+    links: compareLinks,
+  },
+  {
+    id: "blog",
+    heading: "Blog",
+    hub: { href: "/blog", label: "All blog posts" },
+    links: blogLinks,
+  },
+  {
+    id: "insights",
+    heading: "Insights",
+    links: insightLinks,
+  },
+  {
+    id: "locations",
+    heading: "Locations",
+    hub: { href: "/locations", label: "All locations" },
+    links: locationLinks,
+  },
+  {
+    id: "other",
+    heading: "Core pages",
+    links: coreLinks,
+  },
+];
+
+// Deduplicated list of unique canonical routes for CollectionPage JSON-LD
+const uniqueItemMap = new Map<string, SiteMapLink>();
+for (const section of sections) {
+  if (section.hub && !uniqueItemMap.has(section.hub.href)) {
+    uniqueItemMap.set(section.hub.href, section.hub);
+  }
+  for (const link of section.links) {
+    if (!uniqueItemMap.has(link.href)) {
+      uniqueItemMap.set(link.href, link);
+    }
+  }
+}
+const uniqueItems = [...uniqueItemMap.values()];
+
+const PAGE_URL = `${siteConfig.url}/site-map`;
+const DESCRIPTION =
+  "Complete index of every page on preissersolutions.com: services, products, industries, use cases, case studies, comparisons, blog, insights, and locations.";
+
+const collectionSchema: Record<string, unknown> = {
+  "@type": "CollectionPage",
+  "@id": `${PAGE_URL}#main`,
+  url: PAGE_URL,
+  name: "Site map: Preisser Solutions",
+  description: DESCRIPTION,
+  inLanguage: "en-US",
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": ORG_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: uniqueItems.length,
+    itemListElement: uniqueItems.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      url: `${siteConfig.url}${item.href === "/" ? "" : item.href}`,
+    })),
+  },
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  collectionSchema,
+  breadcrumbSchema([{ name: "Site Map", url: PAGE_URL }]),
+];
+---
+
+<BaseLayout
+  title="Site Map"
+  description={DESCRIPTION}
+  canonicalPath="/site-map"
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <section class="ps-sitemap-hero" aria-labelledby="sitemap-heading">
+    <div class="ps-sitemap-hero__inner">
+      <p class="ps-sitemap-hero__eyebrow">Site map</p>
+      <h1 id="sitemap-heading" class="ps-sitemap-hero__title">
+        Every page on preissersolutions.com
+      </h1>
+      <p class="ps-sitemap-hero__lead">
+        A complete index of every page on preissersolutions.com, organized by
+        category. Companion to the machine-readable{" "}
+        <a href="/sitemap.xml" class="ps-sitemap-hero__xml-link">/sitemap.xml</a>{" "}
+        for crawlers.
+      </p>
+    </div>
+  </section>
+
+  <section class="ps-sitemap-body" aria-label="All site sections">
+    <div class="ps-sitemap-body__inner">
+      <div class="ps-sitemap-grid">
+        {sections.map((section) => {
+          const headingId = `site-map-${section.id}-heading`;
+          const count = (section.hub ? 1 : 0) + section.links.length;
+          return (
+            <nav class="ps-sitemap-card" aria-labelledby={headingId}>
+              <h2 id={headingId} class="ps-sitemap-card__heading">
+                {section.heading}
+                <span class="ps-sitemap-card__count" aria-hidden="true">
+                  ({count})
+                </span>
+              </h2>
+              <ul class="ps-sitemap-list">
+                {section.hub && (
+                  <li>
+                    <a
+                      href={section.hub.href}
+                      class="ps-sitemap-link ps-sitemap-link--hub"
+                    >
+                      {section.hub.label} &rarr;
+                    </a>
+                  </li>
+                )}
+                {section.links.map((link) => (
+                  <li>
+                    <a href={link.href} class="ps-sitemap-link">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-sitemap-cta" aria-labelledby="sitemap-cta-heading">
+    <div class="ps-sitemap-cta__inner">
+      <h2 id="sitemap-cta-heading" class="ps-sitemap-cta__heading">
+        Looking for something specific?
+      </h2>
+      <p class="ps-sitemap-cta__body">
+        Email Tyler directly. Free 30-minute scoping call. Written proposal and
+        monthly price within a week.
+      </p>
+      <a href="/contact" class="ps-btn ps-btn-primary">
+        Reach out
+        <span class="ps-btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -5,86 +5,99 @@ export type ProductCategory =
   | "Decision Intelligence"
   | "Custom Builds";
 
-export type ProductStatus = "production" | "proof-of-concept" | "deployable" | "service";
+export type ProductStatus =
+  | "production"
+  | "proof-of-concept"
+  | "deployable"
+  | "service";
 
 export interface ProductCapability {
-  title: string;       // 3-6 word headline
-  description: string; // 1-2 sentences
+  readonly title: string;
+  readonly description: string;
 }
 
 export interface ProductIO {
-  label: string;       // e.g. "Customer service history (CSV/CRM)"
-  format?: string;     // e.g. "JSON", "PDF", "Webhook"
+  readonly label: string;
+  readonly format?: string;
 }
 
 export interface ProductHowItWorksStep {
-  step: string;        // 2-5 word label
-  description: string; // 1-2 sentences
+  readonly step: string;
+  readonly description: string;
 }
 
 export interface ProductHeadlineMetric {
-  value: string;       // e.g. "60%"
-  label: string;       // e.g. "reactivation rate"
+  readonly value: string;
+  readonly label: string;
 }
 
 export interface ProductCTA {
-  heading: string;
-  subcopy: string;
-  buttonLabel: string;
-  buttonHref: string;  // default pattern: "/contact?product=<slug>"
+  readonly heading: string;
+  readonly subcopy: string;
+  readonly buttonLabel: string;
+  readonly buttonHref: string;
 }
 
-/**
- * Lightweight projection of ProductData — only the fields rendered by the
- * product grid / catalog. Serialised into the hydration payload instead of
- * the full ProductData, which cuts the /products JS chunk by ~65-70%.
- */
+export interface ProductLinkedCaseStudy {
+  readonly slug: string;
+  readonly title: string;
+  readonly oneLine?: string;
+  readonly metric?: string;
+}
+
 export interface ProductSummary {
-  slug: string;
-  name: string;
-  tagline: string;
-  category: ProductCategory;
-  status: ProductStatus;
-  headlineMetric?: ProductHeadlineMetric;
+  readonly slug: string;
+  readonly name: string;
+  readonly tagline: string;
+  readonly category: ProductCategory;
+  readonly status: ProductStatus;
+  readonly headlineMetric?: ProductHeadlineMetric;
+}
+
+export interface ProductRouteEntry {
+  readonly slug: string;
+  readonly path: string;
+  readonly title: string;
+  readonly description: string;
+  readonly category: ProductCategory;
 }
 
 export interface ProductData {
   // Routing / SEO
-  slug: string;
-  metaTitle: string;        // ≤ 60 chars
-  metaDescription: string;  // ≤ 155 chars
-  datePublished?: string;
-  dateModified?: string;
+  readonly slug: string;
+  readonly metaTitle: string;
+  readonly metaDescription: string;
+  readonly datePublished?: string;
+  readonly dateModified?: string;
 
   // Identity
-  name: string;
-  tagline: string;          // 1 line for cards
-  category: ProductCategory;
-  status: ProductStatus;
-  industries: string[];     // for cross-filter / context
+  readonly name: string;
+  readonly tagline: string;
+  readonly category: ProductCategory;
+  readonly status: ProductStatus;
+  readonly industries: readonly string[];
 
   // Hero
-  h1: string;
-  subheadline: string;
-  oneLine: string;          // shop card description
-  headlineMetric?: ProductHeadlineMetric;
+  readonly h1: string;
+  readonly subheadline: string;
+  readonly oneLine: string;
+  readonly headlineMetric?: ProductHeadlineMetric;
 
   // Body
-  whatItDoes: string[];     // 1-3 paragraphs
-  capabilities: ProductCapability[]; // 4-8 items
-  inputs: ProductIO[];
-  outputs: ProductIO[];
-  howItWorks: ProductHowItWorksStep[]; // 3-6 steps
-  useCases: string[];       // 3-6 bullets
+  readonly whatItDoes: readonly string[];
+  readonly capabilities: readonly ProductCapability[];
+  readonly inputs: readonly ProductIO[];
+  readonly outputs: readonly ProductIO[];
+  readonly howItWorks: readonly ProductHowItWorksStep[];
+  readonly useCases: readonly string[];
 
   // Provenance
-  techStack: string[];
-  linkedCaseStudySlug?: string;
+  readonly techStack: readonly string[];
+  readonly linkedCaseStudySlug?: string;
+  readonly linkedCaseStudy?: ProductLinkedCaseStudy;
 
   // Closing
-  relatedSlugs: string[];
-  cta: ProductCTA;
-
-  // Optional disclosure
-  statusNote?: string;
+  readonly relatedSlugs: readonly string[];
+  readonly cta: ProductCTA;
+  readonly statusNote?: string;
 }

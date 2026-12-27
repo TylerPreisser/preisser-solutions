@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/emporia-kansas-web-design
- * Emporia, KS — Lyon County. Flint Hills. I-35 / US-50 crossroads.
+ * Emporia, KS: Lyon County. Flint Hills. I-35 / US-50 crossroads.
  */
 export const locationData: LocationPageData = {
   slug: "emporia-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Lyon County businesses at the I-35 and US-50 corridor in the Flint Hills.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Emporia, Kansas, a Lyon County city of approximately 25,000 at the intersection of I-35 and US-50, gateway to the Flint Hills. Emporia is home to Emporia State University, significant healthcare, and regional manufacturing. Remote delivery with on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Emporia, Kansas, a Lyon County city of approximately 25,000 at the intersection of I-35 and US-50, gateway to the Flint Hills. Emporia is anchored by higher education, significant healthcare, and regional manufacturing. Remote delivery with on-site travel available.",
   },
 
   nearbyAreas: [
@@ -66,7 +66,7 @@ export const locationData: LocationPageData = {
     {
       question: "What is Emporia, Kansas known for economically?",
       answer:
-        "Emporia is the county seat of Lyon County, home to Emporia State University, regional healthcare facilities, manufacturing operations, and agricultural services in the Flint Hills.",
+        "Emporia is the county seat of Lyon County, anchored by higher education, regional healthcare facilities, manufacturing operations, and agricultural services in the Flint Hills.",
     },
     {
       question: "What does Preisser Solutions build for Emporia businesses?",

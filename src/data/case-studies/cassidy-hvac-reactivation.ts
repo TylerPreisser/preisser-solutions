@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #1 — Cassidy HVAC AI Customer Reactivation Engine.
+// Canonical project #1 -- Cassidy HVAC AI Customer Reactivation Engine.
 // Named client with consent. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "cassidy-hvac-reactivation",

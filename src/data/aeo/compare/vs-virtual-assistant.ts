@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/vs-virtual-assistant",
@@ -55,6 +55,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Custom AI Automation",
   comparisonTable: {
     competitorName: "Virtual Assistant",
     headerNote:

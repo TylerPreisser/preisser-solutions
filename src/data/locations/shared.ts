@@ -1,17 +1,18 @@
 /**
  * Shared building blocks for /locations/* pages.
  *
- * Keeps every location file lean — the four core service cards and the
- * five-step engagement process are identical across markets. Per-location
- * pages override individual cards only when a market truly needs a tilt.
+ * Keeps every location data module concise: the four core service cards and
+ * the five-step engagement process are shared across markets. Individual
+ * location modules override serviceCards only when a vertical requires it.
  */
 
 import type {
+  LocationCaseStudyCard,
   LocationProcessStep,
   LocationServiceCard,
 } from "@/types/location";
 
-export const STANDARD_SERVICE_CARDS: LocationServiceCard[] = [
+export const STANDARD_SERVICE_CARDS: readonly LocationServiceCard[] = [
   {
     icon: "dashboard",
     title: "Custom Web Applications",
@@ -54,7 +55,7 @@ export const STANDARD_SERVICE_CARDS: LocationServiceCard[] = [
   },
 ];
 
-export const STANDARD_PROCESS: LocationProcessStep[] = [
+export const STANDARD_PROCESS: readonly LocationProcessStep[] = [
   {
     title: "Scoping call",
     description:
@@ -82,10 +83,9 @@ export const STANDARD_PROCESS: LocationProcessStep[] = [
   },
 ];
 
-// ── Optional shared case-study card refs ──────────────────────
-// Only used by locations with a genuine geographic tie.
+// Optional shared case-study card refs used only where a real geographic tie exists.
 
-export const HG_OIL_INVENTORY_CARD = {
+export const HG_OIL_INVENTORY_CARD: LocationCaseStudyCard = {
   slug: "hg-oil-inventory-system",
   clientDisplay: "HG Oil Holdings",
   headlineNumber: "95% reduction",
@@ -94,7 +94,7 @@ export const HG_OIL_INVENTORY_CARD = {
   category: "Custom Application",
 };
 
-export const HG_OIL_INVOICE_CARD = {
+export const HG_OIL_INVOICE_CARD: LocationCaseStudyCard = {
   slug: "hg-oil-ai-invoice-processing",
   clientDisplay: "HG Oil Holdings",
   headlineNumber: "75% less",
@@ -103,7 +103,7 @@ export const HG_OIL_INVOICE_CARD = {
   category: "AI Document Processing",
 };
 
-export const IRON_AND_OAK_CARD = {
+export const IRON_AND_OAK_CARD: LocationCaseStudyCard = {
   slug: "iron-and-oak-podcast",
   clientDisplay: "The Iron and Oak Podcast",
   headlineNumber: "134 pages",

@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/get-more-local-customers-from-google
+ * INSIGHT ARTICLE: /insights/get-more-local-customers-from-google
  *
  * Comprehensive local SEO playbook for small businesses.
  */

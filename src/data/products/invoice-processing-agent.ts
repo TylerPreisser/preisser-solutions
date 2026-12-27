@@ -119,6 +119,12 @@ export const product: ProductData = {
     "Anomaly detection logic",
   ],
   linkedCaseStudySlug: "hg-oil-ai-invoice-processing",
+  linkedCaseStudy: {
+    slug: "hg-oil-ai-invoice-processing",
+    title: "HG Oil Holdings: 75% Less Manual Invoice Handling",
+    oneLine: "75% reduction in manual invoice handling time",
+    metric: "75%",
+  },
   relatedSlugs: [
     "intelligent-inventory-monitoring",
     "ai-bookkeeper",
@@ -129,6 +135,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds AI invoice processors trained on your vendor roster, GL structure, and approval chain. The first conversation covers your current volume and your accounting stack.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=invoice-processing-agent",
+    buttonHref:
+      "/contact?interest=Business+automation&message=Interested+in+AI+Invoice+Processing+Agent",
   },
 };

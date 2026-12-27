@@ -13,7 +13,13 @@ export const product: ProductData = {
     "All customer touchpoints, classified by urgency and routed to the right person in real time.",
   category: "Sales & Customer Service",
   status: "deployable",
-  industries: ["HVAC services", "Field services", "Home services", "B2B services", "Local retail"],
+  industries: [
+    "HVAC services",
+    "Field services",
+    "Home services",
+    "B2B services",
+    "Local retail",
+  ],
 
   h1: "Every inbound touchpoint caught, classified, and routed: automatically.",
   subheadline:
@@ -132,6 +138,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions configures the triage agent across your channel stack and on-call structure. The first conversation covers where inbound is currently slipping through.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=business-triage-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Business+Triage+Agent",
   },
 };

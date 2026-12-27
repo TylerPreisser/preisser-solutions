@@ -1,0 +1,247 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildAeoJsonLd } from "@/components/aeo/schema";
+import type { AeoRouteEntry } from "@/types/aeo";
+import "@/styles/pages/aeo.css";
+
+interface Props {
+  entry: AeoRouteEntry;
+  extraJsonLd?: readonly Record<string, unknown>[];
+}
+
+const { entry, extraJsonLd = [] } = Astro.props;
+const { data } = entry;
+const pageTitle = entry.titleOverride ?? data.metaTitle;
+const jsonLd = buildAeoJsonLd(entry, extraJsonLd);
+const ctaHref = data.primaryCta?.href ?? "/contact";
+const ctaLabel = data.primaryCta?.label ?? "Reach out";
+const comparisonUsLabel = data.comparisonUsLabel ?? "Preisser Solutions";
+const comparisonHeading =
+  data.comparisonHeading ??
+  (data.comparisonTable
+    ? `${comparisonUsLabel} vs ${data.comparisonTable.competitorName}`
+    : "");
+---
+<BaseLayout
+  title={pageTitle}
+  description={data.metaDescription}
+  canonicalPath={entry.canonicalPath}
+  ogType={entry.ogType}
+  ogImage={entry.ogImage}
+  publishedTime={entry.ogType === "article" ? data.datePublished : undefined}
+  modifiedTime={entry.ogType === "article" ? (data.dateModified ?? data.datePublished) : undefined}
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <div class="aeo-page">
+    <!-- Hero -->
+    <section class="aeo-hero">
+      <div class="aeo-spine">
+        <div class="aeo-hero-inner">
+          <div class="aeo-hero-copy">
+            <p class="aeo-eyebrow">{data.eyebrow}</p>
+            <h1 class="aeo-h1">{data.h1}</h1>
+            <p class="aeo-subheadline">{data.subheadline}</p>
+          </div>
+
+          {data.headshot && (
+            <div class="aeo-hero-headshot">
+              <img
+                src={data.headshot.src}
+                alt={data.headshot.alt}
+                width={data.headshot.width}
+                height={data.headshot.height}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Answer-first summary card (aligned on the exact same left spine) -->
+    <section class="aeo-answer-band" aria-label="Summary">
+      <div class="aeo-spine">
+        <div class="aeo-answer-card">
+          <p class="aeo-answer">{data.answerParagraph}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional tier cards -->
+    {data.tiers && data.tiers.length > 0 && (
+      <section class="aeo-tiers-band" aria-labelledby="aeo-tiers-heading">
+        <div class="aeo-spine">
+          <h2 id="aeo-tiers-heading" class="aeo-h2 aeo-tiers-heading">
+            Three ways to work with Preisser Solutions
+          </h2>
+          <div class="aeo-tiers-grid">
+            {data.tiers.map((tier) => (
+              <div class="aeo-tier-card">
+                <div>
+                  <h3 class="aeo-tier-name">{tier.name}</h3>
+                  <p class="aeo-tier-tagline">{tier.tagline}</p>
+                </div>
+                <ul class="aeo-tier-deliverables">
+                  {tier.deliverables.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <p class="aeo-tier-usecase">{tier.useCase}</p>
+                <a href={tier.cta.href} class="ps-btn-primary aeo-tier-cta">
+                  {tier.cta.label}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Body sections -->
+    <article class="aeo-article">
+      <div class="aeo-spine">
+        {data.sections.map((section) => (
+          <section class="aeo-section" id={section.id}>
+            {section.eyebrow && (
+              <p class="aeo-eyebrow aeo-eyebrow--section">{section.eyebrow}</p>
+            )}
+            <h2 class="aeo-h2">{section.heading}</h2>
+            {section.body.map((paragraph) => (
+              <p class="aeo-body-p">{paragraph}</p>
+            ))}
+            {section.bullets && section.bullets.length > 0 && (
+              <ul class="aeo-bullets">
+                {section.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            )}
+            {section.subsections && section.subsections.map((sub) => (
+              <div class="aeo-subsection">
+                <h3 class="aeo-h3">{sub.heading}</h3>
+                {sub.body.map((paragraph) => (
+                  <p class="aeo-body-p">{paragraph}</p>
+                ))}
+                {sub.bullets && sub.bullets.length > 0 && (
+                  <ul class="aeo-bullets aeo-bullets--sub">
+                    {sub.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+    </article>
+
+    <!-- Optional comparison table -->
+    {data.comparisonTable && (
+      <section class="aeo-comparison-band" aria-labelledby="aeo-comparison-heading">
+        <div class="aeo-spine">
+          <h2 id="aeo-comparison-heading" class="aeo-h2">
+            {comparisonHeading}
+          </h2>
+          {data.comparisonTable.headerNote && (
+            <p class="aeo-comparison-note">{data.comparisonTable.headerNote}</p>
+          )}
+          <div class="aeo-table-wrap">
+            <table class="aeo-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">{comparisonUsLabel}</th>
+                  <th scope="col">{data.comparisonTable.competitorName}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.comparisonTable.rows.map((row) => (
+                  <tr>
+                    <td class="aeo-table-dim" data-label="Dimension">{row.dimension}</td>
+                    <td class="aeo-table-preisser" data-label={comparisonUsLabel}>{row.preisser}</td>
+                    <td class="aeo-table-competitor" data-label={data.comparisonTable.competitorName}>{row.competitor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- FAQ -->
+    {data.faq.length > 0 && (
+      <section class="aeo-faq-band" aria-labelledby="aeo-faq-heading">
+        <div class="aeo-spine">
+          <h2 id="aeo-faq-heading" class="aeo-h2 aeo-faq-heading">
+            Frequently Asked Questions
+          </h2>
+          <div class="aeo-faq-list">
+            {data.faq.map((item) => (
+              <details class="aeo-faq-item">
+                <summary class="aeo-faq-summary">
+                  <span>{item.question}</span>
+                  <svg
+                    class="aeo-faq-chevron"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 7.5L10 12.5L15 7.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </summary>
+                <p class="aeo-faq-answer">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Optional slot for hub additions (e.g. /blog All Posts grid) -->
+    <slot name="before-cta" />
+
+    <!-- Related links -->
+    {data.relatedLinks && data.relatedLinks.length > 0 && (
+      <section class="aeo-related-band" aria-labelledby="aeo-related-heading">
+        <div class="aeo-spine">
+          <h2 id="aeo-related-heading" class="aeo-related-heading">Related</h2>
+          <ul class="aeo-related-list">
+            {data.relatedLinks.map((link) => (
+              <li>
+                <a href={link.href} class="aeo-related-link">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Closing CTA (aligned on the exact same left spine) -->
+    <section class="aeo-cta-band" aria-labelledby="aeo-cta-heading">
+      <div class="aeo-spine">
+        <div class="aeo-cta-panel">
+          <h2 id="aeo-cta-heading" class="aeo-cta-headline">
+            {data.ctaHeadline}
+          </h2>
+          <p class="aeo-cta-subcopy">{data.ctaSubcopy}</p>
+          <a href={ctaHref} class="ps-btn-primary aeo-cta-btn">
+            {ctaLabel}
+            <span class="ps-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

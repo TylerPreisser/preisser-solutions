@@ -4,7 +4,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-restaurant-marketing
- * Hays, KS — Ellis County. Restaurant marketing industry × city combination.
+ * Hays, KS: Ellis County. Restaurant marketing industry × city combination.
  */
 
 const RESTAURANT_SERVICE_CARDS: LocationServiceCard[] = [
@@ -88,7 +88,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "We are headquartered in Hays and know the local restaurant market: the Fort Hays State student base, the I-70 traveler traffic, and the local dining community.",
+    "We are headquartered in Hays and know the local restaurant market: the local university student base, the I-70 traveler traffic, and the local dining community.",
     "Restaurant SEO and local search require real implementation, not just a claimed Google Business Profile.",
     "Custom code with full ownership. No third-party ordering platform commissions after launch.",
   ],

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/manhattan-kansas-custom-software
- * Manhattan, KS — Riley County. Custom software intent variant.
+ * Manhattan, KS: Riley County. Custom software intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "manhattan-kansas-custom-software",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Custom web applications, dashboards, and AI automation built for Manhattan's university, agribusiness, defense, and professional-services markets.",
     answerParagraph:
-      "Preisser Solutions builds custom software for businesses in Manhattan, Kansas, a Riley County city of approximately 55,000 and home to Kansas State University, Fort Riley, and a significant agribusiness and technology sector. Custom web applications, internal tools, research-facing portals, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
+      "Preisser Solutions builds custom software for businesses in Manhattan, Kansas, a Riley County city of approximately 55,000 anchored by higher education, regional defense activity, and a significant agribusiness and technology sector. Custom web applications, internal tools, research-facing portals, and AI automation are the core offering. A written proposal with your monthly price, full code ownership at launch.",
   },
 
   nearbyAreas: [
@@ -43,7 +43,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Manhattan's KSU and Fort Riley context: custom tools for research operations, agribusiness workflows, and defense-adjacent contractors.",
+    "Manhattan's research, agribusiness, and defense-adjacent context: custom tools for operations, data workflows, and regional contractors.",
     "Custom code with full ownership at launch. No SaaS platform or vendor dependency after handoff.",
     "Remote delivery from Hays with on-site travel for projects of sufficient scope.",
   ],
@@ -64,7 +64,7 @@ export const locationData: LocationPageData = {
         "Yes. Custom web applications, internal tools, dashboards, and AI automation for Manhattan businesses are a core offering.",
     },
     {
-      question: "Can you build tools for Kansas State University vendors or technology partners?",
+      question: "Can you build tools for university-adjacent vendors or technology partners in Manhattan?",
       answer:
         "Yes. Web applications, data portals, and operational tools for university-adjacent businesses and contractors are within standard capability.",
     },

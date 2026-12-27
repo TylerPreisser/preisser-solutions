@@ -1,17 +1,11 @@
-// Location page data contract.
-//
-// Every /locations/[city] page reads a LocationPageData object and renders
-// through src/components/location/LocationPage.tsx. The hub at /locations
-// reads the same objects to build its geographic grid.
-//
-// Voice + privacy rules (enforced by content, not by type):
-// - Company voice only — subject is "Preisser Solutions" or "we"
-// - No "Tyler builds/walks/ships/personally codes" in body copy
-// - No emoji, no exclamation marks, no marketing clichés
-// - No dollar amounts in any string
-// - No named third-party orgs we do not actually serve
-// - Case studies only when there is a real geographic tie
-// See docs/CANONICAL-PROJECTS.md and docs/WRITER-AGENT-PROMPT.md.
+/**
+ * Location page data contract.
+ *
+ * Every /locations/[slug] page reads a LocationPageData object and renders
+ * through src/components/location/LocationPage.astro. The hub at /locations
+ * reads the same catalog to build its regional directory, and /site-map plus
+ * build artifact generators read locationEntries from src/data/locations/index.ts.
+ */
 
 export type LocationServiceIcon =
   | "dashboard"
@@ -23,87 +17,94 @@ export type LocationServiceIcon =
   | "document";
 
 export interface LocationServiceCard {
-  icon: LocationServiceIcon;
-  title: string;
-  bullets: string[];   // 2–3 short, scannable bullets
-  href?: string;       // optional link to a deeper service page
+  readonly icon: LocationServiceIcon;
+  readonly title: string;
+  readonly bullets: readonly string[];
+  readonly href?: string;
 }
 
 export interface LocationNearbyArea {
-  name: string;
-  href?: string;       // present if the area has its own /locations page
-  distanceLabel?: string; // e.g. "28 mi E"
+  readonly name: string;
+  readonly href?: string;
+  readonly distanceLabel?: string;
 }
 
 export interface LocationProcessStep {
-  title: string;
-  description: string;
+  readonly title: string;
+  readonly description: string;
 }
 
 export interface LocationCaseStudyCard {
-  slug: string;            // matches /case-studies/[slug]
-  clientDisplay: string;   // "Cassidy HVAC" or "An MGU within the Alliant Insurance ecosystem"
-  headlineNumber: string;  // "60%+ reactivation"
-  oneLine: string;
-  category: string;
+  readonly slug: string;
+  readonly clientDisplay: string;
+  readonly headlineNumber: string;
+  readonly oneLine: string;
+  readonly category: string;
 }
 
 export interface LocationFaqItem {
-  question: string;
-  answer: string;
+  readonly question: string;
+  readonly answer: string;
 }
 
 export interface LocationSummary {
-  slug: string;
-  city: string;
-  state: string;
-  region?: string;
-  subheadline: string;
+  readonly slug: string;
+  readonly city: string;
+  readonly state: string;
+  readonly region: string;
+  readonly title: string;
+  readonly eyebrow: string;
+  readonly subheadline: string;
+}
+
+export interface LocationRegion {
+  readonly name: string;
+  readonly blurb: string;
+  readonly slugs: readonly string[];
+}
+
+export interface LocationRouteEntry {
+  readonly slug: string;
+  readonly path: string;
+  readonly title: string;
+  readonly description: string;
+  readonly region: string;
 }
 
 export interface LocationPageData {
-  // ── Routing / SEO ───────────────────────────────────────────
-  slug: string;            // e.g. "hays-kansas"
-  city: string;            // "Hays"
-  state: string;           // "Kansas"
-  region?: string;         // "Western Kansas"
-  coordinates?: { lat: number; lng: number };
+  readonly slug: string;
+  readonly city: string;
+  readonly state: string;
+  readonly region?: string;
+  readonly coordinates?: { readonly lat: number; readonly lng: number };
 
-  metaTitle: string;       // ≤ 60 chars
-  metaDescription: string; // ≤ 155 chars
+  readonly metaTitle: string;
+  readonly metaDescription: string;
 
-  datePublished?: string;  // ISO
-  dateModified?: string;   // ISO
+  readonly datePublished?: string;
+  readonly dateModified?: string;
 
-  // ── Hero ────────────────────────────────────────────────────
-  hero: {
-    eyebrow: string;
-    h1: string;
-    subheadline: string;
-    answerParagraph: string; // 50–90 words, AI-extraction optimized
+  readonly hero: {
+    readonly eyebrow: string;
+    readonly h1: string;
+    readonly subheadline: string;
+    readonly answerParagraph: string;
   };
 
-  // ── Sections ────────────────────────────────────────────────
-  nearbyAreas: LocationNearbyArea[];
+  readonly nearbyAreas: readonly LocationNearbyArea[];
+  readonly serviceCards: readonly LocationServiceCard[];
+  readonly process: readonly LocationProcessStep[];
+  readonly caseStudies?: readonly LocationCaseStudyCard[];
+  readonly whyLocal?: readonly string[];
+  readonly industriesServed?: readonly string[];
+  readonly faq: readonly LocationFaqItem[];
 
-  serviceCards: LocationServiceCard[];
-
-  process: LocationProcessStep[];
-
-  caseStudies?: LocationCaseStudyCard[];
-
-  whyLocal?: string[];
-
-  industriesServed?: string[];
-
-  faq: LocationFaqItem[];
-
-  cta: {
-    headline: string;
-    subcopy: string;
-    primaryButton: { label: string; href: string };
-    secondaryLink?: { label: string; href: string };
+  readonly cta: {
+    readonly headline: string;
+    readonly subcopy: string;
+    readonly primaryButton: { readonly label: string; readonly href: string };
+    readonly secondaryLink?: { readonly label: string; readonly href: string };
   };
 
-  relatedLocations?: string[]; // slugs of nearby /locations pages
+  readonly relatedLocations?: readonly string[];
 }

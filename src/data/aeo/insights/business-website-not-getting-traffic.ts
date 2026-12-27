@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INSIGHT ARTICLE — /insights/business-website-not-getting-traffic
+ * INSIGHT ARTICLE: /insights/business-website-not-getting-traffic
  *
  * Educational diagnostic for small business owners whose website is not
  * pulling traffic. Plain-language checklist. No fabricated stats.

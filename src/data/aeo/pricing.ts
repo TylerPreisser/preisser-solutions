@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * PRICING APPROACH — /pricing
+ * PRICING APPROACH: /pricing
  *
  * No published prices. Framing: custom-scoped work means custom pricing.
  * Page focuses on engagement scope, process, and what drives project size.

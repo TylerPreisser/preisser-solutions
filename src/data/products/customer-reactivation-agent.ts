@@ -124,6 +124,12 @@ export const product: ProductData = {
     "Data cleansing pipeline",
   ],
   linkedCaseStudySlug: "cassidy-hvac-reactivation",
+  linkedCaseStudy: {
+    slug: "cassidy-hvac-reactivation",
+    title: "Cassidy HVAC: 60%+ Customer Reactivation in 6 Weeks",
+    oneLine: "60%+ dormant customer reactivation in 6 weeks",
+    metric: "60%+",
+  },
   relatedSlugs: [
     "social-marketing-agent",
     "marcommand-engine",
@@ -134,6 +140,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions scopes reactivation engines from existing data in days. The first conversation is a review of your list and your systems: no commitment.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=customer-reactivation-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Customer+Reactivation+Agent",
   },
 };

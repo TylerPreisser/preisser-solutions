@@ -1,29 +1,24 @@
 /**
- * Index of every /locations/[slug] page.
+ * Index of every /locations/[slug] page (77 cities) plus /locations hub metadata.
  *
  * Used by:
- *  - The /locations hub to build the geographic card grid
- *  - LocationPage to filter `relatedLocations` to known slugs (no 404s)
- *
- * Order within each region is the display order on the hub.
- *
- * URL convention:
- *   Tier-1 cities (>20k pop, primary economic gravity): <city>-kansas
- *   Tier-2/3 re-entry after doorway redirect, OR small cities targeting
- *     a specific service SERP: <city>-kansas-<service>
- * (services: web-design, custom-software, seo, digital-marketing,
- *      web-applications, web-development)
- *   Regional roll-up: <region>-kansas-web-design
- *   Border-state: <city>-<state-name>-<service>
- *   Industry × city: <city>-<state>-<industry>-software
+ *  - src/pages/locations/[slug].astro via getStaticPaths()
+ *  - src/pages/locations/index.astro and LocationsHub.astro
+ *  - Wave 4B's /site-map and scripts/generate-artifacts.mjs via locationEntries
+ *    and locationsHubMeta (all 78 routes cleanly typed without fs scraping)
  */
 
-import type { LocationPageData, LocationSummary } from "@/types/location";
+import type {
+  LocationPageData,
+  LocationRegion,
+  LocationRouteEntry,
+  LocationSummary,
+} from "@/types/location";
 
 import { locationData as arkansasCityKansasWebDesign } from "./arkansas-city-kansas-web-design";
-import { locationData as atchinsonKansasWebDesign } from "./atchison-kansas-web-design";
+import { locationData as atchisonKansasWebDesign } from "./atchison-kansas-web-design";
 import { locationData as beloitKansasWebDesign } from "./beloit-kansas-web-design";
-import { locationData as chanunteKansasWebDesign } from "./chanute-kansas-web-design";
+import { locationData as chanuteKansasWebDesign } from "./chanute-kansas-web-design";
 import { locationData as coffeyvilleKansasWebDesign } from "./coffeyville-kansas-web-design";
 import { locationData as colbyKansasWebDesign } from "./colby-kansas-web-design";
 import { locationData as coloradoSpringsColoradoWebDesign } from "./colorado-springs-colorado-web-design";
@@ -73,7 +68,7 @@ import { locationData as nortonKansasWebDesign } from "./norton-kansas-web-desig
 import { locationData as oakleyKansasWebDesign } from "./oakley-kansas-web-design";
 import { locationData as oklahomaCityOklahomaCustomSoftware } from "./oklahoma-city-oklahoma-custom-software";
 import { locationData as olatheKansasCustomSoftware } from "./olathe-kansas-custom-software";
-import { locationData as omahaNebraskWebDesign } from "./omaha-nebraska-web-design";
+import { locationData as omahaNebraskaWebDesign } from "./omaha-nebraska-web-design";
 import { locationData as ottawaKansasWebDesign } from "./ottawa-kansas-web-design";
 import { locationData as overlandParkKansasCustomSoftware } from "./overland-park-kansas-custom-software";
 import { locationData as parsonsKansasWebDesign } from "./parsons-kansas-web-design";
@@ -98,8 +93,19 @@ import { locationData as wichitaKansasSeo } from "./wichita-kansas-seo";
 import { locationData as wichitaKansasWebApplications } from "./wichita-kansas-web-applications";
 import { locationData as winfieldKansasWebDesign } from "./winfield-kansas-web-design";
 
-export const ALL_LOCATIONS: LocationPageData[] = [
-  // ── Western Kansas / Hays Hub ────────────────────────────────
+export type { LocationRegion, LocationRouteEntry };
+
+export const locationsHubMeta = {
+  slug: "",
+  path: "/locations",
+  title: "Locations We Serve",
+  description:
+    "Preisser Solutions is based in Hays, Kansas. Custom software, AI automation, and websites delivered across western, central, and eastern Kansas.",
+  region: "Kansas & Regional",
+} as const satisfies LocationRouteEntry;
+
+export const ALL_LOCATIONS: readonly LocationPageData[] = [
+  // Western Kansas / Hays Hub
   haysKansas,
   haysKansasCustomSoftware,
   haysKansasWebApplications,
@@ -127,7 +133,7 @@ export const ALL_LOCATIONS: LocationPageData[] = [
   plainvilleKansasWebDesign,
   beloitKansasWebDesign,
   westernKansasWebDesign,
-  // ── Central Kansas ───────────────────────────────────────────
+  // Central Kansas
   salinaKansas,
   salinaKansasWebDesign,
   salinaKansasSeo,
@@ -135,7 +141,7 @@ export const ALL_LOCATIONS: LocationPageData[] = [
   mcphersonKansasWebDesign,
   newtonKansasWebDesign,
   prattKansasWebDesign,
-  // ── Southwest Kansas ────────────────────────────────────────
+  // Southwest Kansas
   gardenCityKansas,
   gardenCityKansasWebDesign,
   gardenCityKansasSeo,
@@ -143,7 +149,7 @@ export const ALL_LOCATIONS: LocationPageData[] = [
   dodgeCityKansasWebDesign,
   dodgeCityKansasSeo,
   liberalKansasWebDesign,
-  // ── South-Central Kansas ────────────────────────────────────
+  // South-Central Kansas
   wichitaKansas,
   wichitaKansasCustomSoftware,
   wichitaKansasSeo,
@@ -152,13 +158,13 @@ export const ALL_LOCATIONS: LocationPageData[] = [
   derbyKansasWebDesign,
   winfieldKansasWebDesign,
   arkansasCityKansasWebDesign,
-  // ── Southeast Kansas ────────────────────────────────────────
+  // Southeast Kansas
   coffeyvilleKansasWebDesign,
-  chanunteKansasWebDesign,
+  chanuteKansasWebDesign,
   independenceKansasWebDesign,
   parsonsKansasWebDesign,
   pittsburgKansasWebDesign,
-  // ── Northeast Kansas & Flint Hills ──────────────────────────
+  // Northeast Kansas & Flint Hills
   manhattanKansas,
   manhattanKansasCustomSoftware,
   manhattanKansasSeo,
@@ -170,55 +176,65 @@ export const ALL_LOCATIONS: LocationPageData[] = [
   topekaKansasSeo,
   topekaKansasDigitalMarketing,
   emporiaKansasWebDesign,
-  atchinsonKansasWebDesign,
+  atchisonKansasWebDesign,
   ottawaKansasWebDesign,
-  // ── Kansas City Metro ───────────────────────────────────────
+  // Kansas City Metro
   olatheKansasCustomSoftware,
   overlandParkKansasCustomSoftware,
   lenexaKansasCustomSoftware,
   kansasCityMissouriCustomSoftware,
-  // ── Border Markets ──────────────────────────────────────────
+  // Border Markets
   oklahomaCityOklahomaCustomSoftware,
   tulsaOklahomaWebDesign,
   denverColoradoWebDesign,
   coloradoSpringsColoradoWebDesign,
-  omahaNebraskWebDesign,
+  omahaNebraskaWebDesign,
   lincolnNebraskaWebDesign,
 ];
 
-export const ALL_LOCATION_SLUGS: Set<string> = new Set(
-  ALL_LOCATIONS.map((l) => l.slug)
+export const ALL_LOCATION_SLUGS: ReadonlySet<string> = new Set(
+  ALL_LOCATIONS.map((location) => location.slug)
 );
 
-export const LOCATIONS_BY_SLUG: Record<string, LocationPageData> = Object.fromEntries(
-  ALL_LOCATIONS.map((l) => [l.slug, l])
-);
+export const LOCATIONS_BY_SLUG: Readonly<Record<string, LocationPageData>> =
+  Object.fromEntries(ALL_LOCATIONS.map((location) => [location.slug, location]));
 
 export function toLocationSummary(location: LocationPageData): LocationSummary {
   return {
     slug: location.slug,
     city: location.city,
     state: location.state,
-    region: location.region,
+    region: location.region ?? location.state,
+    title: location.metaTitle,
+    eyebrow: location.hero.eyebrow,
     subheadline: location.hero.subheadline,
   };
 }
 
-export const LOCATION_SUMMARIES_BY_SLUG: Record<string, LocationSummary> = Object.fromEntries(
-  ALL_LOCATIONS.map((l) => [l.slug, toLocationSummary(l)])
+export const LOCATION_SUMMARIES_BY_SLUG: Readonly<Record<string, LocationSummary>> =
+  Object.fromEntries(
+    ALL_LOCATIONS.map((location) => [location.slug, toLocationSummary(location)])
+  );
+
+/**
+ * Typed route entries for all 77 city pages (pair with locationsHubMeta for
+ * all 78 /locations routes in /site-map and build artifact generators).
+ */
+export const locationEntries: readonly LocationRouteEntry[] = ALL_LOCATIONS.map(
+  (location) => ({
+    slug: location.slug,
+    path: `/locations/${location.slug}`,
+    title: location.metaTitle,
+    description: location.metaDescription,
+    region: location.region ?? location.state,
+  })
 );
 
 /**
- * Geographic regions for the hub page. Slugs only — hub resolves them
- * via LOCATIONS_BY_SLUG.
+ * Geographic regions displayed on the /locations hub page.
+ * All 77 slugs appear once across these 8 regions.
  */
-export interface LocationRegion {
-  name: string;
-  blurb: string;
-  slugs: string[];
-}
-
-export const LOCATION_REGIONS: LocationRegion[] = [
+export const LOCATION_REGIONS: readonly LocationRegion[] = [
   {
     name: "Western Kansas",
     blurb:

@@ -5,7 +5,7 @@ import type { LocationServiceCard } from "@/types/location";
 
 /**
  * /locations/hays-kansas-oil-gas-software
- * Hays, KS — Ellis County. Oil & gas software industry × city combination.
+ * Hays, KS: Ellis County. Oil & gas software industry × city combination.
  */
 
 const OIL_GAS_SERVICE_CARDS: LocationServiceCard[] = [

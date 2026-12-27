@@ -1,28 +1,18 @@
-// The hair school's showcase: their site, their MarCommand dashboard, and the
-// AI tab answering the ad question every school owner has.
-//
-// Every number below is INVENTED (ADR-0016 §5): no figure was read from the
-// school's portal, its engine or a captured payload. Totals and every figure in
-// the AI answer are computed from the channel rows, so they always agree.
-// The school's name is on the private deny list for back-office stages: the
-// funnel and AI beats never print it; the school's HA mark stands in.
-//
-// Website captures: haysacademy.edu, 2026-11-01, Playwright Chromium (desk
-// 1280 at 1.25x, phone 390 at 2x, iPhone UA). The welcome collage between the
-// hero and the outcomes is left out (it is scroll-driven and captures blank);
-// the capture ends after the two program cards, before the testimonials.
-import type { ShowcaseClient } from "../types";
+// Hays Academy of Hair Design's showcase: Website, MarCommand engine, and AI.
+// Every number below is 100% invented demonstration data.
+// The HA monogram stands in inside the stage recreation (school name never printed inside demo stage).
+// No Impact tab until the owner supplies sourced numbers.
+import type { ShowcaseClient } from "@/types/showcase";
 import { count, money, oneIn, sum } from "../format";
 
-const ch = (label: string, icon: "ads" | "social-ads" | "search" | "direct" | "maps" | "social" | "sites", spend: number, visited: number, leads: number) => ({
-  label,
-  icon,
-  spend,
-  visited,
-  leads,
-});
+const ch = (
+  label: string,
+  icon: "ads" | "social-ads" | "search" | "direct" | "maps" | "social" | "sites",
+  spend: number,
+  visited: number,
+  leads: number,
+) => ({ label, icon, spend, visited, leads });
 
-/** Last 30 days, invented. Spend only on the two paid channels. */
 const google = ch("Google Ads", "ads", 640, 410, 11);
 const social = ch("Social ads", "social-ads", 520, 690, 2);
 const unpaid = [
@@ -39,24 +29,20 @@ const leads = sum(all.map((c) => c.leads));
 
 const cplGoogle = google.spend / google.leads;
 const cplSocial = social.spend / social.leads;
-/** What the AI's plan moves from Social ads to Google Ads each month; the MarCommand tab turns that dial. */
 const MOVED = 300;
 
-/** Text lines, price rows and buttons in the 390-wide phone capture (y from, y to, css px), found in its own pixels (round 11: rows with text-like edges on a flat background, 1 px margin). */
 const HAYS_PHONE_BANDS = [
   [26, 55], [626, 653], [657, 684], [699, 713], [753, 770], [904, 933], [945, 963], [994, 1028],
   [1035, 1053], [1060, 1076], [1101, 1113], [1123, 1138], [1146, 1161], [1251, 1258], [1514, 1542],
   [1550, 1560], [1574, 1585], [1632, 1642], [1952, 1980], [1988, 1998], [2012, 2023], [2070, 2080],
 ] as const;
 
-/** Text lines, price rows and buttons in the 1280-wide desk capture (y from, y to, css px), found in its own pixels (round 11: rows with text-like edges on a flat background, 1 px margin). */
 const HAYS_DESK_BANDS = [
   [31, 85], [195, 253], [272, 345], [351, 427], [442, 461], [471, 490], [531, 546], [567, 590],
   [623, 629], [631, 683], [935, 990], [1002, 1021], [1031, 1046], [1084, 1101], [1118, 1133],
   [1685, 1730], [1742, 1755], [1801, 1812], [1826, 1848], [1890, 1901],
 ] as const;
 
-/** The hero card above the class date: a resting top edge never lands in it (critique r10 S4). */
 const HAYS_HERO_CARD = [560, 743] as const;
 
 const client: ShowcaseClient = {
@@ -85,10 +71,7 @@ const client: ShowcaseClient = {
       tab: "Website",
       caption: "Hays's next class date sits right up top, and every program shows its price.",
       desk: {
-        // The loading still, the live page framed at the frame's size just after it goes Live (2026-11-22).
-        // Recapture: npm run build && node scripts/capture-showcase-site-stills.mjs --only hays-academy
         first: { src: "/images/showcase/hays-academy-site-desk-live-63781546.webp", width: 1220, height: 715, edge: "#e6cdda", captured: "Captured Nov 22, 2026" },
-        // ... and at an 820 tablet sheet's frame width, where the site reflows (same script, --sizes tablet).
         firstAt: [{ src: "/images/showcase/hays-academy-site-tablet-live-faa0bf25.webp", width: 794, height: 981, edge: "#e5ccd9", captured: "Captured Nov 22, 2026" }],
         stops: [
           { y: 0, holdMs: 2200, avoid: HAYS_DESK_BANDS },
@@ -97,17 +80,11 @@ const client: ShowcaseClient = {
         ],
       },
       phone: {
-        // The loading still, the live page framed at the frame's size just after it goes Live (2026-11-22).
-        // Recapture: npm run build && node scripts/capture-showcase-site-stills.mjs --only hays-academy
         first: { src: "/images/showcase/hays-academy-site-phone-live-79fcbcf6.webp", width: 376, height: 675, edge: "#fdfbf7", captured: "Captured Nov 22, 2026" },
-        // ... and at a 320 phone's frame width, where the site reflows (same script, --sizes phone320).
         firstAt: [{ src: "/images/showcase/hays-academy-site-phone320-live-f1902aae.webp", width: 294, height: 369, edge: "#1c1a27", captured: "Captured Nov 22, 2026" }],
         stops: [
           { y: 0, holdMs: 2200, avoid: HAYS_PHONE_BANDS },
-          // "Next class starts November 10" rests at the top with the four stats under it (critique r8 N2),
-          // below the hero card's last row (r10 S4).
           { y: 742, holdMs: 2400, keep: [750, 1062], avoid: [...HAYS_PHONE_BANDS, HAYS_HERO_CARD] },
-          // The Cosmetology Program card down to "See the program".
           { y: 1236, holdMs: 2600, keep: [1240, 1650], avoid: HAYS_PHONE_BANDS },
         ],
       },
@@ -118,9 +95,6 @@ const client: ShowcaseClient = {
       caption: "MarCommand weighs every channel, turns its own knobs and keeps what it learns.",
       narration:
         "The MarCommand engine on demonstration data: it weighs the school's ad channels, favours the one that brings enrollment leads at the best cost, turns the budget and schedule dials, and keeps what it learned.",
-      // The same invented rows as the AI tab below, so the two tabs agree: Google Ads at
-      // $640 a month (about $21 a day) gets the $300 the AI moves off Social ads (Meta),
-      // whose leads cost the most; the month's leads are the AI's total.
       channels: [
         { icon: "ads", label: "Google Ads", delta: { text: "best", tone: "up" } },
         { icon: "social-ads", label: "Meta ads", delta: { text: `${money(cplSocial)}/lead`, tone: "down" } },
@@ -168,8 +142,8 @@ const client: ShowcaseClient = {
         {
           kind: "Pulled",
           lines: [
-            { text: `Ad spend: Google Ads ${money(google.spend)}, Social ads ${money(social.spend)}`, chip: "rows ×2" },
-            { text: `Leads: Google Ads ${google.leads}, Social ads ${social.leads}`, chip: "rows ×2" },
+            { text: `Ad spend: Google Ads ${money(google.spend)}, Social ads ${money(social.spend)}`, chip: "rows \u00d72" },
+            { text: `Leads: Google Ads ${google.leads}, Social ads ${social.leads}`, chip: "rows \u00d72" },
           ],
         },
         { kind: "Compared", lines: [{ text: `Per lead: ${money(cplGoogle)} against ${money(cplSocial)}` }] },
@@ -184,7 +158,7 @@ const client: ShowcaseClient = {
           { value: money(cplGoogle), label: "Per Google lead" },
         ],
         chart: {
-          title: "Cost per lead · last 30 days",
+          title: "Cost per lead \u00b7 last 30 days",
           money: true,
           bars: [
             { label: "Google Ads", value: Math.round(cplGoogle) },
@@ -201,8 +175,8 @@ const client: ShowcaseClient = {
           "We point the social ad at the start dates page and look at its leads again in two weeks.",
         ],
         sources: [
-          { label: "Google Ads", detail: `${money(google.spend)} · ${google.leads} leads` },
-          { label: "Meta", detail: `${money(social.spend)} · ${social.leads} leads` },
+          { label: "Google Ads", detail: `${money(google.spend)} \u00b7 ${google.leads} leads` },
+          { label: "Meta", detail: `${money(social.spend)} \u00b7 ${social.leads} leads` },
           { label: "Leads", detail: `${leads} leads` },
         ],
       },

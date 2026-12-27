@@ -1,7 +1,7 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * INDUSTRY PAGE — /industries/oil-gas
+ * INDUSTRY PAGE: /industries/oil-gas
  *
  * Anchored to the HG Oil Holdings case study (95% inventory time reduction,
  * 75% invoicing time reduction). Targets queries like "OGsys integration Kansas",

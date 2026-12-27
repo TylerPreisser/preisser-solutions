@@ -1,10 +1,10 @@
-// src/data/showcase/impact.ts — builds an Impact beat and refuses a bad one.
+// src/data/showcase/impact.ts: builds an Impact beat and refuses a bad one.
 //
 // Two layers, so a number can never reach the page without a source:
 //
-// 1. TYPES (tsc and `next build` fail). A source is a TYPE argument, so it is
-//    checked at build and erased from the bundle; nothing internal ships.
-//      fact<"Owner, Oct 23 2026">("...")      copy that carries a number or claim
+// 1. TYPES (tsc fails). A source is a TYPE argument, so it is checked at build
+//    and erased from the bundle; nothing internal ships.
+//      fact<"Owner, Oct 23 2026">("...")
 //      figure<"Measured live, Sep 17 2026">("74", "label")
 //    A source must start with an oracle (Owner, Client's words, Measured live,
 //    Published on this site, How it is built, Our audit of the old site) and
@@ -15,7 +15,7 @@
 // 2. RUNTIME (defence in depth, fires when the window loads the client file,
 //    so the privacy probe goes red): the same number rule, placeholders ("#",
 //    "[", "TBD", "XX"), em/en dashes and curly quotes, and the layout's counts.
-import type { ImpactBeat, ImpactCopy, ImpactFact, ImpactFigure, ImpactStat } from "./types";
+import type { ImpactBeat, ImpactCopy, ImpactFact, ImpactFigure, ImpactStat } from "@/types/showcase";
 
 /** Words that state a quantity. Copy that uses one must be a fact(). */
 export const NUMBER_WORDS = [
@@ -24,9 +24,15 @@ export const NUMBER_WORDS = [
   "percent", "half", "dozen", "minute", "minutes", "seconds", "milliseconds", "hour", "hours",
 ] as const;
 
-// ── Type-level checks ───────────────────────────────────────────────────────
+/* Type-level checks */
 
-type OracleKind = "Owner" | "Client's words" | "Measured live" | "Published on this site" | "How it is built" | "Our audit of the old site";
+type OracleKind =
+  | "Owner"
+  | "Client's words"
+  | "Measured live"
+  | "Published on this site"
+  | "How it is built"
+  | "Our audit of the old site";
 type Oracle = OracleKind | `${OracleKind}, ${string}`;
 /** What an oracle note may not contain: anything that points inside our machines or meetings. */
 type Internal = "/" | "\\" | "~" | ".md" | ".ts" | ".js" | ".py" | ".json" | "Granola" | "memory" | "README" | "agent-reports";
@@ -48,7 +54,7 @@ type NumWord = (typeof NUMBER_WORDS)[number];
 type W = NumWord | Capitalize<NumWord>;
 type After = " " | "." | "," | ":" | ";" | "'" | "-";
 type Before = " " | "-";
-type HasNumber<S extends string> = S extends `${string}${Digit}${string}`
+export type HasNumber<S extends string> = S extends `${string}${Digit}${string}`
   ? true
   : S extends W | `${W}${After}${string}` | `${string}${Before}${W}` | `${string}${Before}${W}${After}${string}`
     ? true
@@ -80,7 +86,7 @@ type Checked<T> = T extends ImpactFact | ImpactFigure
         ? { readonly [K in keyof T]: Checked<T[K]> }
         : T;
 
-// ── Builders ────────────────────────────────────────────────────────────────
+/* Builders */
 
 /** What fact() and figure() made. A value that is not in here was written by hand, so it is unsourced. */
 const MINTED = new WeakSet<object>();
@@ -101,10 +107,10 @@ export function figure<S extends string = never>(value: string, label: string, .
   return f;
 }
 
-// ── Runtime checks ──────────────────────────────────────────────────────────
+/* Runtime checks */
 
 const PLACEHOLDER = /#|\[|\bTBD\b|XX/;
-const DASH_OR_CURLY = /[–—‘’“”]/;
+const DASH_OR_CURLY = /[\u2013\u2014\u2018\u2019\u201c\u201d]/;
 const NUMBER_WORD = new RegExp(`(^|[\\s-])(${NUMBER_WORDS.join("|")})(?=$|[\\s.,:;'-])`, "i");
 export const hasNumber = (s: string) => /\d/.test(s) || NUMBER_WORD.test(s);
 
@@ -116,7 +122,8 @@ const isMinted = (c: object) => MINTED.has(c);
 /** Every string a visitor can see or hear, with where it sits and whether it is sourced. */
 function shown(b: ImpactBeat): { where: string; text: string; sourced: boolean }[] {
   const out: { where: string; text: string; sourced: boolean }[] = [];
-  const add = (where: string, c: ImpactCopy) => out.push({ where, text: textOf(c), sourced: typeof c !== "string" && isMinted(c) });
+  const add = (where: string, c: ImpactCopy) =>
+    out.push({ where, text: textOf(c), sourced: typeof c !== "string" && isMinted(c) });
   const fig = (where: string, f: ImpactFigure) =>
     out.push({ where, text: `${f.value} ${f.label}`, sourced: isMinted(f) });
   add("tab", b.tab);
@@ -149,8 +156,9 @@ function validate(slug: string, beat: ImpactBeat): ImpactBeat {
   if (beat.big.length > 3) fail(slug, `${beat.big.length} big numbers; 3 at most`);
   if (beat.rows.length > 4) fail(slug, `${beat.rows.length} rows; 4 at most`);
   if (beat.text && textOf(beat.text).length > 140) fail(slug, "text is over 140 characters");
-  // Nothing to show: the client file must drop the beat, so the tab disappears.
-  if (beat.big.length === 0 && beat.rows.length === 0 && !beat.lead) fail(slug, "no big numbers, rows or lead: drop the Impact beat");
+  if (beat.big.length === 0 && beat.rows.length === 0 && !beat.lead) {
+    fail(slug, "no big numbers, rows or lead: drop the Impact beat");
+  }
   if (beat.narration.length < 80) fail(slug, "narration is under 80 characters");
   return beat;
 }

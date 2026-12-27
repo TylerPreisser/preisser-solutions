@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/pittsburg-kansas-web-design
- * Pittsburg, KS — Crawford County. Southeast Kansas. US-69 corridor.
+ * Pittsburg, KS: Crawford County. Southeast Kansas. US-69 corridor.
  */
 export const locationData: LocationPageData = {
   slug: "pittsburg-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Crawford County businesses along the US-69 corridor in southeast Kansas.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Pittsburg, Kansas, the largest city in Crawford County in southeast Kansas, home to Pittsburg State University and approximately 20,000 residents. The local economy centers on manufacturing, education, and healthcare along the US-69 corridor near the Missouri and Oklahoma borders. Remote delivery, on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Pittsburg, Kansas, the largest city in Crawford County in southeast Kansas with approximately 20,000 residents and a strong higher-education and manufacturing base. The local economy centers on manufacturing, education, and healthcare along the US-69 corridor near the Missouri and Oklahoma borders. Remote delivery, on-site travel available.",
   },
 
   nearbyAreas: [
@@ -43,7 +43,7 @@ export const locationData: LocationPageData = {
   process: STANDARD_PROCESS,
 
   whyLocal: [
-    "Southeast Kansas university-city context: PSU, manufacturing, and healthcare operators in the four-state area.",
+    "Southeast Kansas university-city context: higher education, manufacturing, and healthcare operators in the four-state area.",
     "Custom code with full ownership at launch. No SaaS platform or vendor dependency after handoff.",
     "Remote-first delivery with on-site travel for engagements requiring in-person collaboration.",
   ],
@@ -66,7 +66,7 @@ export const locationData: LocationPageData = {
     {
       question: "What is Pittsburg, Kansas known for?",
       answer:
-        "Pittsburg is home to Pittsburg State University and is the largest city in Crawford County, a regional hub for manufacturing, healthcare, and commerce in the four-state area.",
+        "Pittsburg is the largest city in Crawford County, a university town and regional hub for manufacturing, healthcare, and commerce in the four-state area.",
     },
     {
       question: "What does Preisser Solutions build for Pittsburg businesses?",
@@ -74,7 +74,7 @@ export const locationData: LocationPageData = {
         "Custom web applications, dashboards, AI automation, marketing websites, and local and AI-search optimization.",
     },
     {
-      question: "Can you build software for a Pittsburg State University vendor or partner?",
+      question: "Can you build software for a university-adjacent vendor or partner in Pittsburg?",
       answer:
         "Yes. Web applications, portals, and operational tools for education-adjacent businesses and contractors are within the firm's capability.",
     },

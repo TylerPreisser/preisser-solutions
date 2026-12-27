@@ -130,6 +130,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions deploys MarCommand as a managed service; you see the output, the engine runs in the background. The first conversation covers your channels and your current results.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=marcommand-engine",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+MarCommand+Marketing+Engine",
   },
 };

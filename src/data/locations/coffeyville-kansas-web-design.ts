@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/coffeyville-kansas-web-design
- * Coffeyville, KS — Montgomery County. Southeast Kansas on the Verdigris River.
+ * Coffeyville, KS: Montgomery County. Southeast Kansas on the Verdigris River.
  */
 export const locationData: LocationPageData = {
   slug: "coffeyville-kansas-web-design",

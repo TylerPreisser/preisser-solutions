@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "blog/website-redesign-checklist",
@@ -126,7 +126,7 @@ export const pageData: AeoPageData = {
     { label: "My website isn't generating leads", href: "/insights/small-business-website-not-generating-leads" },
     { label: "Contact Preisser Solutions", href: "/contact" },
   ],
-  // Wave B: HowTo schema — each audit becomes a step. Step text is the
+  // Wave B: HowTo schema: each audit becomes a step. Step text is the
   // verified body content already on the page.
   howTo: {
     name: "How to run the 8 audits that should precede a website redesign",

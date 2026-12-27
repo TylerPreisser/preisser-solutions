@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/wichita-kansas-digital-marketing
- * Wichita, KS — Digital marketing intent variant.
+ * Wichita, KS: Digital marketing intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "wichita-kansas-digital-marketing",

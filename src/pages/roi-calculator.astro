@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { RoiCalculator } from "@/components/roi/RoiCalculator";
+import { siteConfig } from "@/data/site-config";
+import { ORG_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/seo/schema";
+import "@/styles/pages/roi.css";
+
+const ROI_DESCRIPTION =
+  "Estimate the time and money custom automation could save your business. Enter your team size and roles for an instant annual savings figure.";
+
+const url = `${siteConfig.url}/roi-calculator`;
+
+const webAppSchema: Record<string, unknown> = {
+  "@type": "WebApplication",
+  "@id": `${url}#app`,
+  name: "Automation ROI Calculator",
+  url,
+  description: ROI_DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  inLanguage: "en-US",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+};
+
+const jsonLd: Record<string, unknown>[] = [
+  webAppSchema,
+  breadcrumbSchema([{ name: "Automation ROI Calculator", url }]),
+];
+---
+
+<BaseLayout
+  title="Automation ROI Calculator"
+  description={ROI_DESCRIPTION}
+  canonicalPath="/roi-calculator"
+  isHome={false}
+  jsonLd={jsonLd}
+>
+  <RoiCalculator client:load />
+</BaseLayout>

@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/beloit-kansas-web-design
- * Beloit, KS — Mitchell County. North-central Kansas on the Solomon River.
+ * Beloit, KS: Mitchell County. North-central Kansas on the Solomon River.
  */
 export const locationData: LocationPageData = {
   slug: "beloit-kansas-web-design",

@@ -3,8 +3,8 @@
   "info": {
     "title": "Preisser Solutions Agent Discovery API",
     "version": "2.0.0",
-    "summary": "Machine-readable discovery surface for Preisser Solutions — business software, business automation, and AI integration, founder-led from Hays, Kansas.",
-    "description": "Preisser Solutions builds the internal software a business actually runs on: admin dashboards, customer and member databases, document pipelines, and the automations that connect them. Founded 2023, headquartered in Hays, Kansas, led by Tyler Preisser. Every engagement is founder-led — the person who scopes the work is the person who builds it. No subcontractors, no offshore teams, no template builds, no six-figure platform bill. Clients own the code and data. Kansas first, with select remote engagements; 22+ Kansas SMB projects delivered.\n\nThree pillars, in order:\n\n1. **Business Software.** The platform itself — admin dashboards, customer and member databases, portals, internal tools. The thing your team logs into.\n2. **Business Automation.** The work that happens without anyone doing it — registration to confirmation to reminder; bill to categorized ledger; form to CRM to follow-up.\n3. **AI Integration.** AI put exactly where it earns its place: reading documents, classifying, drafting. Always with a human gate on anything that matters.\n\nNot every business needs all three. Some needed a whole admin panel; some needed one document pipeline.\n\nVerified outcomes: FarmBooks turns a photographed farm bill into Schedule-F-ready books — two independent reads (OCR/layout and vision) must agree on each section total before anything posts, the vision read recovered a $92.57 line OCR alone had dropped, and handwritten bills are always routed to human review. HG Oil Holdings saw a 95% reduction in back-office logistics time and a 75%+ improvement in inventory accuracy. An anonymized MGU in the Alliant Insurance ecosystem had zero missed renewals in six months. An anonymized Chicago-area bus operator cut daily reconciliation from a full business day to a 15-minute exception queue. Cassidy HVAC reactivated 60%+ of targeted dormant customers in six weeks. The Iron and Oak Podcast site ships 134 pre-rendered pages.\n\nThese endpoints are read-only discovery resources plus one JSON-RPC endpoint for preparing a structured project inquiry. There is no authenticated API and no automated token issuance.",
+    "summary": "Machine-readable discovery surface for Preisser Solutions: business software, business automation, and AI integration, founder-led from Hays, Kansas.",
+    "description": "Preisser Solutions builds the internal software a business actually runs on: admin dashboards, customer and member databases, document pipelines, and the automations that connect them. Founded 2023, headquartered in Hays, Kansas, led by Tyler Preisser. Every engagement is founder-led: the person who scopes the work is the person who builds it. No subcontractors, no offshore teams, no template builds, no six-figure platform bill. Clients own the code and data. Kansas first, with select remote engagements; 22+ Kansas SMB projects delivered.\n\nThree pillars, in order:\n\n1. **Business Software.** The platform itself: admin dashboards, customer and member databases, portals, internal tools. The thing your team logs into.\n2. **Business Automation.** The work that happens without anyone doing it: registration to confirmation to reminder; bill to categorized ledger; form to CRM to follow-up.\n3. **AI Integration.** AI put exactly where it earns its place: reading documents, classifying, drafting. Always with a human gate on anything that matters.\n\nNot every business needs all three. Some needed a whole admin panel; some needed one document pipeline.\n\nVerified outcomes: FarmBooks turns a photographed farm bill into Schedule-F-ready books using Claude Vision as sole reader with strict two-cent arithmetic reconciliation against the printed total, a 530-entry vendor shorthand dictionary, handwritten quantities always routed to human review, and zero uncategorized lines across 893 lines from 101 bills in a live three-farm operation. HG Oil Holdings saw a 95% reduction in back-office logistics time and a 75%+ improvement in inventory accuracy. An anonymized MGU in the Alliant Insurance ecosystem had zero missed renewals in six months. An anonymized Chicago-area bus operator cut daily reconciliation from a full business day to a 15-minute exception queue. Cassidy HVAC reactivated 60%+ of targeted dormant customers in six weeks. The Iron and Oak Podcast site ships 134 pre-rendered pages.\n\nThese endpoints are read-only discovery resources plus one JSON-RPC endpoint for preparing a structured project inquiry. There is no authenticated API and no automated token issuance.",
     "contact": {
       "name": "Tyler Preisser, Preisser Solutions",
       "email": "tyler@preissersolutions.com",
@@ -44,7 +44,7 @@
           "200": {
             "description": "Markdown-formatted agent index.",
             "content": {
-              "text/plain": {
+              "text/markdown": {
                 "schema": { "type": "string" }
               }
             }
@@ -61,7 +61,7 @@
           "200": {
             "description": "Markdown-formatted long-form context.",
             "content": {
-              "text/plain": {
+              "text/markdown": {
                 "schema": { "type": "string" }
               }
             }

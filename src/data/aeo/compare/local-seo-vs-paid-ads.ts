@@ -1,4 +1,4 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 export const pageData: AeoPageData = {
   slug: "compare/local-seo-vs-paid-ads",
@@ -63,6 +63,7 @@ export const pageData: AeoPageData = {
       ],
     },
   ],
+  comparisonUsLabel: "Local SEO",
   comparisonTable: {
     competitorName: "Paid Ads",
     headerNote: "Local SEO vs Paid Ads: honest comparison. Most operators benefit from both, sized to the moment.",

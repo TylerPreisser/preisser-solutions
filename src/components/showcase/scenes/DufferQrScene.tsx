@@ -1,26 +1,6 @@
-"use client";
-
-/**
- * Duffer's QR story, the head of Duffer's Impact tab (ADR-0028 §3; critic r2 M5; owner: "humans scanning a QR code at a
- * golf store ... boom instantly lands in our system"). A coded recreation: a physical scan cannot be captured.
- *
- * One continuous scene, the hero of the tab, as wide as the stage:
- *   a. a partner shop's counter (a club rack and a ball display behind it) with Duffer's standing display and its code;
- *   b. a golfer's hand brings a phone up to the display, the viewfinder locks on the code, the scan is confirmed;
- *   c. the scan travels to the Command Center's live feed and lands as a new row at the top, naming the shop and the
- *      code it is credited to, and the visitor count moves to the figure the Impact tab shows under the story.
- * The shop is drawn in inline SVG; every word is HTML text at 12 px or more, so it stays crisp and is never scaled down.
- * On a portrait stage (phones, tablet sheets) the counter sits over the feed; on a landscape one they sit side by side.
- *
- * Its own "Demonstration data" label and narration: it is a demo stage nested in the Impact fact stage
- * (tests/demo-privacy.probe.mjs scans the two apart). It plays once each time the tab is entered and rests on its end
- * frame; no script, reduced motion or an inactive tab: the end frame at once.
- */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { DUFFER_QR as D, QR_FEED_EARLIER, QR_T } from "@/data/showcase/scenes/duffer-qr";
-import "./duffer-qr.css";
 
-/** When the story has come to rest (ms from the tab showing). */
 export const QR_STORY_MS = QR_T.rest;
 
 const MARKS = ["up", "locked", "scanned", "wire", "feed", "credited"] as const;
@@ -44,7 +24,6 @@ export interface DufferQrSceneProps {
   variant: "desk" | "phone";
   active: boolean;
   reduced: boolean;
-  /** The Impact tab's own figure for visitors tracked: the feed's count lands on it. */
   count?: string;
 }
 
@@ -52,9 +31,9 @@ export function DufferQrScene({ variant, active, reduced, count }: DufferQrScene
   const reached = useStory(active, reduced);
   const on = (m: Mark) => reached > MARKS.indexOf(m);
   const flags = Object.fromEntries(MARKS.map((m) => [`data-${m}`, on(m) ? "" : undefined]));
-  // The count before this scan, only when the figure is a plain whole number (never shown at rest).
   const prev = count && /^\d+$/.test(count) && Number(count) > 0 ? String(Number(count) - 1) : null;
   const feed = useFeedWindow();
+
   return (
     <div
       className={`dqr dqr--${variant}${active && !reduced ? "" : " is-still"}`}
@@ -70,79 +49,76 @@ export function DufferQrScene({ variant, active, reduced, count }: DufferQrScene
       </p>
 
       <div className="dqr-in">
-      <div className="dqr-shop" data-qr="shop" aria-hidden="true">
-        <ShopArt />
-        <span className="dqr-label" data-demo-label>
-          Demonstration data
-        </span>
-        <span className="dqr-scanned">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <circle cx="8" cy="8" r="8" />
-            <path d="M4.6 8.3 7 10.6l4.4-4.9" />
-          </svg>
-          Scanned
-        </span>
-      </div>
-
-      <div className="dqr-wire" aria-hidden="true">
-        <span className="dqr-line" />
-        <span className="dqr-dot" />
-      </div>
-
-      <div className="dqr-panel" data-qr="feed" aria-hidden="true">
-        <div className="dqr-head">
-          <span className="dqr-title">
-            <i className="dqr-live" />
-            Live feed
+        <div className="dqr-shop" data-qr="shop" aria-hidden="true">
+          <ShopArt />
+          <span className="dqr-label" data-demo-label>
+            Demonstration data
           </span>
-          {count ? (
-            <span className="dqr-stat">
-              Visitors tracked{" "}
-              <b className="dqr-count">
-                {prev ? <span className="dqr-was">{prev}</span> : null}
-                <span className="dqr-now" data-qr="count">
-                  {count}
+          <span className="dqr-scanned">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <circle cx="8" cy="8" r="8" />
+              <path d="M4.6 8.3 7 10.6l4.4-4.9" />
+            </svg>
+            Scanned
+          </span>
+        </div>
+
+        <div className="dqr-wire" aria-hidden="true">
+          <span className="dqr-line" />
+          <span className="dqr-dot" />
+        </div>
+
+        <div className="dqr-panel" data-qr="feed" aria-hidden="true">
+          <div className="dqr-head">
+            <span className="dqr-title">
+              <i className="dqr-live" />
+              Live feed
+            </span>
+            {count ? (
+              <span className="dqr-stat">
+                Visitors tracked{" "}
+                <b className="dqr-count">
+                  {prev ? <span className="dqr-was">{prev}</span> : null}
+                  <span className="dqr-now" data-qr="count">
+                    {count}
+                  </span>
+                </b>
+              </span>
+            ) : null}
+          </div>
+          <div
+            className="dqr-feed"
+            ref={feed.ref}
+            style={feed.fit ? ({ "--dqr-new-h": `${feed.fit.newH}px`, "--dqr-rest-h": `${feed.fit.restH}px` } as CSSProperties) : undefined}
+          >
+            <ol className="dqr-feed-in">
+              <li className="dqr-row dqr-row--new" data-qr="row">
+                <span className="dqr-what">Scan</span>
+                <span className="dqr-where">{D.course}</span>
+                <span className="dqr-when">just now</span>
+                <span className="dqr-detail">
+                  {D.display} {"\u00b7"} code <b>{D.code}</b>
                 </span>
-              </b>
-            </span>
-          ) : null}
+                <span className="dqr-credit">
+                  Credited to <span>{D.course}</span>
+                </span>
+              </li>
+              {QR_FEED_EARLIER.map((r, i) => (
+                <li className="dqr-row" key={`${r.where} ${r.when}`} data-out={feed.fit && i + 1 >= feed.fit.rest ? "" : undefined}>
+                  <span className="dqr-what">{r.what}</span>
+                  <span className="dqr-where">{r.where}</span>
+                  <span className="dqr-when">{r.when}</span>
+                  <span className="dqr-detail">{r.detail}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-        {/* The feed's window keeps one height from first frame to last: the new row lands at the top by sliding the
-            rows down inside it (the oldest slides out), so nothing under the story moves. */}
-        <div className="dqr-feed" ref={feed.ref} style={feed.fit ? ({ "--dqr-new-h": `${feed.fit.newH}px`, "--dqr-rest-h": `${feed.fit.restH}px` } as CSSProperties) : undefined}>
-        <ol className="dqr-feed-in">
-          <li className="dqr-row dqr-row--new" data-qr="row">
-            <span className="dqr-what">Scan</span>
-            <span className="dqr-where">{D.course}</span>
-            <span className="dqr-when">just now</span>
-            <span className="dqr-detail">
-              {D.display} · code <b>{D.code}</b>
-            </span>
-            <span className="dqr-credit">
-              Credited to <span>{D.course}</span>
-            </span>
-          </li>
-          {QR_FEED_EARLIER.map((r, i) => (
-            <li className="dqr-row" key={`${r.where} ${r.when}`} data-out={feed.fit && i + 1 >= feed.fit.rest ? "" : undefined}>
-              <span className="dqr-what">{r.what}</span>
-              <span className="dqr-where">{r.where}</span>
-              <span className="dqr-when">{r.when}</span>
-              <span className="dqr-detail">{r.detail}</span>
-            </li>
-          ))}
-        </ol>
-        </div>
-      </div>
       </div>
     </div>
   );
 }
 
-/**
- * The feed's window: how tall the new row is (the rows sit that far up until it lands) and how tall the rows that rest
- * on screen are (two on a portrait stage, three on a landscape one). Measured from layout (offsets ignore transforms)
- * and again whenever the scene's size changes.
- */
 function useFeedWindow() {
   const ref = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<{ newH: number; restH: number; rest: number } | null>(null);
@@ -152,7 +128,6 @@ function useFeedWindow() {
     if (!box || !scene || typeof ResizeObserver === "undefined") return;
     const read = () => {
       const rows = [...(box.firstElementChild?.children ?? [])] as HTMLElement[];
-      // Three rows rest on a landscape stage (the scene sits beside the shop there), two on a portrait one.
       const stage = scene.closest<HTMLElement>(".im") ?? scene;
       const rest = Math.min(rows.length, stage.clientWidth >= stage.clientHeight ? 3 : 2);
       if (rows.length < 2 || rest < 2) return;
@@ -169,10 +144,6 @@ function useFeedWindow() {
   return { ref, fit };
 }
 
-/**
- * The counter of a partner's golf shop, drawn: a club rack and a shelf of balls behind it, Duffer's standing display on
- * the counter, and a golfer's hand holding a phone up to its code. Colours come from duffer-qr.css (both themes).
- */
 function ShopArt() {
   const clubs = [22, 33, 44, 55, 66, 77, 88];
   const wall = `dqr-wall-${useId().replace(/[^A-Za-z0-9_-]/g, "")}`;
@@ -186,7 +157,6 @@ function ShopArt() {
       </defs>
       <rect width="320" height="180" fill={`url(#${wall})`} />
 
-      {/* The club rack: grips up, a wooden bar across, the shafts running down behind the counter. */}
       <g className="a-rack">
         <rect className="a-wood-d" x="14" y="30" width="86" height="96" rx="3" opacity="0.18" />
         {clubs.map((x, i) => (
@@ -198,7 +168,6 @@ function ShopArt() {
         <rect className="a-wood" x="12" y="68" width="90" height="7" rx="2" />
       </g>
 
-      {/* The ball shelf, clear of the phone: a pyramid of balls and their sleeves. */}
       <g className="a-shelf">
         <rect className="a-wood" x="246" y="70" width="66" height="6" rx="2" />
         <rect className="a-wood-d" x="246" y="76" width="66" height="3" />
@@ -216,14 +185,12 @@ function ShopArt() {
         <rect className="a-wood" x="244" y="120" width="70" height="4" rx="1" />
       </g>
 
-      {/* The counter. */}
       <rect className="a-top" x="-4" y="120" width="328" height="9" rx="2" />
       <rect className="a-front" x="-4" y="129" width="328" height="51" />
       {[40, 120, 200, 280].map((x) => (
         <rect key={x} className="a-panel" x={x - 34} y="137" width="68" height="43" rx="2" />
       ))}
 
-      {/* Duffer's standing display, with its code. */}
       <g data-qr="sign">
         <ellipse className="a-shadow" cx="118" cy="122" rx="40" ry="3.5" />
         <path className="a-easel" d="M100 121 L110 52 L126 52 L136 121 Z" />
@@ -236,7 +203,6 @@ function ShopArt() {
         <rect className="a-sign-foot" x="98" y="111" width="40" height="3" rx="1.5" />
       </g>
 
-      {/* The golfer's hand and phone, raised to the code. */}
       <g className="a-hand" data-qr="hand">
         <path className="a-sleeve-cloth" d="M188 180 L194 152 Q214 146 236 152 L244 180 Z" />
         <path className="a-cuff" d="M193 156 Q214 149 237 156 L238.5 162 Q214 155 191.5 162 Z" />
@@ -259,13 +225,15 @@ function ShopArt() {
           </g>
         </g>
         <path className="a-skin" d="M193 112 C186 108 184 96 190 90 C194 87 198 92 198 98 L199 112 Z" />
-        <path className="a-skin-2" d="M232 70 h6 a4 4 0 0 1 0 9 h-6 Z M233 82 h6.5 a4 4 0 0 1 0 9 h-6.5 Z M233 94 h6 a4 4 0 0 1 0 9 h-6 Z" />
+        <path
+          className="a-skin-2"
+          d="M232 70 h6 a4 4 0 0 1 0 9 h-6 Z M233 82 h6.5 a4 4 0 0 1 0 9 h-6.5 Z M233 94 h6 a4 4 0 0 1 0 9 h-6 Z"
+        />
       </g>
     </svg>
   );
 }
 
-/** A drawn QR-like mark (finder squares and a fixed scatter) in a 29-unit box. Decorative: it encodes nothing. */
 function QrPaths() {
   return (
     <path

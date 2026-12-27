@@ -1,6 +1,6 @@
 import type { CaseStudyData } from "@/types/case-study";
 
-// Canonical project #10 — After-Hours Call Triage System.
+// Canonical project #10 -- After-Hours Call Triage System.
 // Capability offering. See docs/CANONICAL-PROJECTS.md.
 export const caseStudy: CaseStudyData = {
   slug: "after-hours-call-triage",

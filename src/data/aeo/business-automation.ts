@@ -1,7 +1,7 @@
-import type { AeoPageData } from "./types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * SERVICE HUB — /business-automation
+ * SERVICE HUB: /business-automation
  * Anchored to live JSON-LD service: "Business Automation Systems"
  *
  * Critical disambiguation: this is BUSINESS PROCESS automation

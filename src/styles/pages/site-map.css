@@ -1,0 +1,172 @@
+@layer pages {
+  /* ============================================================
+     SITE MAP (/site-map)
+     Pure static HTML index (0 KB JS) with dark/light semantic parity.
+     ============================================================ */
+
+  .ps-sitemap-hero {
+    background-color: var(--theme-section-switchable);
+    color: var(--theme-text-primary);
+    padding: calc(var(--nav-height) + clamp(40px, 6vw, 72px)) var(--container-padding)
+      clamp(40px, 6vw, 64px);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .ps-sitemap-hero__inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .ps-sitemap-hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-accent-text);
+    margin-bottom: 16px;
+  }
+
+  .ps-sitemap-hero__title {
+    margin: 0 0 20px;
+    font-size: clamp(1.55rem, 6.2vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-sitemap-hero__lead {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-sitemap-hero__xml-link {
+    color: var(--theme-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ps-sitemap-body {
+    background-color: var(--theme-section-alt);
+    padding: clamp(40px, 6vw, 80px) var(--container-padding);
+    transition: background-color 300ms ease;
+  }
+
+  .ps-sitemap-body__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .ps-sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
+  }
+
+  .ps-sitemap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--theme-card-border);
+    background-color: var(--theme-result-card-bg);
+    box-shadow: 0 2px 12px rgba(10, 22, 40, 0.04);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .ps-sitemap-card__heading {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-sitemap-card__count {
+    margin-left: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--theme-text-muted);
+  }
+
+  .ps-sitemap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ps-sitemap-link {
+    display: inline-block;
+    padding: 2px 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--theme-text-primary);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .ps-sitemap-link:hover {
+    color: var(--theme-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ps-sitemap-link--hub {
+    font-weight: 600;
+    color: var(--theme-accent-text);
+  }
+
+  .ps-sitemap-cta {
+    background-color: var(--theme-section-switchable);
+    color: var(--theme-text-primary);
+    padding: clamp(56px, 8vw, 96px) var(--container-padding);
+    text-align: center;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .ps-sitemap-cta__inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .ps-sitemap-cta__heading {
+    margin: 0 0 16px;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-sitemap-cta__body {
+    margin: 0 0 28px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--theme-text-secondary);
+  }
+
+  @media (max-width: 480px) {
+    .ps-sitemap-card {
+      padding: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-sitemap-hero,
+    .ps-sitemap-body,
+    .ps-sitemap-card,
+    .ps-sitemap-link,
+    .ps-sitemap-cta {
+      transition: none;
+    }
+  }
+}

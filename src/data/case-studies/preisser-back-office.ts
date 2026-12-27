@@ -6,7 +6,7 @@ import { stages } from "@/data/demos/preisser-back-office";
 // clears (ADR-0018 §1). First stage: deposit-to-invoice matching that
 // refuses to guess (ADR-0016; spec-BO.md).
 //
-// specifications/results/techStack describe only what has SHIPPED — this one
+// specifications/results/techStack describe only what has SHIPPED -- this one
 // stage. ADR-0016 forbids inventing a metric or a capability ahead of the
 // code, so these do not describe the five later stages ADR-0018 §1 lists in
 // order; they are written back into this file as each one ships.
@@ -18,6 +18,7 @@ export const caseStudy: CaseStudyData = {
     "guess, and every other back-office problem it solves along the way.",
   datePublished: "2026-09-28",
   dateModified: "2026-09-28",
+  ogImage: "/images/case-studies/preisser-back-office-stage-og.jpg",
 
   category: "Internal Platform",
   clientName: "Preisser Solutions back office (our own business)",

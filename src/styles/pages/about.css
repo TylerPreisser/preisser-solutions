@@ -1,0 +1,336 @@
+@layer pages {
+  /* ============================================================
+     ABOUT PAGE (/about)
+     Verbatim mission column, Tyler Preisser bio, theme-aware
+     Values cards, server-rendered FAQs, and crawlable links.
+     Clean layered cascade.
+     ============================================================ */
+
+  .ps-about-column {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .ps-about-intro-section {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  .ps-about-lead-statement {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--theme-text-primary);
+  }
+
+  /* Founder portrait + intro grid */
+  .ps-about-founder-section {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+
+  .ps-about-bio-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .ps-about-headshot {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--theme-card-border);
+  }
+
+  .ps-about-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-accent-text);
+  }
+
+  .ps-about-founder-name {
+    margin: 0 0 20px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-founder-lead {
+    margin: 0 0 32px;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--theme-text-secondary);
+  }
+
+  /* Long-form 6-section founder story */
+  .ps-about-story-section {
+    padding-top: 32px;
+    padding-bottom: 80px;
+  }
+
+  .ps-about-story-block {
+    margin-bottom: 48px;
+  }
+
+  .ps-about-story-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .ps-about-story-heading {
+    margin: 0 0 16px;
+    font-size: clamp(1.4rem, 2.4vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-story-p {
+    margin: 0 0 16px;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-about-story-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ps-about-story-list {
+    margin: 12px 0 0;
+    padding-left: 22px;
+    list-style: disc;
+  }
+
+  .ps-about-story-list li {
+    margin-bottom: 10px;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-about-story-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Values section (theme-aware cards in both dark and light modes) */
+  .ps-about-section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .ps-about-section-header h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-section-header p {
+    max-width: 600px;
+    margin: 16px auto 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--theme-text-secondary);
+  }
+
+  .ps-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .ps-about-value-card {
+    padding: 32px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--theme-result-card-border);
+    background: var(--theme-result-card-bg);
+    box-shadow: var(--shadow-sm);
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .ps-about-value-card h3 {
+    margin: 0 0 12px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-value-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--theme-text-secondary);
+  }
+
+  /* About FAQs accordion */
+  .ps-about-faq-heading {
+    margin: 0 0 24px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-faq-list {
+    border-top: 1px solid var(--theme-border);
+  }
+
+  .ps-about-faq-item {
+    border-bottom: 1px solid var(--theme-border);
+  }
+
+  .ps-about-faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 18px 4px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--theme-text-primary);
+    list-style: none;
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .ps-about-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ps-about-faq-summary:hover {
+    color: var(--theme-accent-text);
+  }
+
+  .ps-about-faq-summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--theme-text-secondary);
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+  }
+
+  .ps-about-faq-item[open] .ps-about-faq-summary::after {
+    transform: rotate(45deg);
+  }
+
+  .ps-about-faq-answer {
+    margin: 0;
+    padding: 0 4px 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--theme-text-secondary);
+  }
+
+  /* Explore internal link block */
+  .ps-about-links-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .ps-about-links-title {
+    margin: 0 0 24px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-links-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ps-about-link-card {
+    display: block;
+    height: 100%;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  [data-theme="light"] .ps-about-link-card {
+    border-color: #E2E8F0;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(10, 22, 40, 0.04);
+  }
+
+  .ps-about-link-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .ps-about-link-card__label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+  }
+
+  .ps-about-link-card__desc {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--theme-text-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .ps-about-links-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ps-about-bio-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .ps-about-values-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ps-about-links-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-about-value-card,
+    .ps-about-faq-summary,
+    .ps-about-faq-summary::after,
+    .ps-about-link-card {
+      transition: none;
+    }
+  }
+}

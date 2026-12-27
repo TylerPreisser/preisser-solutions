@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/pages/not-found.css";
+
+const quickLinks = [
+  { href: "/services", label: "All services" },
+  { href: "/case-studies", label: "Case studies" },
+  { href: "/tyler-preisser", label: "About Tyler" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/process", label: "Process" },
+  { href: "/faq", label: "FAQ" },
+] as const;
+---
+<BaseLayout
+  title="Page Not Found"
+  description="The page you were looking for has moved or never existed. Browse Preisser Solutions's services, case studies, and contact options below."
+  canonicalPath="/"
+  isNotFound={true}
+>
+  <section class="ps-not-found" aria-labelledby="not-found-heading">
+    <div class="ps-not-found__inner">
+      <p class="ps-not-found__code">404</p>
+      <h1 id="not-found-heading" class="ps-not-found__title">
+        This page took a wrong turn.
+      </h1>
+      <p class="ps-not-found__body">
+        The URL you followed has moved or never existed. Everything Preisser Solutions offers is one click away.
+      </p>
+
+      <div class="ps-not-found__actions">
+        <a href="/" class="ps-btn-primary">Back to homepage</a>
+        <a href="/contact" class="ps-btn-secondary">Reach out</a>
+      </div>
+
+      <nav aria-label="Site sections" class="ps-not-found__nav">
+        <ul class="ps-not-found__links">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="ps-not-found__link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

@@ -13,13 +13,18 @@ export const product: ProductData = {
     "Learns your entire company's existence (QuickBooks, CRM, calendar, operational data), then forecasts revenue, cash, hiring, and capacity.",
   category: "Decision Intelligence",
   status: "deployable",
-  industries: ["B2B services", "Professional services", "Field services", "Small and mid-sized business"],
+  industries: [
+    "B2B services",
+    "Professional services",
+    "Field services",
+    "Small and mid-sized business",
+  ],
 
   h1: "Revenue, cash, hiring, and capacity: forecasted from the data your business already has.",
   subheadline:
     "An AI forecasting agent that ingests your full operational picture (QuickBooks, CRM, calendar, job data), and produces revenue forecasts, cash flow projections, hiring timelines, and capacity models with scenario what-if analysis.",
   oneLine:
-    "Multi-source ingest → time-series forecasting → scenario what-if modeling across revenue, cash, hiring, and capacity.",
+    "Multi-source ingest to time-series forecasting and scenario what-if modeling across revenue, cash, hiring, and capacity.",
 
   whatItDoes: [
     "Most small businesses don't have a real forecast: they have a spreadsheet with last year's numbers extended forward by a percentage. That produces a straight line when the actual business moves in curves, and it misses the signals already sitting in your systems: your CRM tells you pipeline velocity, your QuickBooks tells you cash burn rate, your calendar tells you capacity utilization, your job data tells you which services have seasonal demand patterns.",
@@ -124,6 +129,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds business forecast agents trained on your operational data sources. The first conversation covers what you're trying to predict and what systems currently hold the relevant data.",
     buttonLabel: "Scope this for my business",
-    buttonHref: "/contact?product=business-forecast-agent",
+    buttonHref:
+      "/contact?interest=Custom+business+software&message=Interested+in+Business+Forecast+Agent",
   },
 };

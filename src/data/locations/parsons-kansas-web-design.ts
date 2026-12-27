@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/parsons-kansas-web-design
- * Parsons, KS — Labette County. Southeast Kansas. US-59 / US-400 junction.
+ * Parsons, KS: Labette County. Southeast Kansas. US-59 / US-400 junction.
  */
 export const locationData: LocationPageData = {
   slug: "parsons-kansas-web-design",

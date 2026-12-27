@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/chanute-kansas-web-design
- * Chanute, KS — Neosho County. Southeast Kansas. US-169 / US-39 junction.
+ * Chanute, KS: Neosho County. Southeast Kansas. US-169 / US-39 junction.
  */
 export const locationData: LocationPageData = {
   slug: "chanute-kansas-web-design",
@@ -25,7 +25,7 @@ export const locationData: LocationPageData = {
     subheadline:
       "Web design, AI automation, and custom applications for Neosho County businesses along US-169 in southeast Kansas.",
     answerParagraph:
-      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Chanute, Kansas, the county seat of Neosho County in southeast Kansas, approximately 100 miles southeast of Wichita on US-169. Neosho County College and regional manufacturing anchor the local economy. Remote delivery with on-site travel available.",
+      "Preisser Solutions builds custom websites, web applications, dashboards, and AI automation for businesses in Chanute, Kansas, the county seat of Neosho County in southeast Kansas, approximately 100 miles southeast of Wichita on US-169. Higher education and regional manufacturing anchor the local economy. Remote delivery with on-site travel available.",
   },
 
   nearbyAreas: [

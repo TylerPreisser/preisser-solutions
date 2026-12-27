@@ -1,11 +1,11 @@
-import type { AeoPageData } from "../types";
+import type { AeoPageData } from "@/types/aeo";
 
 /**
- * USE CASE PAGE — /use-cases/after-hours-ai-receptionist-small-business
+ * USE CASE PAGE: /use-cases/after-hours-ai-receptionist-small-business
  *
- * Canonical backing: #10 (After-Hours Call Triage System — built, service offering).
+ * Canonical backing: #10 (After-Hours Call Triage System: built, service offering).
  * Reframed 2026-05-20: removed fake client outcomes, pricing, and Tyler name-drops.
- * Pure capability language — "Preisser Solutions can build this."
+ * Pure capability language: "Preisser Solutions can build this."
  */
 export const pageData: AeoPageData = {
   slug: "use-cases/after-hours-ai-receptionist-small-business",

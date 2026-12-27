@@ -13,7 +13,12 @@ export const product: ProductData = {
     "Sub-agents scour the internet in parallel to research individual prospects, then return an enriched profile ready for individualized outreach.",
   category: "Marketing & Growth",
   status: "production",
-  industries: ["B2B services", "Professional services", "Financial services", "Sales organizations"],
+  industries: [
+    "B2B services",
+    "Professional services",
+    "Financial services",
+    "Sales organizations",
+  ],
 
   h1: "Deep prospect research in minutes: not hours of manual lookup.",
   subheadline:
@@ -122,6 +127,7 @@ export const product: ProductData = {
     subcopy:
       "Preisser Solutions builds customer research agents configured to your prospect profile and CRM stack. The first conversation covers your current research process and what individualized outreach would require.",
     buttonLabel: "Scope this for my team",
-    buttonHref: "/contact?product=customer-research-agent",
+    buttonHref:
+      "/contact?interest=AI+integration&message=Interested+in+Customer+Research+Agent",
   },
 };

@@ -1,0 +1,676 @@
+---
+import type {
+  LocationPageData,
+  LocationServiceIcon,
+} from "@/types/location";
+
+interface Props {
+  data: LocationPageData;
+  allLocationSlugs: ReadonlySet<string>;
+}
+
+const { data, allLocationSlugs } = Astro.props;
+
+const cityState = `${data.city}, ${data.state}`;
+const regionLabel = data.region ?? data.state;
+
+// Accent the city name inside the H1 when it appears as a discrete token.
+const cityIdx = data.hero.h1.indexOf(data.city);
+const h1Before = cityIdx >= 0 ? data.hero.h1.slice(0, cityIdx) : data.hero.h1;
+const h1City = cityIdx >= 0 ? data.city : "";
+const h1After =
+  cityIdx >= 0 ? data.hero.h1.slice(cityIdx + data.city.length) : "";
+
+const topoRadii = Array.from({ length: 14 }, (_, i) => 60 + i * 60);
+
+const validRelated = (data.relatedLocations ?? []).filter((slug) =>
+  allLocationSlugs.has(slug)
+);
+
+const referenceIndustries = (data.industriesServed ?? []).slice(0, 3);
+
+const SERVICE_ICON_MARKUP: Readonly<Record<LocationServiceIcon, string>> = {
+  dashboard:
+    '<rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect>',
+  automation:
+    '<path d="M12 2v3"></path><path d="M12 19v3"></path><path d="M4.93 4.93l2.12 2.12"></path><path d="M16.95 16.95l2.12 2.12"></path><path d="M2 12h3"></path><path d="M19 12h3"></path><path d="M4.93 19.07l2.12-2.12"></path><path d="M16.95 7.05l2.12-2.12"></path><circle cx="12" cy="12" r="4"></circle>',
+  website:
+    '<rect x="2.5" y="4" width="19" height="15" rx="2"></rect><path d="M2.5 9h19"></path><circle cx="6" cy="6.5" r="0.5" fill="currentColor"></circle><circle cx="8" cy="6.5" r="0.5" fill="currentColor"></circle><circle cx="10" cy="6.5" r="0.5" fill="currentColor"></circle>',
+  "ai-agent":
+    '<rect x="4" y="6" width="16" height="13" rx="2"></rect><path d="M9 2v4"></path><path d="M15 2v4"></path><circle cx="9" cy="12" r="1" fill="currentColor"></circle><circle cx="15" cy="12" r="1" fill="currentColor"></circle><path d="M9 16h6"></path>',
+  integration:
+    '<circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 6h6a3 3 0 0 1 3 3v6"></path><path d="M15 18H9a3 3 0 0 1-3-3V9"></path>',
+  seo:
+    '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8 11h6"></path><path d="M11 8v6"></path>',
+  document:
+    '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path>',
+};
+
+function prettifySlug(slug: string): string {
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ")
+    .replace(/\bKansas\b/, "KS")
+    .replace(/\bSeo\b/, "SEO")
+    .replace(/\bHvac\b/, "HVAC");
+}
+---
+
+<article>
+  <!-- 1. Geographic Hero -->
+  <section class="ps-loc-hero" aria-labelledby="location-hero-heading">
+    <div class="ps-loc-hero__mesh" aria-hidden="true">
+      <div class="ps-loc-hero__orb ps-loc-hero__orb--primary"></div>
+      <div class="ps-loc-hero__orb ps-loc-hero__orb--cyan"></div>
+      <div class="ps-loc-hero__orb ps-loc-hero__orb--green"></div>
+    </div>
+
+    <div class="ps-loc-hero__topo" aria-hidden="true">
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <radialGradient id="ps-loc-topo-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(128, 233, 255, 0.65)"></stop>
+            <stop offset="100%" stop-color="rgba(128, 233, 255, 0)"></stop>
+          </radialGradient>
+          <mask id="ps-loc-topo-mask">
+            <rect width="1200" height="800" fill="url(#ps-loc-topo-fade)"></rect>
+          </mask>
+        </defs>
+        <g
+          mask="url(#ps-loc-topo-mask)"
+          stroke="rgba(128, 233, 255, 0.55)"
+          stroke-width="1"
+          fill="none"
+        >
+          {topoRadii.map((r) => (
+            <circle cx="900" cy="380" r={r}></circle>
+          ))}
+        </g>
+      </svg>
+    </div>
+
+    <div class="ps-loc-hero__grid" aria-hidden="true"></div>
+
+    <div class="ps-container ps-loc-hero__inner">
+      <nav aria-label="Breadcrumb" class="ps-loc-crumb">
+        <a href="/locations" class="ps-loc-crumb__link">All service areas</a>
+        <span class="ps-loc-crumb__sep" aria-hidden="true">/</span>
+        <span class="ps-loc-crumb__current" aria-current="page">
+          {cityState}
+        </span>
+      </nav>
+
+      <div class="ps-loc-pill ps-loc-pill--hero">
+        <svg
+          class="ps-loc-pin"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>{data.hero.eyebrow}</span>
+      </div>
+
+      <h1 id="location-hero-heading" class="ps-loc-h1">{h1Before}{h1City && <span class="ps-loc-city-accent">{h1City}</span>}{h1After}</h1>
+
+      <p class="ps-loc-subheadline">{data.hero.subheadline}</p>
+
+      <div class="ps-loc-overview">
+        <div class="ps-loc-overview__label">Overview</div>
+        <p class="ps-loc-overview__text">{data.hero.answerParagraph}</p>
+      </div>
+
+      {(data.region || data.coordinates) && (
+        <div class="ps-loc-meta-strip">
+          {data.region && (
+            <div class="ps-loc-meta-strip__item">
+              <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+              <span>Region · {data.region}</span>
+            </div>
+          )}
+          {data.coordinates && (
+            <div class="ps-loc-meta-strip__item">
+              <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+              <span>
+                {data.coordinates.lat.toFixed(3)}°N,{" "}
+                {Math.abs(data.coordinates.lng).toFixed(3)}°W
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 2. Nearby Areas -->
+  {data.nearbyAreas.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--border-b"
+      aria-labelledby="location-nearby-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-section-head">
+          <div class="ps-loc-pill ps-loc-pill--section">
+            <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+            <span>Service area</span>
+          </div>
+          <h2 id="location-nearby-heading" class="ps-loc-h2">
+            Areas we serve near {data.city}
+          </h2>
+        </div>
+
+        <div class="ps-loc-nearby-grid">
+          {data.nearbyAreas.map((area) =>
+            area.href ? (
+              <a href={area.href} class="ps-loc-nearby-card">
+                <div class="ps-loc-nearby-card__row">
+                  <svg
+                    class="ps-loc-pin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span class="ps-loc-nearby-card__name">{area.name}</span>
+                </div>
+                {area.distanceLabel && (
+                  <div class="ps-loc-nearby-card__dist">
+                    {area.distanceLabel}
+                  </div>
+                )}
+              </a>
+            ) : (
+              <div class="ps-loc-nearby-card">
+                <div class="ps-loc-nearby-card__row">
+                  <svg
+                    class="ps-loc-pin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span class="ps-loc-nearby-card__name">{area.name}</span>
+                </div>
+                {area.distanceLabel && (
+                  <div class="ps-loc-nearby-card__dist">
+                    {area.distanceLabel}
+                  </div>
+                )}
+              </div>
+            )
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 3. Service Offering Cards -->
+  {data.serviceCards.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--alt"
+      aria-labelledby="location-services-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-section-head">
+          <div class="ps-loc-pill ps-loc-pill--section">
+            <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+            <span>What we build</span>
+          </div>
+          <h2 id="location-services-heading" class="ps-loc-h2">
+            What we build for {data.city} businesses
+          </h2>
+        </div>
+
+        <div class="ps-loc-services-grid">
+          {data.serviceCards.map((card) =>
+            card.href ? (
+              <a href={card.href} class="ps-loc-service-card">
+                <div class="ps-loc-service-card__glow" aria-hidden="true"></div>
+                <div class="ps-loc-service-card__icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={SERVICE_ICON_MARKUP[card.icon]}
+                  />
+                </div>
+                <h3 class="ps-loc-service-card__title">{card.title}</h3>
+                <ul class="ps-loc-service-card__bullets">
+                  {card.bullets.map((bullet) => (
+                    <li class="ps-loc-service-card__bullet">
+                      <span
+                        class="ps-loc-service-card__bullet-dot"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="ps-loc-service-card__more">
+                  <span>Learn more</span>
+                  <svg
+                    class="ps-loc-arrow"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </div>
+              </a>
+            ) : (
+              <div class="ps-loc-service-card">
+                <div class="ps-loc-service-card__glow" aria-hidden="true"></div>
+                <div class="ps-loc-service-card__icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={SERVICE_ICON_MARKUP[card.icon]}
+                  />
+                </div>
+                <h3 class="ps-loc-service-card__title">{card.title}</h3>
+                <ul class="ps-loc-service-card__bullets">
+                  {card.bullets.map((bullet) => (
+                    <li class="ps-loc-service-card__bullet">
+                      <span
+                        class="ps-loc-service-card__bullet-dot"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 4. Process Timeline -->
+  {data.process.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-process"
+      aria-labelledby="location-process-heading"
+    >
+      <div class="ps-loc-process__glow-top" aria-hidden="true"></div>
+      <div class="ps-loc-process__glow-bottom" aria-hidden="true"></div>
+
+      <div class="ps-container">
+        <div class="ps-loc-section-head">
+          <div class="ps-loc-pill ps-loc-pill--accent">
+            <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+            <span>How we work</span>
+          </div>
+          <h2 id="location-process-heading" class="ps-loc-h2">
+            From scoping call to launch
+          </h2>
+        </div>
+
+        <div class="ps-loc-process__wrap">
+          <div class="ps-loc-process__rail" aria-hidden="true"></div>
+          <ol class="ps-loc-process__list">
+            {data.process.map((step, idx) => (
+              <li class="ps-loc-process__step">
+                <div class="ps-loc-process__num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </div>
+                <h3 class="ps-loc-process__title">{step.title}</h3>
+                <p class="ps-loc-process__desc">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. Local Case Studies (Conditional) -->
+  {data.caseStudies && data.caseStudies.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--border-t"
+      aria-labelledby="location-case-studies-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-section-head--split">
+          <div>
+            <div class="ps-loc-pill ps-loc-pill--section">
+              <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+              <span>Local work</span>
+            </div>
+            <h2 id="location-case-studies-heading" class="ps-loc-h2">
+              Work we have shipped
+            </h2>
+          </div>
+
+          <a href="/case-studies" class="ps-loc-inline-link">
+            <span>All case studies</span>
+            <svg
+              class="ps-loc-arrow ps-loc-arrow--md"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="ps-loc-cs-grid">
+          {data.caseStudies.map((cs) => (
+            <a href={`/case-studies/${cs.slug}`} class="ps-loc-cs-card">
+              <div class="ps-loc-cs-card__glow" aria-hidden="true"></div>
+              <div class="ps-loc-cs-card__cat">{cs.category}</div>
+              <div class="ps-loc-cs-card__stat">{cs.headlineNumber}</div>
+              <h3 class="ps-loc-cs-card__client">{cs.clientDisplay}</h3>
+              <p class="ps-loc-cs-card__desc">{cs.oneLine}</p>
+              <div class="ps-loc-cs-card__action">
+                <span>Read case study</span>
+                <svg
+                  class="ps-loc-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 6. Why Local Matters (Conditional) -->
+  {data.whyLocal && data.whyLocal.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--alt"
+      aria-labelledby="location-why-local-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-section-head">
+          <div class="ps-loc-pill ps-loc-pill--section">
+            <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+            <span>Why local</span>
+          </div>
+          <h2 id="location-why-local-heading" class="ps-loc-h2">
+            Why work with a {regionLabel} firm
+          </h2>
+        </div>
+
+        <div class="ps-loc-why-grid">
+          {data.whyLocal.map((item, idx) => (
+            <div class="ps-loc-why-card">
+              <div class="ps-loc-why-card__num" aria-hidden="true">
+                {String(idx + 1).padStart(2, "0")}
+              </div>
+              <p class="ps-loc-why-card__text">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 7. Industries Served (Conditional) -->
+  {data.industriesServed && data.industriesServed.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--compact ps-loc-band--border-y"
+      aria-labelledby="location-industries-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-industries__inner">
+          <div>
+            <div class="ps-loc-industries__eyebrow">
+              Industries we serve in {data.city}
+            </div>
+            <h2 id="location-industries-heading" class="ps-loc-industries__title">
+              Capability built for the work {data.city} actually does
+            </h2>
+          </div>
+
+          <div class="ps-loc-industries__chips">
+            {data.industriesServed.map((industry) => (
+              <span class="ps-loc-industry-chip">{industry}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 8. FAQ Accordion (Zero-JS native details/summary) -->
+  {data.faq.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--alt"
+      aria-labelledby="location-faq-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-section-head">
+          <div class="ps-loc-pill ps-loc-pill--section">
+            <span class="ps-loc-dot ps-loc-dot--sm" aria-hidden="true"></span>
+            <span>FAQ</span>
+          </div>
+          <h2 id="location-faq-heading" class="ps-loc-h2">
+            FAQ: {cityState}
+          </h2>
+        </div>
+
+        <div class="ps-loc-faq-list">
+          {data.faq.map((entry) => (
+            <details class="ps-loc-faq-item">
+              <summary class="ps-loc-faq-summary">
+                <span class="ps-loc-faq-question">{entry.question}</span>
+                <svg
+                  class="ps-loc-faq-chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <p class="ps-loc-faq-answer">{entry.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 9. Related Locations (Conditional) -->
+  {validRelated.length > 0 && (
+    <section
+      class="ps-loc-band ps-loc-band--compact ps-loc-band--border-t"
+      aria-labelledby="location-related-heading"
+    >
+      <div class="ps-container">
+        <div class="ps-loc-related__head">
+          <div class="ps-loc-industries__eyebrow">Other locations we serve</div>
+          <h2 id="location-related-heading" class="ps-loc-h2 ps-loc-h2--sm">
+            Continue exploring
+          </h2>
+        </div>
+
+        <nav aria-label="Related service areas" class="ps-loc-related__pills">
+          <a
+            href="/locations"
+            class="ps-loc-related-pill ps-loc-related-pill--hub"
+          >
+            <span>All service areas</span>
+            <svg
+              class="ps-loc-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+
+          {validRelated.map((slug) => (
+            <a href={`/locations/${slug}`} class="ps-loc-related-pill">
+              <svg
+                class="ps-loc-pin"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>{prettifySlug(slug)}</span>
+              <svg
+                class="ps-loc-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+  )}
+
+  <!-- 10. Authoritative References Strip -->
+  <section
+    class="ps-loc-band ps-loc-band--alt ps-loc-band--tight ps-loc-band--border-t"
+    aria-label="References"
+  >
+    <div class="ps-container">
+      <div class="ps-loc-refs__label">References</div>
+      <p class="ps-loc-refs__text">
+        Want proof?{" "}
+        <a href="/case-studies" class="ps-loc-refs__link">
+          See our case studies.
+        </a>{" "}
+        Need a specific service?{" "}
+        <a href="/services" class="ps-loc-refs__link">
+          Browse all services.
+        </a>{" "}
+        Exploring our product line?{" "}
+        <a href="/products" class="ps-loc-refs__link">
+          Browse all products.
+        </a>{" "}
+        Want to know who we are?{" "}
+        <a href="/about" class="ps-loc-refs__link">
+          Read about Preisser Solutions.
+        </a>
+        {referenceIndustries.length > 0 && (
+          <>
+            {" "}
+            We also serve these {data.city} industries:{" "}
+            {referenceIndustries.map((industry, idx) => (
+              <span>
+                <a href="/services" class="ps-loc-refs__link">{industry}</a>{idx < referenceIndustries.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </>
+        )}
+      </p>
+    </div>
+  </section>
+
+  <!-- 11. Closing CTA -->
+  <section class="ps-loc-cta" aria-labelledby="location-cta-heading">
+    <div class="ps-loc-cta__glow" aria-hidden="true"></div>
+    <div class="ps-container">
+      <h2 id="location-cta-heading" class="ps-loc-cta__heading">
+        {data.cta.headline}
+      </h2>
+      <p class="ps-loc-cta__subcopy">{data.cta.subcopy}</p>
+      <div class="ps-loc-cta__actions">
+        <a href={data.cta.primaryButton.href} class="ps-btn-primary">
+          <span>{data.cta.primaryButton.label}</span>
+          <svg
+            class="ps-btn-arrow ps-loc-arrow ps-loc-arrow--md"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        {data.cta.secondaryLink && (
+          <a href={data.cta.secondaryLink.href} class="ps-btn-secondary">
+            {data.cta.secondaryLink.label}
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</article>

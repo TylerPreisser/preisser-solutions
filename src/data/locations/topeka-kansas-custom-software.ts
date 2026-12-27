@@ -3,7 +3,7 @@ import { STANDARD_PROCESS, STANDARD_SERVICE_CARDS } from "./shared";
 
 /**
  * /locations/topeka-kansas-custom-software
- * Topeka, KS — Shawnee County. Custom software intent variant.
+ * Topeka, KS: Shawnee County. Custom software intent variant.
  */
 export const locationData: LocationPageData = {
   slug: "topeka-kansas-custom-software",
