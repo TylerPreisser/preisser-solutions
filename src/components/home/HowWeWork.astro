@@ -22,14 +22,16 @@ const STEPS: readonly HowStep[] = [
         <span class="ps-how__light" aria-hidden="true"></span>
         <h2 id="how-heading" class="ps-how__headline">
           {STEPS.map((item, i) => (
-            <span class="ps-how__line" data-text={item.line}>
-              <span class="ps-how__ink">
-                {item.line}{i < STEPS.length - 1 ? " " : ""}
-              </span>
-              <span class="ps-how__fill" aria-hidden="true">
-                <span class="ps-how__fill-in" data-text={item.line}></span>
-              </span>
-            </span>
+            <>
+              {/* No space inside the ink: Safari kerns the full stop against it, the line comes out 1px
+                  narrower than its blue copy, and the copy wraps onto the line below. */}
+              <span class="ps-how__line" data-text={item.line}>
+                <span class="ps-how__ink" set:text={item.line} />
+                <span class="ps-how__fill" aria-hidden="true">
+                  <span class="ps-how__fill-in" data-text={item.line}></span>
+                </span>
+              </span>{i < STEPS.length - 1 ? " " : ""}
+            </>
           ))}
         </h2>
       </div>
