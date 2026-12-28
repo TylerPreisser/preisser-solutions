@@ -8,7 +8,7 @@
 
 ## Commands
 - `npm run dev` : Astro local dev server.
-- `npm run typecheck` : `tsc --noEmit` across `src/` and `worker/`.
+- Typecheck (`src/` and `worker/`) runs in the cloud only: `_workspace/tools/ci-local/run.sh --typecheck . --repo preisser-solutions <pushed-sha>`.
 - `npm run build` : offline static build to `dist/` (zero Google Fonts network calls).
 - `npm run preview` : local `wrangler dev` serving `dist/` + `worker/index.ts` (uses gitignored `.dev.vars`).
 

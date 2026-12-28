@@ -18,7 +18,6 @@ npm run dev
 ## Build, Typecheck & Edge Preview
 
 ```bash
-npm run typecheck
 npm run build
 npm run preview
 ```
