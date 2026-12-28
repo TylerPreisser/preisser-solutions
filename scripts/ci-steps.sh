@@ -7,6 +7,8 @@ CI_SHARDS_MAX=1
 declare -f parallel_begin > /dev/null 2>&1 || { parallel_begin() { :; }; parallel_end() { :; }; }
 
 ci_steps() {
+  run quarantine-check . python3 -B scripts/quarantine.py . check
+  run test-size-cap . python3 -B scripts/check_test_size.py
   run npm-ci . npm ci --no-audit --no-fund
   run build . npm run build
   run tsc . npm run typecheck
